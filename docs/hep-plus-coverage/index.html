@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HEP+ Automation Coverage Report</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --purple: #7c3aed;
+      --track: rgba(100, 116, 139, 0.18);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --content: #1e293b;
+      --border: #263244;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-fg: #0b1120;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --purple: #c084fc;
+      --track: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .subcard { background: var(--content); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-12 { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; }
+    @media (max-width: 960px) { .grid-4, .grid-3, .grid-12 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-12 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    h1 { margin: 4px 0 2px; font-size: 22px; line-height: 1.25; }
+    h2 { margin: 0 0 4px; font-size: 16px; }
+    h3 { margin: 0 0 4px; font-size: 14px; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .num { font-variant-numeric: tabular-nums; }
+    .kpi-val { font-size: 28px; font-weight: 700; line-height: 1.15; margin: 6px 0 4px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--content); color: var(--muted);
+    }
+    .b-success { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+    .b-warning { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); border-color: color-mix(in srgb, var(--warning) 35%, transparent); }
+    .b-error   { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); border-color: color-mix(in srgb, var(--error) 35%, transparent); }
+    .b-primary { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+    .b-purple  { background: color-mix(in srgb, var(--purple) 14%, transparent); color: var(--purple); border-color: color-mix(in srgb, var(--purple) 35%, transparent); }
+    .bar { width: 100%; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .bar-sm { height: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn, .chip-btn, .tool-btn {
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); padding: 8px 14px;
+      white-space: nowrap; transition: all 0.15s ease;
+    }
+    .tab-btn:hover, .chip-btn:hover, .tool-btn:hover { color: var(--fg); border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .chip-btn { font-size: 12px; padding: 5px 11px; border-radius: 999px; }
+    .chip-btn.active { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); border-color: var(--primary); }
+    .tool-btn { font-size: 12px; padding: 6px 10px; border-radius: 8px; }
+    input[type="text"], select {
+      font: inherit; font-size: 13px; color: var(--fg); background: var(--content);
+      border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--primary); }
+    .hidden { display: none !important; }
+    .mod-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .mod-head {
+      width: 100%; text-align: left; background: transparent; border: 0; color: inherit;
+      padding: 13px 16px; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .mod-head:hover { background: var(--content); }
+    .mod-body { border-top: 1px solid var(--border); background: var(--content); padding: 14px 16px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--content); }
+    .donut-wrap { position: relative; width: 154px; height: 154px; flex-shrink: 0; }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .mod-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap stack">
+    <!-- Header -->
+    <header class="card">
+      <div class="between">
+        <div>
+          <div class="row" id="header-badges"></div>
+          <h1>HEP+ Automation Test Coverage Report</h1>
+          <p class="xs muted" id="header-sub"></p>
+        </div>
+        <div class="row no-print">
+          <button class="tool-btn" onclick="toggleTheme()" id="theme-btn">สลับโหมดสี</button>
+          <button class="tool-btn" onclick="downloadJson()">Export JSON</button>
+          <button class="tool-btn" onclick="window.print()">พิมพ์ / PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sync alert (if any mismatch) -->
+    <div id="sync-banner" class="hidden card"></div>
+
+    <!-- KPI Strip -->
+    <section class="grid-4 kpi-grid" id="kpi-strip"></section>
+
+    <!-- Tabs -->
+    <nav class="tabs no-print" role="tablist">
+      <button class="tab-btn active" id="tab-overview" onclick="switchTab('overview')">1. ภาพรวมความครอบคลุม</button>
+      <button class="tab-btn" id="tab-modules" onclick="switchTab('modules')">2. มีเทสอะไรบ้าง</button>
+      <button class="tab-btn" id="tab-remaining" onclick="switchTab('remaining')">3. เหลืออะไรอีกบ้าง &amp; ตัวติดขัด</button>
+      <button class="tab-btn" id="tab-bugs" onclick="switchTab('bugs')">4. Known Bugs บน Dev</button>
+    </nav>
+
+    <!-- Tab 1: Overview -->
+    <main id="panel-overview" class="stack">
+      <div class="grid-12">
+        <div class="card stack" id="donut-card"></div>
+        <div class="card stack" id="phase-card"></div>
+      </div>
+      <div class="card stack" id="layers-card"></div>
+      <div class="card stack" id="roles-card"></div>
+    </main>
+
+    <!-- Tab 2: Modules -->
+    <section id="panel-modules" class="stack hidden">
+      <div class="card stack">
+        <div class="between">
+          <input id="mod-search" type="text" placeholder="ค้นหาโมดูล, URL, spec file, หรือ TC ID..." oninput="renderModules()" style="flex:1; min-width:220px;" />
+          <select id="mod-sort" onchange="renderModules()">
+            <option value="order">เรียงตาม Phase</option>
+            <option value="total">จำนวนเคส มาก → น้อย</option>
+            <option value="bugs">Known Bugs มาก → น้อย</option>
+            <option value="remaining">ค้าง (Parked+Manual) มาก → น้อย</option>
+          </select>
+        </div>
+        <div class="row" id="mod-filters"></div>
+      </div>
+      <div class="xs muted" id="mod-count"></div>
+      <div class="stack" id="mod-list"></div>
+    </section>
+
+    <!-- Tab 3: Remaining -->
+    <section id="panel-remaining" class="stack hidden">
+      <div class="row" id="rem-filters"></div>
+      <div class="stack" id="rem-body"></div>
+    </section>
+
+    <!-- Tab 4: Bugs -->
+    <section id="panel-bugs" class="stack hidden">
+      <div class="grid-4 kpi-grid" id="bug-kpis"></div>
+      <div class="card between">
+        <input id="bug-search" type="text" placeholder="ค้นหาเลข OMAP (เช่น HEP-220), เลข TC, โมดูล หรืออาการ..." oninput="renderBugs()" style="flex:1; min-width:220px;" />
+        <div class="row" id="bug-filters"></div>
+      </div>
+      <div class="xs muted" id="bug-count"></div>
+      <div class="grid-2" id="bug-list"></div>
+    </section>
+
+    <footer class="xs muted between" style="padding-top:8px; border-top:1px solid var(--border);">
+      <span id="footer-left"></span>
+      <span>สร้างอัตโนมัติด้วย <span class="mono">npm run report:coverage</span></span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"isPublic":true,"generatedAt":"24/12/2569 10:25","git":{"branch":"","sha":"","dirtyCount":0},"totals":{"uatFiles":25,"totalUat":1853,"autoTotal":1812,"autoImpl":1760,"autoParked":52,"autoMissing":0,"autoPct":97.1,"manualTotal":38,"manualPass":11,"manualFail":4,"manualPending":23,"cancelledTotal":3,"pwUniqueIds":1760,"pwTotalBlocks":1765,"specCount":74,"pageObjectCount":35,"brunoCount":17,"k6Count":2,"routeCount":34,"failCallCount":136,"skipCallCount":93,"totalKnownBugCases":209,"omapCardsCount":42,"omapBugCases":117,"noCardBugCases":92,"newBugsAfterResults":28},"sync":{"ok":true,"missingCount":0,"orphanCount":0,"orphanTests":[]},"plan":{"version":"V1.13","updatedAt":"23/12/2026","expectedEnd":"","phases":[{"id":"P1","name":"Foundation + Login + Dashboard (Admin รพ.)","planned":102,"done":102,"effortRemaining":0,"workdaysRemaining":0,"start":"เสร็จแล้ว","end":"เสร็จแล้ว","note":""},{"id":"P2","name":"ลงทะเบียนผู้ป่วย Form 1–3","planned":114,"done":114,"effortRemaining":0,"workdaysRemaining":0,"start":"03/12/2026","end":"04/12/2026","note":""},{"id":"P3","name":"เส้นทาง HCV (Form 4–7 + Decision table)","planned":271,"done":271,"effortRemaining":0,"workdaysRemaining":0,"start":"04/12/2026","end":"11/12/2026","note":""},{"id":"P4","name":"เส้นทาง HBV (Form 4–7 + Decision table)","planned":300,"done":300,"effortRemaining":0,"workdaysRemaining":0,"start":"08/12/2026","end":"11/12/2026","note":""},{"id":"P5","name":"ค้นหา / แก้ไข / โอนสิทธิผู้ป่วย","planned":269,"done":269,"effortRemaining":0,"workdaysRemaining":0,"start":"11/12/2026","end":"15/12/2026","note":""},{"id":"P6","name":"สิทธิ์ตาม role + Admin management","planned":330,"done":330,"effortRemaining":0,"workdaysRemaining":0,"start":"14/12/2026","end":"23/12/2026","note":""},{"id":"P7","name":"Public auth flows + แชท + หน้า Error","planned":152,"done":152,"effortRemaining":0,"workdaysRemaining":0,"start":"16/12/2026","end":"16/12/2026","note":""},{"id":"P8","name":"CI + API โรงพยาบาล / Database / Perf","planned":104,"done":53,"effortRemaining":12.2,"workdaysRemaining":13,"start":"","end":"","note":""},{"id":"NEW","name":"ชุดเพิ่มใหม่หลัง Test Plan V1.13 (ตรวจพบอัตโนมัติจากโค้ด)","planned":169,"done":169,"effortRemaining":0,"workdaysRemaining":0,"start":"","end":"ล่าสุด","note":"","isNew":true}],"roleMatrix":[{"group":"ข้อมูลระเบียน","menu":"แดชบอร์ด","route":"/dashboard","admin":"✔ เห็น","headAdmin":"✔ เห็น","superAdmin":"✔ เห็น","note":"Admin = รพ. ตัวเอง · Head Admin = จังหวัดตัวเอง · Super Admin = ทั้งหมด"},{"group":"ข้อมูลระเบียน","menu":"ลงทะเบียนผู้ป่วย (Form 1–7)","route":"/patient-register/*","admin":"✔ เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✘ ไม่เห็น","note":"ลงทะเบียนได้เฉพาะ Admin รพ."},{"group":"ข้อมูลระเบียน","menu":"ค้นหารายชื่อผู้ป่วย","route":"/search-patient","admin":"✔ เห็น","headAdmin":"✔ เห็น","superAdmin":"✔ เห็น","note":"Admin = รพ. ตัวเอง · Head Admin = จังหวัดตัวเอง (ตาม backend, รอ PM ยืนยัน) · Super Admin = ทั้งหมด · Head Admin / Super Admin ดูและแก้ไขผู้ป่วยได้ (PM 21/12/2026)"},{"group":"ข้อมูลระเบียน","menu":"โอนสิทธิผู้ป่วย","route":"/patient-transfer","admin":"✔ เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✘ ไม่เห็น","note":""},{"group":"จัดการระบบ","menu":"ข้อมูลผู้ดูแล","route":"/admin-management/member","admin":"✘ ไม่เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✔ เห็น","note":""},{"group":"จัดการระบบ","menu":"ข้อมูลโรงพยาบาล","route":"/admin-management/hospital","admin":"✘ ไม่เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✔ เห็น","note":""},{"group":"จัดการระบบ","menu":"ข้อมูลยา","route":"/admin-management/medicine","admin":"✘ ไม่เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✔ เห็น","note":""},{"group":"แชท","menu":"แชท","route":"/chat","admin":"✔ เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✘ ไม่เห็น","note":"ปุ่มแชทในเคสซ่อนสำหรับ Head Admin / Super Admin (ChatCaseButton.tsx)"},{"group":"บัญชี","menu":"โปรไฟล์","route":"/profile","admin":"✔ เห็น","headAdmin":"✔ เห็น","superAdmin":"✔ เห็น","note":"แสดงประเภท: Admin / Head Admin / Super Admin"},{"group":"จัดการระบบ","menu":"ประวัติการใช้งาน","route":"/admin-management/audit-log","admin":"✘ ไม่เห็น","headAdmin":"✘ ไม่เห็น","superAdmin":"✔ เห็น","note":"เพิ่ม 23/12/2026 · ต้องมีสิทธิ์ CAN_VIEW_AUDIT_LOG"}],"blockers":[{"num":1,"title":"API โรงพยาบาล (HIS Center): รอรับ API ทดสอบและเอกสารโครงสร้างข้อมูลจริงจาก รพ. เพื่อเขียนเทสส่วนที่เหลือ","metric":"52 เคส Auto","phase":"P8","status":"รอดำเนินการ"},{"num":2,"title":"ยืนยัน Requirement Decision Table 2569 แถวที่ยังรอยืนยัน และข้อกำหนดย่อยบางรายการจาก PO / PM","metric":"รอ PO / PM","phase":"P3, P4, P6","status":"รอดำเนินการ"},{"num":3,"title":"เตรียมบัญชีและสภาพแวดล้อมทดสอบเพิ่มเติม (บัญชีต่างจังหวัด, บัญชีอ่านฐานข้อมูล และเครื่องมือรีเซ็ตข้อมูลทดสอบ)","metric":"สภาพแวดล้อมทดสอบ","phase":"P5, P6, P8","status":"รอดำเนินการ"},{"num":4,"title":"ทดสอบ Manual ส่วนที่ต้องใช้อุปกรณ์หรือการนัดหมาย (เครื่องอ่านบัตร, ประชุมทางไกล, ทดสอบโหลด)","metric":"23 เคส Manual","phase":"P2, P7, P8","status":"รอดำเนินการ"},{"num":5,"title":"ติดตามการแก้ไข Known Bugs บนสภาพแวดล้อมทดสอบและ Retest ยืนยันผล","metric":"209 เคส","phase":"P1–P8","status":"รอ Dev แก้"}]},"latestResults":{"version":"V1.7","file":"ผลรันล่าสุด (V1.7)","runInfo":"","totals":{"sheet":"รวม","total":1684,"pass":1363,"fail":185,"skipped":136,"executed":1548,"passRate":0.8804909560723514},"skippedReasons":[{"reason":"รอ API โรงพยาบาล","count":51},{"reason":"รอบัญชี MongoDB อ่านอย่างเดียว","count":38},{"reason":"Manual (ทดสอบด้วยมือ)","count":23},{"reason":"รอคำตอบ PO","count":10},{"reason":"ใช้เลขบัตรผู้ป่วยทดสอบ ลงทะเบียนแล้วลบไม่ได้","count":6},{"reason":"ยกเลิกเคส","count":3},{"reason":"ทำอัตโนมัติไม่ได้","count":1},{"reason":"รอบัญชี Head Admin และผู้ป่วยของจังหวัดอื่น","count":4}]},"routes":[{"key":"LOGIN","path":"/","note":""},{"key":"DASHBOARD","path":"/dashboard","note":""},{"key":"AUTHORIZATION_ERROR","path":"/authorization-error","note":""},{"key":"PATIENT_REGISTER","path":"/patient-register/form-1","note":""},{"key":"CARE_TYPE","path":"/patient-register/form-2","note":""},{"key":"IMPORTANT_HISTORY","path":"/patient-register/form-3","note":""},{"key":"HCV_LAB_RESULT","path":"/patient-register/hep-c/form-4","note":""},{"key":"HCV_RADIOLOGY","path":"/patient-register/hep-c/form-5","note":""},{"key":"HCV_SUMMARY","path":"/patient-register/hep-c/form-6","note":""},{"key":"HCV_SUMMARY_PRINT","path":"/patient-register/hep-c/form-6/print-view","note":""},{"key":"HCV_TREATMENT","path":"/patient-register/hep-c/form-7","note":""},{"key":"HCV_TREATMENT_PRINT","path":"/patient-register/hep-c/form-7/print-view","note":""},{"key":"HCV_TREATMENT_LEGACY","path":"/patient-register/hep-c/form-8","note":""},{"key":"HBV_LAB_RESULT","path":"/patient-register/hep-b/form-4","note":""},{"key":"HBV_RADIOLOGY","path":"/patient-register/hep-b/form-5","note":""},{"key":"HBV_SUMMARY","path":"/patient-register/hep-b/form-6","note":""},{"key":"HBV_SUMMARY_PRINT","path":"/patient-register/hep-b/form-6/print-view","note":""},{"key":"HBV_TREATMENT","path":"/patient-register/hep-b/form-7","note":""},{"key":"HBV_TREATMENT_PRINT","path":"/patient-register/hep-b/form-7/print-view","note":""},{"key":"SEARCH_PATIENT","path":"/search-patient","note":""},{"key":"SEARCH_HCV_SUMMARY_PRINT","path":"/search-patient/print-view/hep-c-form7","note":""},{"key":"SEARCH_HCV_TREATMENT_PRINT","path":"/search-patient/print-view/hep-c","note":""},{"key":"SEARCH_HBV_SUMMARY_PRINT","path":"/search-patient/print-view/hep-b-form7","note":""},{"key":"SEARCH_HBV_TREATMENT_PRINT","path":"/search-patient/print-view/hep-b","note":""},{"key":"PATIENT_TRANSFER","path":"/patient-transfer","note":""},{"key":"CHAT","path":"/chat","note":""},{"key":"CHAT_ATTACHMENT_CASE","path":"/chat/attachment-case","note":""},{"key":"PROFILE","path":"/profile","note":""},{"key":"ADMIN_MEMBER","path":"/admin-management/member","note":""},{"key":"ADMIN_HOSPITAL","path":"/admin-management/hospital","note":""},{"key":"ADMIN_MEDICINE","path":"/admin-management/medicine","note":""},{"key":"AUDIT_LOG","path":"/admin-management/audit-log","note":""},{"key":"FORGOT_PASSWORD","path":"/forgot-password","note":""},{"key":"RESET_PASSWORD","path":"/forgot-password/reset","note":""}],"modules":[{"key":"Login","name":"Login / Logout & Session Refresh","phase":"P1","order":1,"file":"Login UAT","dirty":false,"routes":"/, /dashboard, API","total":30,"autoImpl":30,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":4,"idRange":"HEP-TC0001–0014, HEP-TC1178–1181, HEP-TC1507, HEP-TC1575–1582, HEP-TC1600–1601, HEP-TC1609","specFiles":["3 spec files"],"topScenarios":[{"name":"Login - Required Field","count":3},{"name":"Logout","count":3},{"name":"Login - server error","count":2},{"name":"Session - ต่ออายุการเข้าใช้งาน (Unhappy case)","count":2},{"name":"Session - server ล่ม (Unhappy case)","count":2},{"name":"Login - API (Security)","count":2},{"name":"Login - หน้าจอ Login","count":1},{"name":"Login - Login สำเร็จ","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"Dashboard","name":"Dashboard & Export (ทุก Role)","phase":"P1/P6","order":2,"file":"Dashboard UAT","dirty":false,"routes":"/, /dashboard, API","total":98,"autoImpl":95,"parked":0,"missing":0,"manual":3,"cancelled":0,"bugs":8,"idRange":"HEP-TC0015–0079, HEP-TC0855–0875, HEP-TC1191–1192, HEP-TC1209–1210, HEP-TC1450–1451, HEP-TC1508–1511, HEP-TC1552, HEP-TC1608","specFiles":["3 spec files"],"topScenarios":[{"name":"Filter - Admin รพ.","count":15},{"name":"Modal Export Report - Admin รพ.","count":14},{"name":"Filter - Unhappy case","count":8},{"name":"Dashboard - Head Admin (M24)","count":8},{"name":"Dashboard - UI","count":7},{"name":"Dashboard - Super Admin (M25)","count":6},{"name":"Export รายงานตาม role (M26)","count":5},{"name":"Modal Export Report - Unhappy case","count":4}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC0050","scenario":"Modal Export Report - Admin รพ."},{"id":"HEP-TC0051","scenario":"Modal Export Report - Admin รพ."},{"id":"HEP-TC0052","scenario":"Modal Export Report - Admin รพ."}]},{"key":"PatientRegister","name":"ลงทะเบียนผู้ป่วย Step 1–3 & เส้นทาง Step 1→7","phase":"P2","order":3,"file":"PatientRegister UAT","dirty":false,"routes":"/, /dashboard, /patient-register/form-1, /patient-register/form-2, /patient-register/form-3","total":127,"autoImpl":114,"parked":0,"missing":0,"manual":13,"cancelled":0,"bugs":5,"idRange":"HEP-TC0080–0164, HEP-TC0166, HEP-TC1165–1177, HEP-TC1208, HEP-TC1439–1441, HEP-TC1610–1633","specFiles":["8 spec files"],"topScenarios":[{"name":"ลงทะเบียน - ฟอร์ม Step 1","count":18},{"name":"ลงทะเบียน Step 3 - ประวัติสำคัญ","count":18},{"name":"ลงทะเบียน Step 2 - ประเภทการดูแล","count":15},{"name":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)","count":13},{"name":"ลงทะเบียน - ช่องเลขบัตรประชาชน","count":10},{"name":"ลงทะเบียนผู้ป่วยใหม่ - เดินหน้า / ย้อนกลับระหว่าง Step","count":10},{"name":"ลงทะเบียน - ที่อยู่ / วันเกิด / ไฟล์ (Step 1)","count":8},{"name":"ลงทะเบียนผู้ป่วยใหม่ - ต่อเนื่อง Step 1 → 7","count":8}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC1165","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1166","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1167","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1168","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1169","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1170","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1171","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1172","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1173","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1174","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1175","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1176","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"},{"id":"HEP-TC1177","scenario":"ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"}]},{"key":"HCV","name":"เส้นทาง HCV (Step 4–7 + Print + Decision Table)","phase":"P3","order":4,"file":"HCV UAT","dirty":false,"routes":"/patient-register/hep-c/form-4, /patient-register/form-3, /patient-register/hep-c/form-5, /authorization-error, /patient-register/hep-c/form-6, /search-patient/\u003cpatient_id>, /patient-register/hep-c/form-7, /patient-register/hep-c/form-6/print-view, /patient-register/hep-c/form-7/print-view","total":277,"autoImpl":271,"parked":0,"missing":0,"manual":6,"cancelled":0,"bugs":41,"idRange":"HEP-TC0167–0340, HEP-TC0546–0569, HEP-TC0590–0599, HEP-TC1185–1187, HEP-TC1201–1202, HEP-TC1204, HEP-TC1217–1226, HEP-TC1231–1232, HEP-TC1243–1250, HEP-TC1253, HEP-TC1255, HEP-TC1269–1271, HEP-TC1274–1275, HEP-TC1299–1317, HEP-TC1432–1433, HEP-TC1443, HEP-TC1548–1551, HEP-TC1583–1584, HEP-TC1678–1685","specFiles":["12 spec files"],"topScenarios":[{"name":"HCV Step 4 - บันทึก","count":20},{"name":"HCV ตารางตัดสินใจ 2569 (backend จริง)","count":17},{"name":"HCV Step 7 - บันทึกการรักษา","count":14},{"name":"HCV Step 5 - เพิ่มผลตรวจ","count":12},{"name":"HCV Step 4 - การแสดงผล","count":10},{"name":"HCV Step 4 - Validation","count":9},{"name":"HCV Step 6 - การรักษา","count":9},{"name":"HCV Step 6 - เข้าเกณฑ์ตับแข็ง","count":8}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC1244","scenario":"HCV แก้ข้อมูลย้อนหลังแล้วผลสรุปต้องอัปเดต (manual)"},{"id":"HEP-TC1245","scenario":"HCV แก้ข้อมูลย้อนหลังแล้วผลสรุปต้องอัปเดต (manual)"},{"id":"HEP-TC1246","scenario":"HCV แก้ข้อมูลย้อนหลังแล้วผลสรุปต้องอัปเดต (manual)"},{"id":"HEP-TC1247","scenario":"HCV Step 4 แก้ผลแล็บที่วันที่ตรวจแต่ละหมวดต่างกัน (manual)"},{"id":"HEP-TC1248","scenario":"HCV Step 7 ส่งต่อผู้ป่วยที่ยังไม่มีน้ำหนัก (manual)"},{"id":"HEP-TC1250","scenario":"HCV Step 4 Bilirubin (Total) > 2 mg/dL (manual)"}]},{"key":"HBV","name":"เส้นทาง HBV (Step 4–7 + Print + Decision Table)","phase":"P4","order":5,"file":"HBV UAT","dirty":false,"routes":"/patient-register/hep-b/form-4, /patient-register/form-3, /patient-register/hep-b/form-5, /authorization-error, /search-patient/\u003cpatient_id>, /patient-register/hep-b/form-6, /patient-register/hep-b/form-7, /patient-register/hep-b/form-6/print-view, /patient-register/hep-b/form-7/print-view","total":304,"autoImpl":300,"parked":0,"missing":0,"manual":4,"cancelled":0,"bugs":43,"idRange":"HEP-TC0341–0545, HEP-TC0570–0589, HEP-TC0600–0608, HEP-TC1188–1190, HEP-TC1203, HEP-TC1213–1216, HEP-TC1227–1230, HEP-TC1233–1242, HEP-TC1254, HEP-TC1256, HEP-TC1272–1273, HEP-TC1276–1298, HEP-TC1430–1431, HEP-TC1442, HEP-TC1546–1547, HEP-TC1585–1586, HEP-TC1664–1677","specFiles":["12 spec files"],"topScenarios":[{"name":"HBV ตารางตัดสินใจ 2569 (backend จริง)","count":15},{"name":"HBV Step 6 - การรักษา","count":12},{"name":"HBV Step 5 - แก้ไข / ลบผลสแกน","count":11},{"name":"HBV Step 6 - การแสดงผล","count":11},{"name":"HBV Step 6 - เข้าเกณฑ์ตับแข็ง","count":11},{"name":"HBV Step 4 - ช่องตัวเลข","count":10},{"name":"HBV Step 4 - ตรวจสอบข้อมูล","count":8},{"name":"HBV Step 4 - ข้อมูลที่บันทึก / HIS","count":8}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC1237","scenario":"HBV แก้ข้อมูลย้อนหลังแล้วผลสรุปต้องอัปเดต (manual)"},{"id":"HEP-TC1238","scenario":"HBV แก้ข้อมูลย้อนหลังแล้วผลสรุปต้องอัปเดต (manual)"},{"id":"HEP-TC1239","scenario":"HBV แก้ข้อมูลย้อนหลังแล้วผลสรุปต้องอัปเดต (manual)"},{"id":"HEP-TC1241","scenario":"HBV Step 4 แก้ผลแล็บที่วันที่ตรวจแต่ละหมวดต่างกัน (manual)"}]},{"key":"SearchPatient","name":"ค้นหา, รายละเอียดผู้ป่วย & ใบพิมพ์ 4 แบบ","phase":"P5","order":6,"file":"SearchPatient UAT","dirty":false,"routes":"/search-patient, /search-patient/\u003cpatient_id>, /search-patient/print-view/hep-c-form7/\u003cpatient_id>, /search-patient/print-view/hep-c/\u003cpatient_id>, /search-patient/print-view/hep-b-form7/\u003cpatient_id>, /search-patient/print-view/hep-b/\u003cpatient_id>, API","total":117,"autoImpl":115,"parked":0,"missing":0,"manual":2,"cancelled":0,"bugs":9,"idRange":"HEP-TC0609–0700, HEP-TC0806–0820, HEP-TC1490–1498, HEP-TC1602","specFiles":["3 spec files"],"topScenarios":[{"name":"ค้นหารายชื่อผู้ป่วย - ค้นหา (backend จริง)","count":17},{"name":"ข้อมูลผู้ป่วย - ประวัติสำคัญ (จำลอง API)","count":12},{"name":"ค้นหารายชื่อผู้ป่วย - การ์ดผู้ป่วย (จำลอง API)","count":9},{"name":"ข้อมูลผู้ป่วย - ส่วนหัวและแท็บโรค (จำลอง API)","count":9},{"name":"ข้อมูลผู้ป่วย - ผลตรวจ / รังสี / สรุปผล (จำลอง API)","count":9},{"name":"ข้อมูลผู้ป่วย - บันทึกข้อมูลการรักษา (จำลอง API)","count":8},{"name":"ข้อมูลผู้ป่วย - ปุ่มแก้ไขและข้อผิดพลาด (จำลอง API)","count":8},{"name":"ข้อมูลผู้ป่วย - ผู้ป่วยทดสอบจริง","count":6}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC0819","scenario":"ใบพิมพ์จากหน้าข้อมูลผู้ป่วย - การพิมพ์จริง"},{"id":"HEP-TC0820","scenario":"ใบพิมพ์จากหน้าข้อมูลผู้ป่วย - การพิมพ์จริง"}]},{"key":"EditMode","name":"โหมดแก้ไขข้อมูลผู้ป่วย (Step 1–7 + เชิงลึก)","phase":"P5+","order":7,"file":"EditMode UAT","dirty":false,"routes":"/patient-register/form-1?patient_id=\u003cid>&patient_type=HCV|HBV&mode=edit, /patient-register/form-2?patient_id=\u003cid>&patient_type=HCV|HBV&mode=edit, /patient-register/form-3?patient_id=\u003cid>&patient_type=HCV|HBV&mode=edit, /patient-register/hep-c|hep-b/form-4 … form-7?patient_id=\u003cid>&patient_type=…&mode=edit, /search-patient/\u003cpatient_id>, /search-patient","total":189,"autoImpl":185,"parked":1,"missing":0,"manual":0,"cancelled":3,"bugs":35,"idRange":"HEP-TC0731–0805, HEP-TC1183–1184, HEP-TC1205–1207, HEP-TC1429, HEP-TC1502–1506, HEP-TC1587, HEP-TC1634–1663, HEP-TC1686–1757","specFiles":["10 spec files"],"topScenarios":[{"name":"แก้ไขข้อมูลผู้ป่วย - Step 1 - บันทึก","count":8},{"name":"แก้ไขข้อมูลผู้ป่วย - URL","count":7},{"name":"แก้ไขข้อมูลผู้ป่วย - Step 1 - ค่าขอบเขต","count":6},{"name":"แก้ไขข้อมูลผู้ป่วย - Step 1 - หน้าจอ","count":4},{"name":"แก้ไขข้อมูลผู้ป่วย - Step 2 - โหมดแก้ไข","count":4},{"name":"แก้ไขข้อมูลผู้ป่วย - Step 1 - ปุ่มสลับ HCV / HBV (Corner case)","count":4},{"name":"แก้ไขข้อมูลผู้ป่วย - Step 1 - ออกจากการแก้ไข","count":3},{"name":"แก้ไขข้อมูลผู้ป่วย - แถบขั้นตอน","count":3}],"parkedItems":[{"id":"HEP-TC0792","automation":"Auto","scenario":"แก้ไขข้อมูลผู้ป่วย - Step 2 - เปลี่ยนสถานะ"}],"missingItems":[],"manualItems":[]},{"key":"PatientTransfer","name":"โอนสิทธิผู้ป่วย","phase":"P5","order":8,"file":"PatientTransfer UAT","dirty":false,"routes":"/patient-transfer, /search-patient/\u003cpatient_id>, API","total":25,"autoImpl":25,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC0710–0730, HEP-TC1193–1195, HEP-TC1603","specFiles":["1 spec files"],"topScenarios":[{"name":"โอนสิทธิผู้ป่วย - ค้นหา","count":9},{"name":"โอนสิทธิผู้ป่วย - หน้าจอ","count":6},{"name":"โอนสิทธิผู้ป่วย - โอนสิทธิ (จำลอง API)","count":6},{"name":"โอนสิทธิผู้ป่วย - ปุ่มโอนสิทธิ","count":3},{"name":"โอนสิทธิผู้ป่วย - API ค้นหา (Security)","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"E2E","name":"E2E เส้นทางผู้ป่วยจริง (ไม่ Mock)","phase":"P5","order":9,"file":"E2E UAT","dirty":false,"routes":"/search-patient (หน้าผู้ป่วย = /search-patient/\u003cpatient_id>), /patient-register/form-1?patient_id=&patient_type=&mode=edit, /patient-register/form-3?patient_id=&patient_type=&mode=edit, /patient-register/hep-b/form-4?...&mode=edit, /patient-register/hep-b/form-5?...&mode=edit, /patient-register/hep-b/form-6?...&mode=edit, /patient-register/hep-b/form-7?...&mode=edit, /patient-register/hep-c/form-4?...&mode=edit, /patient-register/hep-c/form-5?...&mode=edit, /patient-register/hep-c/form-6?...&mode=edit, /patient-register/hep-c/form-7?...&mode=edit","total":16,"autoImpl":16,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC1040–1055","specFiles":["1 spec files"],"topScenarios":[{"name":"E2E - เส้นทางผู้ป่วย HBV (ค้นหา → แก้ไข Step 3–7 → หน้าผู้ป่วย)","count":8},{"name":"E2E - เส้นทางผู้ป่วย HCV (ค้นหา → แก้ไข Step 3–7 → หน้าผู้ป่วย)","count":8}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"RolePermission","name":"สิทธิ์ตาม Role & Head Admin ตามจังหวัด","phase":"P6","order":10,"file":"RolePermission UAT","dirty":false,"routes":"/dashboard, /patient-register/form-1, /search-patient, /patient-transfer, /chat, /profile, /admin-management/member, /admin-management/hospital, /admin-management/medicine, /admin-management/audit-log, /authorization-error, /, API /search-patient/\u003cpatient_id>","total":80,"autoImpl":80,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":13,"idRange":"HEP-TC0821–0854, HEP-TC1251–1252, HEP-TC1444–1449, HEP-TC1452–1489","specFiles":["3 spec files"],"topScenarios":[{"name":"Head Admin - ผู้ป่วยจังหวัดอื่น (Security)","count":16},{"name":"Head Admin - ผู้ป่วยในจังหวัด","count":10},{"name":"สิทธิ์ตาม role - Head Admin เปิดหน้าที่ไม่มีสิทธิ์","count":7},{"name":"สิทธิ์ตาม role - API","count":7},{"name":"สิทธิ์ตาม role - API โดยไม่ login (Security)","count":6},{"name":"Head Admin - ผู้ป่วยในระบบ","count":5},{"name":"สิทธิ์ตาม role - Admin รพ. เปิดหน้าที่ไม่มีสิทธิ์","count":4},{"name":"สิทธิ์ตาม role - เมนู","count":3}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"AdminMember","name":"จัดการผู้ดูแล (Super Admin)","phase":"P6","order":11,"file":"AdminMember UAT","dirty":false,"routes":"/admin-management/member, API","total":80,"autoImpl":80,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":3,"idRange":"HEP-TC0876–0946, HEP-TC1196–1198, HEP-TC1543–1545, HEP-TC1592, HEP-TC1596, HEP-TC1606","specFiles":["2 spec files"],"topScenarios":[{"name":"ข้อมูลผู้ดูแล - เพิ่มผู้ดูแล","count":13},{"name":"ข้อมูลผู้ดูแล - ค้นหา / ตัวกรอง / เรียงลำดับ","count":10},{"name":"Edge case - ฟอร์มเพิ่มผู้ดูแล","count":10},{"name":"ข้อมูลผู้ดูแล - สถานะและอีเมลตั้งรหัสผ่าน","count":8},{"name":"Edge case - ค้นหา / ตัวกรอง / เรียงลำดับ","count":8},{"name":"ข้อมูลผู้ดูแล - หน้าและตาราง","count":6},{"name":"Edge case - รายการและแบ่งหน้า","count":6},{"name":"Edge case - modal และอีเมล","count":6}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"AdminHospital","name":"จัดการโรงพยาบาล (Super Admin)","phase":"P6","order":12,"file":"AdminHospital UAT","dirty":false,"routes":"/admin-management/hospital, API","total":50,"autoImpl":50,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":3,"idRange":"HEP-TC0947–0990, HEP-TC1536–1538, HEP-TC1590, HEP-TC1594, HEP-TC1604","specFiles":["2 spec files"],"topScenarios":[{"name":"ข้อมูลโรงพยาบาล - เพิ่มโรงพยาบาล","count":20},{"name":"ข้อมูลโรงพยาบาล - หน้าและตาราง","count":9},{"name":"ข้อมูลโรงพยาบาล - ค้นหาและเรียงลำดับ","count":7},{"name":"ข้อมูลโรงพยาบาล - แก้ไขโรงพยาบาล","count":6},{"name":"ข้อมูลโรงพยาบาล - API แบ่งหน้า (API Test)","count":3},{"name":"ข้อมูลโรงพยาบาล - รายการจริง (อ่านอย่างเดียว)","count":2},{"name":"ข้อมูลโรงพยาบาล - เพิ่มโรงพยาบาล (Unhappy case)","count":1},{"name":"ข้อมูลโรงพยาบาล - API แบ่งหน้า (Boundary)","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"AdminMedicine","name":"จัดการยา (Super Admin)","phase":"P6","order":13,"file":"AdminMedicine UAT","dirty":false,"routes":"/admin-management/medicine, API","total":56,"autoImpl":55,"parked":0,"missing":0,"manual":1,"cancelled":0,"bugs":4,"idRange":"HEP-TC0991–1039, HEP-TC1539–1542, HEP-TC1591, HEP-TC1595, HEP-TC1605","specFiles":["2 spec files"],"topScenarios":[{"name":"ข้อมูลยา - ค้นหา / ตัวกรอง / เรียงลำดับ","count":16},{"name":"ข้อมูลยา - เพิ่มรายการยา","count":16},{"name":"ข้อมูลยา - หน้าและตาราง","count":8},{"name":"ข้อมูลยา - เปิด / ปิดใช้งานยา","count":5},{"name":"ข้อมูลยา - รายการจริง (อ่านอย่างเดียว)","count":4},{"name":"ข้อมูลยา - API แบ่งหน้า (API Test)","count":3},{"name":"ข้อมูลยา - เพิ่มรายการยา (Unhappy case)","count":1},{"name":"ข้อมูลยา - เปิด / ปิดใช้งานยา (Unhappy case)","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC1039","scenario":"ข้อมูลยา - รายการจริง (อ่านอย่างเดียว)"}]},{"key":"AuditLog","name":"ประวัติการใช้งาน (Audit Log)","phase":"P6","order":14,"file":"AuditLog UAT","dirty":false,"routes":"/admin-management/audit-log, /patient-register/form-1","total":21,"autoImpl":21,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":1,"idRange":"HEP-TC0701–0709, HEP-TC1257–1268","specFiles":["1 spec files"],"topScenarios":[{"name":"Audit log - สิทธิ์ Admin รพ. (API)","count":4},{"name":"Audit log - สิทธิ์ Admin รพ. (หน้าจอ)","count":3},{"name":"Audit log - แหล่งที่มาของข้อมูล (จำลอง API)","count":2},{"name":"Audit log - Super Admin (หน้าจอ)","count":2},{"name":"Audit log - Super Admin (Detail)","count":2},{"name":"Audit log - Super Admin (แบ่งหน้า)","count":2},{"name":"Audit log - Super Admin (Error)","count":2},{"name":"Audit log - Super Admin (ตัวกรอง)","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"Profile","name":"โปรไฟล์ผู้ใช้ (ทุก Role)","phase":"P6","order":15,"file":"Profile UAT","dirty":false,"routes":"/profile","total":21,"autoImpl":21,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC1056–1076","specFiles":["1 spec files"],"topScenarios":[{"name":"โปรไฟล์ - บันทึกชื่อ","count":9},{"name":"โปรไฟล์ - การแสดงผลตาม role","count":6},{"name":"โปรไฟล์ - ฟอร์มแก้ไขชื่อ","count":5},{"name":"โปรไฟล์ - บันทึกชื่อ (backend จริง)","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"ForgotPassword","name":"ลืมรหัสผ่าน","phase":"P7","order":16,"file":"ForgotPassword UAT","dirty":false,"routes":"/forgot-password, /","total":15,"autoImpl":15,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC1095–1109","specFiles":["1 spec files"],"topScenarios":[{"name":"ลืมรหัสผ่าน - ส่งอีเมล","count":7},{"name":"ลืมรหัสผ่าน - หน้าและการตรวจค่า","count":4},{"name":"ลืมรหัสผ่าน - error","count":3},{"name":"ลืมรหัสผ่าน - การนำทาง","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"ResetPassword","name":"ตั้งรหัสผ่านใหม่","phase":"P7","order":17,"file":"ResetPassword UAT","dirty":false,"routes":"/forgot-password/reset?token=…","total":16,"autoImpl":16,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC1110–1125","specFiles":["1 spec files"],"topScenarios":[{"name":"ตั้งรหัสผ่าน - ตรวจค่า","count":6},{"name":"ตั้งรหัสผ่าน - ลิงก์","count":5},{"name":"ตั้งรหัสผ่าน - บันทึก","count":5}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"UnusedPages","name":"หน้าที่ไม่ได้ใช้ (แทน Register/OTP)","phase":"P7","order":18,"file":"UnusedPages UAT","dirty":false,"routes":"/register, /otp-verification?otp_ref=&otp_code=, /authorization-error, /, /dashboard","total":4,"autoImpl":4,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC1162–1164, HEP-TC1182","specFiles":["1 spec files"],"topScenarios":[{"name":"หน้าที่ไม่ได้ใช้","count":4}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"Chat","name":"แชทจังหวัด & ห้องประชุมทางไกล (Telemed)","phase":"P7","order":19,"file":"Chat UAT","dirty":false,"routes":"/chat, /dashboard, API","total":79,"autoImpl":77,"parked":0,"missing":0,"manual":2,"cancelled":0,"bugs":23,"idRange":"HEP-TC1126–1141, HEP-TC1199–1200, HEP-TC1211–1212, HEP-TC1434–1435, HEP-TC1438, HEP-TC1499–1501, HEP-TC1512–1535, HEP-TC1553–1574, HEP-TC1588–1589, HEP-TC1593, HEP-TC1597–1599, HEP-TC1607","specFiles":["3 spec files"],"topScenarios":[{"name":"แชท - หน้าและการพิมพ์","count":5},{"name":"แชท - รับส่งระหว่าง รพ.","count":5},{"name":"ห้องประชุมทางไกล - การ์ดในแชท","count":4},{"name":"แชท - เน็ตหลุดแล้วกลับมา (Boundary)","count":3},{"name":"ห้องประชุมทางไกล - เริ่มประชุม","count":3},{"name":"ห้องประชุมทางไกล - เริ่มประชุม (Boundary)","count":3},{"name":"แชท - API แบ่งหน้า (API Test)","count":3},{"name":"ห้องประชุมทางไกล - API ไม่มี token (Security)","count":3}],"parkedItems":[],"missingItems":[],"manualItems":[{"id":"HEP-TC1532","scenario":"ห้องประชุมทางไกล - ประชุมจริงระหว่าง 2 รพ."},{"id":"HEP-TC1533","scenario":"ห้องประชุมทางไกล - ประชุมจริงระหว่าง 2 รพ."}]},{"key":"ChatAttachment","name":"แชท – แนบใบสรุปเคส","phase":"P7","order":20,"file":"ChatAttachment UAT","dirty":false,"routes":"/chat/attachment-case?patient_result_id=\u003cid>&patient_type=HCV|HBV, /search-patient/\u003cpatient_id>, /chat","total":22,"autoImpl":22,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":2,"idRange":"HEP-TC1142–1161, HEP-TC1436–1437","specFiles":["1 spec files"],"topScenarios":[{"name":"แนบใบสรุป - หน้าใบสรุป","count":8},{"name":"แนบใบสรุป - ปุ่ม + ในแชท","count":7},{"name":"แนบใบสรุป - ปุ่มแชทปรึกษาเคส","count":4},{"name":"แนบใบสรุป - ปุ่ม + ในแชท (Corner case)","count":2},{"name":"แนบใบสรุป - ส่งจริงระหว่าง รพ.","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"ErrorPage","name":"หน้า Error / 404 / 500 / Boundary","phase":"P7","order":21,"file":"ErrorPage UAT","dirty":false,"routes":"/authorization-error, — (แสดงแทนหน้าที่พัง)","total":18,"autoImpl":18,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":1,"idRange":"HEP-TC1077–1094","specFiles":["1 spec files"],"topScenarios":[{"name":"หน้า Error - URL ที่ไม่มีอยู่","count":8},{"name":"หน้า Error - การกลับออกจากหน้า","count":4},{"name":"หน้า Error - บัญชีไม่มีโรงพยาบาล","count":3},{"name":"หน้า Error - id ผู้ป่วยผิด","count":1},{"name":"หน้า Error - การแสดงผล","count":1},{"name":"หน้า Error - หน้าที่ไม่มีสิทธิ์","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"HospitalAPI","name":"API โรงพยาบาล (HIS Center)","phase":"P8","order":22,"file":"HospitalAPI UAT","dirty":false,"routes":"/health, /patients, /patients/search, API /patients/lookup, /patient-register/form-1, /patient-register/form-2, /patient-register/hep-c/form-5","total":73,"autoImpl":15,"parked":51,"missing":0,"manual":7,"cancelled":0,"bugs":8,"idRange":"HEP-TC1318–1390","specFiles":["1 spec files"],"topScenarios":[{"name":"API ของ รพ. ตาม spec","count":15},{"name":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล","count":13},{"name":"ข้อมูลจาก รพ. มาไม่ครบ - หน้าเว็บ","count":10},{"name":"ข้อมูลตาม spec เมื่อเข้าถึง HEP","count":8},{"name":"API ของ รพ. ช้าหรือล่ม","count":7},{"name":"ดึงข้อมูลจาก รพ. - API ของ HEP","count":6},{"name":"ความปลอดภัยและ PDPA","count":5},{"name":"ลงทะเบียนด้วยข้อมูล รพ. จริง","count":5}],"parkedItems":[{"id":"HEP-TC1318","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - API ของ HEP"},{"id":"HEP-TC1319","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - API ของ HEP"},{"id":"HEP-TC1323","automation":"Auto (รอแยกสิทธิ์ API)","scenario":"ดึงข้อมูลจาก รพ. - API ของ HEP"},{"id":"HEP-TC1324","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1325","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1326","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1327","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1328","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1329","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1330","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1331","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1332","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1333","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1334","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1335","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1336","automation":"Auto (รอ API รพ.)","scenario":"ดึงข้อมูลจาก รพ. - ความถูกต้องของข้อมูล"},{"id":"HEP-TC1342","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลจาก รพ. มาไม่ครบ - หน้าเว็บ"},{"id":"HEP-TC1344","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลจาก รพ. มาไม่ครบ - หน้าเว็บ"},{"id":"HEP-TC1349","automation":"Auto (รอ API รพ.)","scenario":"API ของ รพ. ช้าหรือล่ม"},{"id":"HEP-TC1350","automation":"Auto (รอ API รพ.)","scenario":"API ของ รพ. ช้าหรือล่ม"},{"id":"HEP-TC1351","automation":"Auto (รอ API รพ.)","scenario":"API ของ รพ. ช้าหรือล่ม"},{"id":"HEP-TC1353","automation":"Auto (รอต่อ รพ. แห่งที่ 2)","scenario":"API ของ รพ. ช้าหรือล่ม"},{"id":"HEP-TC1354","automation":"Auto (รอสิทธิ์ HIS Center)","scenario":"ข้อมูลที่ HIS Center เก็บไว้"},{"id":"HEP-TC1355","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลที่ HIS Center เก็บไว้"},{"id":"HEP-TC1356","automation":"Auto (รอต่อ รพ. แห่งที่ 2)","scenario":"ข้อมูลที่ HIS Center เก็บไว้"},{"id":"HEP-TC1357","automation":"Auto (รอสิทธิ์ HIS Center)","scenario":"ความปลอดภัยและ PDPA"},{"id":"HEP-TC1358","automation":"Auto (รอสิทธิ์ HIS Center)","scenario":"ความปลอดภัยและ PDPA"},{"id":"HEP-TC1359","automation":"Auto (รอสิทธิ์ HIS Center)","scenario":"ความปลอดภัยและ PDPA"},{"id":"HEP-TC1362","automation":"Auto (รอ API รพ.)","scenario":"ลงทะเบียนด้วยข้อมูล รพ. จริง"},{"id":"HEP-TC1363","automation":"Auto (รอ API รพ.)","scenario":"ลงทะเบียนด้วยข้อมูล รพ. จริง"},{"id":"HEP-TC1365","automation":"Auto (รอ API รพ.)","scenario":"ลงทะเบียนด้วยข้อมูล รพ. จริง"},{"id":"HEP-TC1368","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1370","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1371","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1372","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1373","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1374","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1375","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1376","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1378","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1379","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1380","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1381","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1382","automation":"Auto (รอ API ทดสอบของ รพ.)","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1383","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"},{"id":"HEP-TC1384","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"},{"id":"HEP-TC1385","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"},{"id":"HEP-TC1386","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"},{"id":"HEP-TC1387","automation":"Auto (รอทีมแพทย์ยืนยันรหัส)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"},{"id":"HEP-TC1388","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"},{"id":"HEP-TC1389","automation":"Auto (รอ API รพ.)","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"}],"missingItems":[],"manualItems":[{"id":"HEP-TC1352","scenario":"API ของ รพ. ช้าหรือล่ม"},{"id":"HEP-TC1360","scenario":"ความปลอดภัยและ PDPA"},{"id":"HEP-TC1361","scenario":"ความปลอดภัยและ PDPA"},{"id":"HEP-TC1367","scenario":"หลายคนดึงข้อมูลพร้อมกัน"},{"id":"HEP-TC1369","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1377","scenario":"API ของ รพ. ตาม spec"},{"id":"HEP-TC1390","scenario":"ข้อมูลตาม spec เมื่อเข้าถึง HEP"}]},{"key":"Database","name":"ความถูกต้องฐานข้อมูล (MongoDB)","phase":"P8","order":23,"file":"Database UAT","dirty":false,"routes":"collection patient-information, hospitals, files-uploads, collection finish-*, draft-*, radiographic-results-*, medication-appointments-*, results-summaries-*, collection report-data, collection logs-activities, users","total":38,"autoImpl":38,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":0,"idRange":"HEP-TC1391–1428","specFiles":["7 spec files"],"topScenarios":[{"name":"Database - บันทึกแล้วข้อมูลเข้าฐานถูกต้อง","count":10},{"name":"Database - ค่าที่คำนวณ","count":6},{"name":"Database - ข้อมูลไม่ซ้ำ","count":5},{"name":"Database - ข้อมูลเชื่อมกันครบ","count":5},{"name":"Database - รายงานตรงกับข้อมูลต้นทาง","count":5},{"name":"Database - Audit Log และรหัสผ่าน","count":5},{"name":"Database - แบบร่างกับข้อมูลจริง","count":2}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"Display","name":"การแสดงผล (วันพิเศษ, ชื่อยาว, จอเล็ก/ซูม)","phase":"ใหม่","order":24,"file":"Display UAT","dirty":false,"routes":"/search-patient, /search-patient/\u003cpatient_id>, /patient-register/form-2?patient_id=\u003cid>&patient_type=HCV, /patient-register/form-1 … form-3, /patient-register/hep-c|hep-b/form-4 … form-7 (&mode=edit), /patient-transfer, /patient-register/hep-c|hep-b/form-6|form-7/print-view?patient_id=\u003cid>","total":32,"autoImpl":32,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":5,"idRange":"HEP-TC1758–1789","specFiles":["3 spec files"],"topScenarios":[{"name":"การแสดงผล - อายุ - วันเกิดครบรอบ","count":2},{"name":"การแสดงผล - อายุ - เกิดวันที่ 29 กุมภาพันธ์","count":2},{"name":"การแสดงผล - เลือกวันที่ - หลังเที่ยงคืน","count":2},{"name":"การแสดงผล - ชื่อยาว - ค้นหาผู้ป่วย","count":2},{"name":"การแสดงผล - ชื่อยาว - ข้อมูลผู้ป่วย","count":2},{"name":"การแสดงผล - ชื่อยาว - หัวฟอร์ม Step 4","count":2},{"name":"การแสดงผล - ชื่อยาว - โอนสิทธิผู้ป่วย","count":2},{"name":"การแสดงผล - อายุ - เกิดวันนี้","count":1}],"parkedItems":[],"missingItems":[],"manualItems":[]},{"key":"IncompleteData","name":"แจ้งเตือนข้อมูลไม่ครบ (Badge & Summary Box)","phase":"ใหม่","order":25,"file":"IncompleteData UAT","dirty":false,"routes":"/patient-register/form-1 … form-3, /patient-register/hep-c|hep-b/form-4 … form-7, /patient-register/hep-c|hep-b/form-6?patient_id=\u003cid>&patient_type=\u003cHCV|HBV>, /search-patient/\u003cpatient_id>, /patient-register/hep-c|hep-b/form-6/print-view?patient_id=\u003cid>, /patient-transfer, /patient-register/hep-c|hep-b/form-6|form-7/print-view?patient_id=\u003cid>","total":65,"autoImpl":65,"parked":0,"missing":0,"manual":0,"cancelled":0,"bugs":1,"idRange":"HEP-TC1790–1854","specFiles":["2 spec files"],"topScenarios":[{"name":"แจ้งเตือนข้อมูลไม่ครบ - ป้ายที่ขั้นที่ 1","count":12},{"name":"แจ้งเตือนข้อมูลไม่ครบ - ป้ายที่ขั้นที่ 4","count":12},{"name":"แจ้งเตือนข้อมูลไม่ครบ - กล่องแดง Step 6 HCV","count":9},{"name":"แจ้งเตือนข้อมูลไม่ครบ - ป้ายทุกหน้าและหลังบันทึก","count":8},{"name":"แจ้งเตือนข้อมูลไม่ครบ - ไม่มีกล่องแดง Step 6 HCV","count":7},{"name":"แจ้งเตือนข้อมูลไม่ครบ - กล่องแดง Step 6 HBV","count":7},{"name":"แจ้งเตือนข้อมูลไม่ครบ - การใช้งานกล่องแดง","count":6},{"name":"แจ้งเตือนข้อมูลไม่ครบ - ไม่มีกล่องแดง Step 6 HBV","count":4}],"parkedItems":[],"missingItems":[],"manualItems":[]}],"remaining":{"parkedGroups":[{"tag":"Auto (รอ API รพ.)","count":30,"ids":"HEP-TC1318–1319, HEP-TC1324–1336, HEP-TC1342, HEP-TC1344, HEP-TC1349–1351, HEP-TC1355, HEP-TC1362–1363, HEP-TC1365, HEP-TC1383–1386, HEP-TC1388–1389","samples":[]},{"tag":"Auto (รอ API ทดสอบของ รพ.)","count":13,"ids":"HEP-TC1368, HEP-TC1370–1376, HEP-TC1378–1382","samples":[]},{"tag":"Auto (รอสิทธิ์ HIS Center)","count":4,"ids":"HEP-TC1354, HEP-TC1357–1359","samples":[]},{"tag":"Auto (รอต่อ รพ. แห่งที่ 2)","count":2,"ids":"HEP-TC1353, HEP-TC1356","samples":[]},{"tag":"ทำอัตโนมัติไม่ได้ / พักไว้","count":1,"ids":"HEP-TC0792","samples":[]},{"tag":"Auto (รอแยกสิทธิ์ API)","count":1,"ids":"HEP-TC1323","samples":[]},{"tag":"Auto (รอทีมแพทย์ยืนยันรหัส)","count":1,"ids":"HEP-TC1387","samples":[]}],"manualPendingGroups":[{"group":"Patient Register","readiness":"ต้องมีเครื่องอ่านบัตรและโปรแกรมอ่านบัตร","count":13,"ids":"HEP-TC1165–1177","scenarios":["ลงทะเบียนด้วยบัตรประชาชน (เครื่องอ่านบัตร)"]},{"group":"Hospital API","readiness":"รอ API โรงพยาบาล","count":7,"ids":"HEP-TC1352, HEP-TC1360–1361, HEP-TC1367, HEP-TC1369, HEP-TC1377, HEP-TC1390","scenarios":["API ของ รพ. ช้าหรือล่ม","ความปลอดภัยและ PDPA","หลายคนดึงข้อมูลพร้อมกัน"]},{"group":"Chat","readiness":"ต้องใช้คอมพิวเตอร์ 2 เครื่องที่มีกล้องและไมค์ และแจ้งทีมก่อน (ห้องที่เปิดบนระบบทดสอบ ลบไม่ได้)","count":2,"ids":"HEP-TC1532–1533","scenarios":["ห้องประชุมทางไกล - ประชุมจริงระหว่าง 2 รพ."]},{"group":"Admin Medicine","readiness":"ต้องขออนุญาตก่อน (เปลี่ยนสถานะยาจริงบนระบบทดสอบ)","count":1,"ids":"HEP-TC1039","scenarios":["ข้อมูลยา - รายการจริง (อ่านอย่างเดียว)"]}],"envGates":[{"flag":"RUN_CHAT","files":["Chat รับ-ส่งข้อความจริงระหว่าง 2 โรงพยาบาล"]},{"flag":"RUN_REPORT","files":["ตรวจสอบจำนวนข้อมูลในไฟล์รายงาน Excel"]},{"flag":"RUN_DB","files":["Database Integrity Tests (MongoDB อ่านอย่างเดียว)"]},{"flag":"RUN_DECISION_TABLE","files":["Decision Table 2569 (E2E กับ Backend จริง)"]},{"flag":"RUN_E2E","files":["E2E เส้นทางผู้ป่วยจริง (ไม่ Mock)"]}],"poSkips":[{"file":"รอรวบรวมคำตอบ PO","line":0,"reason":"มี 5 เคสในโค้ดที่พักไว้รอการยืนยัน Requirement"}]},"bugGroups":[],"publicBugSummary":[{"name":"เส้นทาง HBV (Step 4–7 + Print + Decision Table)","phase":"P4","total":304,"bugs":43},{"name":"เส้นทาง HCV (Step 4–7 + Print + Decision Table)","phase":"P3","total":277,"bugs":41},{"name":"โหมดแก้ไขข้อมูลผู้ป่วย (Step 1–7 + เชิงลึก)","phase":"P5+","total":189,"bugs":35},{"name":"แชทจังหวัด & ห้องประชุมทางไกล (Telemed)","phase":"P7","total":79,"bugs":23},{"name":"สิทธิ์ตาม Role & Head Admin ตามจังหวัด","phase":"P6","total":80,"bugs":13},{"name":"ค้นหา, รายละเอียดผู้ป่วย & ใบพิมพ์ 4 แบบ","phase":"P5","total":117,"bugs":9},{"name":"Dashboard & Export (ทุก Role)","phase":"P1/P6","total":98,"bugs":8},{"name":"API โรงพยาบาล (HIS Center)","phase":"P8","total":73,"bugs":8},{"name":"ลงทะเบียนผู้ป่วย Step 1–3 & เส้นทาง Step 1→7","phase":"P2","total":127,"bugs":5},{"name":"การแสดงผล (วันพิเศษ, ชื่อยาว, จอเล็ก/ซูม)","phase":"ใหม่","total":32,"bugs":5},{"name":"Login / Logout & Session Refresh","phase":"P1","total":30,"bugs":4},{"name":"จัดการยา (Super Admin)","phase":"P6","total":56,"bugs":4},{"name":"จัดการผู้ดูแล (Super Admin)","phase":"P6","total":80,"bugs":3},{"name":"จัดการโรงพยาบาล (Super Admin)","phase":"P6","total":50,"bugs":3},{"name":"แชท – แนบใบสรุปเคส","phase":"P7","total":22,"bugs":2},{"name":"ประวัติการใช้งาน (Audit Log)","phase":"P6","total":21,"bugs":1},{"name":"หน้า Error / 404 / 500 / Boundary","phase":"P7","total":18,"bugs":1},{"name":"แจ้งเตือนข้อมูลไม่ครบ (Badge & Summary Box)","phase":"ใหม่","total":65,"bugs":1}]};
+
+    // Theme init
+    const savedTheme = localStorage.getItem("hep-cov-theme");
+    const initTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", initTheme);
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("hep-cov-theme", next);
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "hep-plus-coverage.json";
+      a.click();
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function switchTab(name) {
+      for (const t of ["overview", "modules", "remaining", "bugs"]) {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        document.getElementById("tab-" + t).classList.toggle("active", t === name);
+      }
+    }
+
+    // ---------- Header & KPIs ----------
+    function renderTop() {
+      const t = DATA.totals;
+      const g = DATA.git;
+      document.getElementById("header-badges").innerHTML = [
+        `<span class="badge b-primary">Playwright · ${t.specCount} specs · ${t.pageObjectCount} POM</span>`,
+        `<span class="badge b-success">${t.routeCount} Routes ทั้งหมด</span>`,
+        DATA.isPublic ? `<span class="badge b-purple">Public Summary Mode</span>` : "",
+        DATA.sync.ok
+          ? `<span class="badge b-success">✔ UAT ตรงกับโค้ด 100%</span>`
+          : `<span class="badge b-error">⚠ UAT ไม่ตรงกับโค้ด (${DATA.sync.missingCount + DATA.sync.orphanCount})</span>`,
+        `<span class="badge">อัปเดต: ${esc(DATA.generatedAt)}</span>`,
+      ].filter(Boolean).join("");
+
+      const verBits = [];
+      if (DATA.plan?.version) verBits.push(`Test Plan ${DATA.plan.version}`);
+      if (DATA.latestResults?.version) verBits.push(`ผลรัน ${DATA.latestResults.version}`);
+      if (g.branch) verBits.push(`git ${g.branch}@${g.sha}${g.dirtyCount ? ` (working tree +${g.dirtyCount})` : ""}`);
+      document.getElementById("header-sub").textContent = `ข้อมูลสดจาก ${t.uatFiles} ไฟล์ UAT (${t.totalUat.toLocaleString()} เคส) · ${verBits.join(" · ")}`;
+
+      document.getElementById("tab-modules").textContent = `2. มีเทสอะไรบ้าง (${t.uatFiles} โมดูล)`;
+      document.getElementById("tab-bugs").textContent = `4. Known Bugs บน Dev (${t.totalKnownBugCases})`;
+
+      if (!DATA.sync.ok) {
+        const b = document.getElementById("sync-banner");
+        b.classList.remove("hidden");
+        b.style.borderColor = "var(--error)";
+        b.innerHTML = `<strong style="color:var(--error)">พบความไม่ตรงกันระหว่างไฟล์ UAT กับโค้ดเทส:</strong> Auto ที่ยังไม่มีเทส ${DATA.sync.missingCount} เคส · เทสที่ไม่มีแถวใน UAT ${DATA.sync.orphanCount} เคส (รัน <span class="mono">npm run check:uat</span> เพื่อดูรายละเอียด)`;
+      }
+
+      const remTotal = t.autoParked + t.autoMissing + t.manualPending;
+      const lr = DATA.latestResults;
+      const passRateStr = lr?.totals?.passRate ? `${(lr.totals.passRate * 100).toFixed(1)}%` : "-";
+
+      document.getElementById("kpi-strip").innerHTML = `
+        <div class="card">
+          <div class="between"><span class="xs muted">ความครอบคลุม Auto</span><span class="badge b-success">${t.autoPct}%</span></div>
+          <div class="kpi-val num">${t.autoImpl.toLocaleString()}</div>
+          <div class="xs muted">จาก ${t.autoTotal.toLocaleString()} เคส Auto (${t.pwTotalBlocks.toLocaleString()} test blocks)</div>
+          <div class="bar bar-sm" style="margin-top:10px;"><div class="bar-fill" style="width:${t.autoPct}%; background:var(--success);"></div></div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="xs muted">เคส UAT ทั้งหมด</span><span class="badge b-primary">${t.uatFiles} โมดูล</span></div>
+          <div class="kpi-val num">${t.totalUat.toLocaleString()}</div>
+          <div class="xs muted">Auto ${t.autoTotal.toLocaleString()} · Manual ${t.manualTotal} · ยกเลิก ${t.cancelledTotal}</div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="xs muted">งานเทสที่ยังเหลือ</span><span class="badge b-warning">คงค้าง</span></div>
+          <div class="kpi-val num">${remTotal.toLocaleString()}</div>
+          <div class="xs muted">Auto พักไว้ ${t.autoParked} · Auto ขาด ${t.autoMissing} · Manual รอรัน ${t.manualPending}</div>
+        </div>
+        <div class="card">
+          <div class="between"><span class="xs muted">Known Bugs บน Dev</span><span class="badge b-error">Pass ${passRateStr}</span></div>
+          <div class="kpi-val num">${t.totalKnownBugCases.toLocaleString()}</div>
+          <div class="xs muted">OMAP ${t.omapCardsCount} การ์ด (${t.omapBugCases}) · ยังไม่เปิดการ์ด ${t.noCardBugCases}</div>
+        </div>
+      `;
+
+      document.getElementById("footer-left").textContent = DATA.isPublic
+        ? `สรุปความครอบคลุมอัตโนมัติ (Public Summary · ${t.uatFiles} โมดูล · ${t.totalUat.toLocaleString()} เคส)`
+        : `แหล่งข้อมูล: docs/HEP-Plus-*-UAT.xlsx (${t.uatFiles} ไฟล์) · ${DATA.latestResults?.file || ""} · playwright test --list`;
+    }
+
+    // ---------- Tab 1: Overview ----------
+    function renderOverview() {
+      const t = DATA.totals;
+      const C = 2 * Math.PI * 56; // 351.86
+      const segs = [
+        { label: "Auto เขียนเสร็จแล้ว", val: t.autoImpl, color: "var(--success)" },
+        { label: "Auto พักไว้ (รอ API / PO)", val: t.autoParked, color: "var(--warning)" },
+        { label: "Auto ยังไม่เขียน", val: t.autoMissing, color: "var(--error)" },
+        { label: "Manual Test", val: t.manualTotal, color: "var(--purple)" },
+        { label: "ยกเลิก", val: t.cancelledTotal, color: "var(--muted)" },
+      ].filter((s) => s.val > 0);
+
+      let offset = 0;
+      const circles = segs.map((s) => {
+        const len = t.totalUat ? (s.val / t.totalUat) * C : 0;
+        const c = `<circle cx="76" cy="76" r="56" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" />`;
+        offset += len;
+        return c;
+      }).join("");
+
+      const autoShare = t.totalUat ? ((t.autoImpl / t.totalUat) * 100).toFixed(1) : "0.0";
+      const lr = DATA.latestResults?.totals;
+
+      document.getElementById("donut-card").innerHTML = `
+        <div>
+          <h2>สัดส่วนเทสเคสทั้งหมด (${t.totalUat.toLocaleString()} เคส)</h2>
+          <p class="xs muted">คำนวณสดจากไฟล์ UAT ทุกโมดูลเทียบกับโค้ด Playwright</p>
+        </div>
+        <div class="row" style="gap:20px; margin:6px 0;">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 152 152" width="152" height="152" style="transform:rotate(-90deg)">
+              <circle cx="76" cy="76" r="56" fill="none" stroke="var(--track)" stroke-width="18" />
+              ${circles}
+            </svg>
+            <div class="donut-center">
+              <strong style="font-size:22px;" class="num">${autoShare}%</strong>
+              <span class="xs muted">เป็น Auto แล้ว</span>
+            </div>
+          </div>
+          <div class="stack" style="flex:1; min-width:170px; gap:8px;">
+            ${segs.map((s) => `
+              <div class="between xs">
+                <span class="row" style="gap:7px;"><span class="dot" style="background:${s.color}"></span>${esc(s.label)}</span>
+                <strong class="num">${s.val.toLocaleString()} (${((s.val / t.totalUat) * 100).toFixed(1)}%)</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        ${lr ? `
+          <div class="grid-3" style="padding-top:10px; border-top:1px solid var(--border); text-align:center;">
+            <div class="subcard"><div class="xs muted">${esc(DATA.latestResults.version)} Pass</div><strong style="color:var(--success); font-size:16px;" class="num">${lr.pass.toLocaleString()}</strong></div>
+            <div class="subcard"><div class="xs muted">${esc(DATA.latestResults.version)} Fail (Bug)</div><strong style="color:var(--error); font-size:16px;" class="num">${lr.fail.toLocaleString()}</strong></div>
+            <div class="subcard"><div class="xs muted">${esc(DATA.latestResults.version)} Skipped</div><strong class="num" style="font-size:16px;">${lr.skipped.toLocaleString()}</strong></div>
+          </div>
+        ` : ""}
+      `;
+
+      // Phases
+      const phases = DATA.plan?.phases ?? [];
+      document.getElementById("phase-card").innerHTML = `
+        <div class="between">
+          <div>
+            <h2>ความคืบหน้าราย Phase (${esc(DATA.plan?.version || "Plan")})</h2>
+            <p class="xs muted">ดึงจากชีต Phase &amp; Schedule + ชุดเคสใหม่ที่เพิ่มหลัง Test Plan</p>
+          </div>
+          ${DATA.plan?.expectedEnd ? `<span class="badge b-primary">คาดจบ: ${esc(DATA.plan.expectedEnd)}</span>` : ""}
+        </div>
+        <div class="stack" style="gap:10px;">
+          ${phases.map((p) => {
+            const pct = p.planned ? Math.min(100, Math.round((p.done / p.planned) * 100)) : 100;
+            const color = p.isNew ? "var(--primary)" : pct >= 100 ? "var(--success)" : "var(--warning)";
+            const bClass = p.isNew ? "b-primary" : pct >= 100 ? "b-success" : "b-warning";
+            const bText = p.isNew ? "★ ใหม่ 100%" : pct >= 100 ? "✔ 100%" : `● ${pct}%`;
+            return `
+              <div>
+                <div class="between xs" style="margin-bottom:4px;">
+                  <span class="row" style="gap:6px;"><span class="badge mono">${esc(p.id)}</span><strong>${esc(p.name)}</strong></span>
+                  <span class="row" style="gap:6px;"><span class="muted num">${p.done}/${p.planned}</span><span class="badge ${bClass}">${bText}</span></span>
+                </div>
+                <div class="bar"><div class="bar-fill" style="width:${pct}%; background:${color};"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // Multi-layer strip
+      const dbMod = DATA.modules.find((m) => m.key === "Database");
+      const dbCount = dbMod ? dbMod.autoImpl : 0;
+      const uiCount = t.autoImpl - dbCount;
+      document.getElementById("layers-card").innerHTML = `
+        <div>
+          <h2>มิติการทดสอบในโปรเจกต์ (Multi-Layer)</h2>
+          <p class="xs muted">นับจำนวนไฟล์และเคสจริงจากโฟลเดอร์ <span class="mono">tests/</span>, <span class="mono">bruno/</span> และ <span class="mono">perf/k6/</span></p>
+        </div>
+        <div class="grid-4">
+          <div class="subcard">
+            <div class="between xs"><strong>UI + API (Playwright)</strong><span class="badge b-success">CI พร้อม</span></div>
+            <div style="font-size:20px; font-weight:700; margin:6px 0 2px;" class="num">${uiCount.toLocaleString()} เคส</div>
+            <p class="xs muted">${t.specCount - (dbMod?.specFiles.length || 0)} spec files · ${t.pageObjectCount} Page Objects</p>
+          </div>
+          <div class="subcard">
+            <div class="between xs"><strong>Database (MongoDB)</strong><span class="badge b-warning">รอรัน Dev</span></div>
+            <div style="font-size:20px; font-weight:700; margin:6px 0 2px;" class="num">${dbCount} เคส</div>
+            <p class="xs muted">${dbMod?.specFiles.length || 0} spec files · อ่านอย่างเดียว + ตรวจผลหลังบันทึก (RUN_DB=1)</p>
+          </div>
+          <div class="subcard">
+            <div class="between xs"><strong>API Smoke (Bruno)</strong><span class="badge b-success">พร้อมใช้</span></div>
+            <div style="font-size:20px; font-weight:700; margin:6px 0 2px;" class="num">${t.brunoCount} requests</div>
+            <p class="xs muted">คอลเลกชัน <span class="mono">bruno/hep-plus-api</span> สำหรับยิงเช็กสัญญา API ตรง</p>
+          </div>
+          <div class="subcard">
+            <div class="between xs"><strong>Performance (k6)</strong><span class="badge b-warning">บางส่วน</span></div>
+            <div style="font-size:20px; font-weight:700; margin:6px 0 2px;" class="num">${t.k6Count} scripts</div>
+            <p class="xs muted">Baseline (smoke/load/stress) + Telemed rooms (รออนุญาตรันบน Dev)</p>
+          </div>
+        </div>
+      `;
+
+      // Role & Route Matrix
+      const roles = DATA.plan?.roleMatrix ?? [];
+      document.getElementById("roles-card").innerHTML = `
+        <div>
+          <h2>ตารางสิทธิ์และหน้าเว็บหลัก (Role Matrix · ${roles.length} เมนูหลัก / ${t.routeCount} Routes ทั้งหมด)</h2>
+          <p class="xs muted">ดึงจากชีต Role Matrix ใน Test Plan เทียบกับ <span class="mono">ROUTES</span> ใน <span class="mono">utils/constants.ts</span></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>หมวด</th><th>เมนู / หน้า</th><th>Route</th><th>Admin รพ.</th><th>Head Admin</th><th>Super Admin</th><th>หมายเหตุ / ขอบเขต</th></tr>
+            </thead>
+            <tbody>
+              ${roles.map((r) => `
+                <tr>
+                  <td class="muted">${esc(r.group)}</td>
+                  <td><strong>${esc(r.menu)}</strong></td>
+                  <td class="mono">${esc(r.route)}</td>
+                  <td>${esc(r.admin)}</td>
+                  <td>${esc(r.headAdmin)}</td>
+                  <td>${esc(r.superAdmin)}</td>
+                  <td class="muted">${esc(r.note)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ---------- Tab 2: Modules ----------
+    let modFilter = "all";
+    const expandedMods = new Set();
+
+    function setModFilter(f) { modFilter = f; renderModules(); }
+    function toggleMod(k) {
+      if (expandedMods.has(k)) expandedMods.delete(k);
+      else expandedMods.add(k);
+      renderModules();
+    }
+
+    function renderModules() {
+      const counts = {
+        all: DATA.modules.length,
+        done: DATA.modules.filter((m) => m.parked === 0 && m.missing === 0).length,
+        wip: DATA.modules.filter((m) => m.parked > 0 || m.missing > 0).length,
+        manual: DATA.modules.filter((m) => m.manual > 0).length,
+        bugs: DATA.modules.filter((m) => m.bugs > 0).length,
+        dirty: DATA.modules.filter((m) => m.dirty).length,
+      };
+      const chips = [
+        ["all", `ทั้งหมด (${counts.all})`],
+        ["done", `Auto ครบ 100% (${counts.done})`],
+        ["wip", `มี Auto ค้าง/พักไว้ (${counts.wip})`],
+        ["manual", `มี Manual (${counts.manual})`],
+        ["bugs", `มี Known Bug (${counts.bugs})`],
+      ];
+      if (counts.dirty > 0) chips.push(["dirty", `เพิ่ม/แก้ยังไม่ Commit (${counts.dirty})`]);
+      document.getElementById("mod-filters").innerHTML = chips
+        .map(([k, lbl]) => `<button class="chip-btn ${modFilter === k ? "active" : ""}" onclick="setModFilter('${k}')">${lbl}</button>`)
+        .join("");
+
+      const q = (document.getElementById("mod-search").value || "").trim().toLowerCase();
+      const sort = document.getElementById("mod-sort").value;
+
+      let list = DATA.modules.filter((m) => {
+        if (modFilter === "done" && (m.parked > 0 || m.missing > 0)) return false;
+        if (modFilter === "wip" && m.parked === 0 && m.missing === 0) return false;
+        if (modFilter === "manual" && m.manual === 0) return false;
+        if (modFilter === "bugs" && m.bugs === 0) return false;
+        if (modFilter === "dirty" && !m.dirty) return false;
+        if (q) {
+          const hay = [m.key, m.name, m.phase, m.routes, m.idRange, m.specFiles.join(" "), m.topScenarios.map((s) => s.name).join(" ")].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "total") list.sort((a, b) => b.total - a.total);
+      else if (sort === "bugs") list.sort((a, b) => b.bugs - a.bugs);
+      else if (sort === "remaining") list.sort((a, b) => (b.parked + b.missing + b.manual) - (a.parked + a.missing + a.manual));
+      else list.sort((a, b) => a.order - b.order);
+
+      const sumTotal = list.reduce((s, m) => s + m.total, 0);
+      const sumImpl = list.reduce((s, m) => s + m.autoImpl, 0);
+      document.getElementById("mod-count").textContent =
+        `แสดง ${list.length} จาก ${DATA.modules.length} โมดูล · รวม ${sumTotal.toLocaleString()} เคส (Auto เสร็จแล้ว ${sumImpl.toLocaleString()} เคส) · คลิกแต่ละโมดูลเพื่อดูรายละเอียด`;
+
+      document.getElementById("mod-list").innerHTML = list.map((m) => {
+        const autoTotal = m.autoImpl + m.parked + m.missing;
+        const pct = autoTotal ? Math.round((m.autoImpl / autoTotal) * 100) : 100;
+        const open = expandedMods.has(m.key);
+        const statusBadge = m.missing > 0
+          ? `<span class="badge b-error">ขาดเทส ${m.missing}</span>`
+          : m.parked > 0
+          ? `<span class="badge b-warning">Auto ${pct}% (พักไว้ ${m.parked})</span>`
+          : m.dirty
+          ? `<span class="badge b-primary">★ ใหม่/แก้ใน Working Tree · 100%</span>`
+          : `<span class="badge b-success">✔ Auto ครบ</span>`;
+
+        return `
+          <div class="mod-item">
+            <button class="mod-head" onclick="toggleMod('${esc(m.key)}')">
+              <div style="flex:1; min-width:220px;">
+                <div class="row" style="margin-bottom:4px;">
+                  <span class="badge mono">${esc(m.phase)}</span>
+                  <strong>${esc(m.name)}</strong>
+                  ${statusBadge}
+                  ${m.bugs > 0 ? `<span class="badge b-error">Bug ${m.bugs}</span>` : ""}
+                  ${m.manual > 0 ? `<span class="badge b-purple">Manual ${m.manual}</span>` : ""}
+                </div>
+                <div class="xs mono muted">${esc(m.routes)}</div>
+              </div>
+              <div class="row" style="gap:12px;">
+                <div style="width:130px;">
+                  <div class="between xs" style="margin-bottom:3px;"><span class="muted">Auto</span><strong class="num">${m.autoImpl}/${autoTotal}</strong></div>
+                  <div class="bar bar-sm"><div class="bar-fill" style="width:${pct}%; background:${m.parked > 0 || m.missing > 0 ? "var(--warning)" : "var(--success)"};"></div></div>
+                </div>
+                <span class="xs muted">${open ? "▲" : "▼"}</span>
+              </div>
+            </button>
+            ${open ? `
+              <div class="mod-body stack xs" style="gap:10px;">
+                <div class="grid-2">
+                  <div>
+                    <div style="font-weight:700; margin-bottom:4px;">กลุ่ม Test Scenarios หลัก</div>
+                    <ul style="margin:0; padding-left:18px;" class="muted">
+                      ${m.topScenarios.map((s) => `<li>${esc(s.name)} (${s.count} เคส)</li>`).join("") || "<li>-</li>"}
+                    </ul>
+                  </div>
+                  <div class="stack" style="gap:6px;">
+                    <div><strong>ไฟล์ UAT:</strong> <span class="mono">${esc(m.file)}</span></div>
+                    <div><strong>Test Case IDs:</strong> <span class="mono">${esc(m.idRange)}</span></div>
+                    <div><strong>Spec Files (${m.specFiles.length}):</strong> <span class="mono">${esc(m.specFiles.join(", ") || "-")}</span></div>
+                  </div>
+                </div>
+                ${m.parkedItems.length ? `
+                  <div class="subcard" style="background:var(--card);">
+                    <strong style="color:var(--warning)">Auto ที่พักไว้ (${m.parkedItems.length} เคส):</strong>
+                    <div class="muted" style="margin-top:4px;">${m.parkedItems.slice(0, 8).map((p) => `<span class="mono">${esc(p.id)}</span> (${esc(p.automation)})`).join(" · ")}${m.parkedItems.length > 8 ? ` · และอีก ${m.parkedItems.length - 8} เคส` : ""}</div>
+                  </div>
+                ` : ""}
+                ${m.manualItems.length ? `
+                  <div class="subcard" style="background:var(--card);">
+                    <strong style="color:var(--purple)">เคส Manual (${m.manualItems.length} เคส):</strong>
+                    <div class="muted" style="margin-top:4px;">${m.manualItems.slice(0, 8).map((x) => `<span class="mono">${esc(x.id)}</span> (${esc(x.scenario)})`).join(" · ")}${m.manualItems.length > 8 ? ` · และอีก ${m.manualItems.length - 8} เคส` : ""}</div>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("") || `<div class="card muted xs" style="text-align:center;">ไม่พบโมดูลที่ตรงกับคำค้นหา</div>`;
+    }
+
+    // ---------- Tab 3: Remaining ----------
+    let remFilter = "all";
+    function setRemFilter(f) { remFilter = f; renderRemaining(); }
+
+    function renderRemaining() {
+      const r = DATA.remaining;
+      const blockers = DATA.plan?.blockers ?? [];
+      const chips = [
+        ["all", "ทั้งหมด"],
+        ["parked", `1. Auto พักไว้ (${DATA.totals.autoParked})`],
+        ["manual", `2. Manual ยังไม่รัน (${DATA.totals.manualPending})`],
+        ["gated", `3. เทสต้องเปิด Flag / พักรอ PO`],
+        ["blockers", `4. ประเด็นรอปลดล็อกจาก Test Plan (${blockers.length})`],
+      ];
+      document.getElementById("rem-filters").innerHTML = chips
+        .map(([k, lbl]) => `<button class="chip-btn ${remFilter === k ? "active" : ""}" onclick="setRemFilter('${k}')">${lbl}</button>`)
+        .join("");
+
+      const blocks = [];
+
+      if (remFilter === "all" || remFilter === "parked") {
+        blocks.push(`
+          <div class="card stack">
+            <div class="between">
+              <div>
+                <span class="badge b-warning">Auto ที่ยังไม่ได้เขียนโค้ด (${DATA.totals.autoParked} เคส)</span>
+                <h2 style="margin-top:6px;">1. เคส Auto ที่พักไว้ (ดึงสดจากคอลัมน์ Automation Type ใน UAT)</h2>
+              </div>
+            </div>
+            <div class="grid-2">
+              ${r.parkedGroups.map((g) => `
+                <div class="subcard stack" style="gap:6px;">
+                  <div class="between"><strong>${esc(g.tag)}</strong><span class="badge b-warning num">${g.count} เคส</span></div>
+                  <div class="xs mono">${esc(g.ids)}</div>
+                  <div class="xs muted">${g.samples.map((s) => esc(s)).join("<br/>")}</div>
+                </div>
+              `).join("") || `<p class="xs muted">ไม่มีเคส Auto ที่พักไว้</p>`}
+            </div>
+          </div>
+        `);
+      }
+
+      if (remFilter === "all" || remFilter === "manual") {
+        blocks.push(`
+          <div class="card stack">
+            <div>
+              <span class="badge b-purple">Manual Test (${DATA.totals.manualPending} ยังไม่รัน · Pass ${DATA.totals.manualPass} · Fail ${DATA.totals.manualFail})</span>
+              <h2 style="margin-top:6px;">2. เคส Manual ที่ยังไม่ได้ทดสอบ</h2>
+            </div>
+            <div class="grid-2">
+              ${r.manualPendingGroups.map((g) => `
+                <div class="subcard stack" style="gap:5px;">
+                  <div class="between"><strong>${esc(g.group)}</strong><span class="badge b-purple num">${g.count} เคส</span></div>
+                  <div class="xs"><strong>เงื่อนไขความพร้อม:</strong> ${esc(g.readiness)}</div>
+                  <div class="xs mono muted">${esc(g.ids)}</div>
+                  <div class="xs muted">${g.scenarios.map(esc).join(" · ")}</div>
+                </div>
+              `).join("") || `<p class="xs muted">ทดสอบเคส Manual ครบทุกเคสแล้ว</p>`}
+            </div>
+          </div>
+        `);
+      }
+
+      if (remFilter === "all" || remFilter === "gated") {
+        blocks.push(`
+          <div class="card stack">
+            <div>
+              <span class="badge b-primary">ตรวจพบจากโค้ด spec โดยตรง</span>
+              <h2 style="margin-top:6px;">3. เทสที่ต้องเปิด Flag รันแยก &amp; เคสที่ติด test.skip รอ PO</h2>
+            </div>
+            <div class="grid-2">
+              <div class="subcard stack" style="gap:6px;">
+                <strong>Env Flags ที่ไม่รันในรอบปกติ / CI (${r.envGates.length} ชุด)</strong>
+                ${r.envGates.map((e) => `
+                  <div class="xs"><span class="badge mono b-primary">${esc(e.flag)}=1</span> <span class="mono muted">${esc(e.files.join(", "))}</span></div>
+                `).join("")}
+              </div>
+              <div class="subcard stack" style="gap:6px;">
+                <strong>เคสติด test.skip รอคำตอบ PO ในโค้ด (${r.poSkips.length} จุด)</strong>
+                ${r.poSkips.map((p) => `
+                  <div class="xs">${p.line ? `<span class="mono">${esc(p.file)}:${p.line}</span> — ` : `<strong>${esc(p.file)}:</strong> `}<span class="muted">${esc(p.reason)}</span></div>
+                `).join("") || `<p class="xs muted">ไม่มี</p>`}
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (remFilter === "all" || remFilter === "blockers") {
+        blocks.push(`
+          <div class="card stack">
+            <div>
+              <span class="badge b-error">จาก Test Plan ชีต Dashboard ความคืบหน้า</span>
+              <h2 style="margin-top:6px;">4. เรื่องที่รอหัวหน้าทีม / PM / PO / Dev ช่วยปลดล็อก (${blockers.length} เรื่อง)</h2>
+            </div>
+            <div class="grid-2">
+              ${blockers.map((b) => `
+                <div class="subcard stack" style="gap:4px;">
+                  <div class="between xs">
+                    <span class="badge ${b.status.includes("Dev") ? "b-error" : "b-warning"}">${esc(b.status)}</span>
+                    <span class="muted">${esc(b.metric)} · ${esc(b.phase)}</span>
+                  </div>
+                  <div class="xs">${esc(b.title)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `);
+      }
+
+      document.getElementById("rem-body").innerHTML = blocks.join("");
+    }
+
+    // ---------- Tab 4: Bugs ----------
+    let bugFilter = "all";
+    function setBugFilter(f) { bugFilter = f; renderBugs(); }
+
+    function renderBugs() {
+      const t = DATA.totals;
+      document.getElementById("bug-kpis").innerHTML = `
+        <div class="card"><div class="xs muted">Known Bug ทั้งหมด</div><div class="kpi-val num" style="color:var(--error)">${t.totalKnownBugCases}</div><div class="xs muted">รวมเคสที่ติดตามการแก้ไข</div></div>
+        <div class="card"><div class="xs muted">เปิดการ์ดติดตามแล้ว</div><div class="kpi-val num" style="color:var(--warning)">${t.omapCardsCount} การ์ด</div><div class="xs muted">ครอบคลุม ${t.omapBugCases} เคส</div></div>
+        <div class="card"><div class="xs muted">รอเปิดการ์ดติดตาม</div><div class="kpi-val num" style="color:var(--primary)">${t.noCardBugCases}</div><div class="xs muted">เคสที่พบแล้วรอเปิดการ์ด</div></div>
+        <div class="card"><div class="xs muted">จุด test.fail() ในโค้ด</div><div class="kpi-val num">${t.failCallCount}</div><div class="xs muted">แจ้งเตือนทันทีเมื่อแก้ไขเสร็จ</div></div>
+      `;
+
+      if (DATA.isPublic) {
+        const searchCard = document.getElementById("bug-search").closest(".card");
+        if (searchCard) searchCard.classList.add("hidden");
+        document.getElementById("bug-count").innerHTML =
+          `<div class="subcard xs"><strong>🔒 โหมด Public ปลอดภัย:</strong> แสดงเฉพาะจำนวน Known Bugs รวมรายโมดูล โดยซ่อนรายละเอียดอาการบั๊ก ช่องโหว่ความปลอดภัย เลขการ์ดภายใน และ URL ของระบบทดสอบ</div>`;
+        const maxB = Math.max(...DATA.publicBugSummary.map((x) => x.bugs), 1);
+        document.getElementById("bug-list").className = "card stack";
+        document.getElementById("bug-list").innerHTML = `
+          <h2>สรุปจำนวน Known Bugs แยกรายโมดูล (${DATA.publicBugSummary.length} โมดูล)</h2>
+          <div class="stack" style="gap:10px; margin-top:6px;">
+            ${DATA.publicBugSummary.map((m) => {
+              const w = Math.max(4, Math.round((m.bugs / maxB) * 100));
+              const rate = m.total ? ((m.bugs / m.total) * 100).toFixed(1) : "0.0";
+              return `
+                <div>
+                  <div class="between xs" style="margin-bottom:4px;">
+                    <span class="row" style="gap:6px;"><span class="badge mono">${esc(m.phase)}</span><strong>${esc(m.name)}</strong></span>
+                    <span class="row" style="gap:8px;"><span class="muted num">${rate}% ของโมดูล</span><span class="badge b-error num">${m.bugs} เคส</span></span>
+                  </div>
+                  <div class="bar bar-sm"><div class="bar-fill" style="width:${w}%; background:var(--error);"></div></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const chips = [
+        ["all", "ทั้งหมด"],
+        ["omap", "มีการ์ด OMAP"],
+        ["nocard", "ยังไม่เปิดการ์ด"],
+        ["new", `เพิ่มใหม่ใน README (+${t.newBugsAfterResults})`],
+      ];
+      document.getElementById("bug-filters").innerHTML = chips
+        .map(([k, lbl]) => `<button class="chip-btn ${bugFilter === k ? "active" : ""}" onclick="setBugFilter('${k}')">${lbl}</button>`)
+        .join("");
+
+      const q = (document.getElementById("bug-search").value || "").trim().toLowerCase();
+      const list = DATA.bugGroups.filter((b) => {
+        if (bugFilter === "omap" && !b.hasCard) return false;
+        if (bugFilter === "nocard" && b.hasCard) return false;
+        if (bugFilter === "new" && !b.isNew) return false;
+        if (q) {
+          const hay = [b.card, b.mod, b.tcs, b.desc].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const sumCases = list.reduce((s, b) => s + b.count, 0);
+      document.getElementById("bug-count").textContent = `แสดง ${list.length} กลุ่มปัญหา · รวม ${sumCases} เคส`;
+
+      document.getElementById("bug-list").innerHTML = list.map((b) => {
+        const badgeClass = b.isNew ? "b-primary" : b.hasCard ? "b-warning mono" : "b-error";
+        return `
+          <div class="card stack" style="gap:8px;">
+            <div class="between">
+              <div class="row">
+                <span class="badge ${badgeClass}">${esc(b.card)}</span>
+                <strong class="xs">${esc(b.mod)}</strong>
+              </div>
+              <span class="badge num">${b.count} เคส</span>
+            </div>
+            <p class="xs muted">${esc(b.desc)}</p>
+            <div class="subcard xs mono" style="padding:7px 10px; word-break:break-word;">${esc(b.tcs)}</div>
+          </div>
+        `;
+      }).join("") || `<div class="card xs muted" style="text-align:center;">ไม่พบรายการที่ตรงกับคำค้นหา</div>`;
+    }
+
+    renderTop();
+    renderOverview();
+    renderModules();
+    renderRemaining();
+    renderBugs();
+  </script>
+</body>
+</html>
