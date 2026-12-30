@@ -212,6 +212,10 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .others .button { padding-inline: .25rem; }
 .line-id { color: var(--text); user-select: all; }
+.add-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.copy-line { min-height: 2.9rem; padding-inline: 1.25rem; cursor: pointer; }
+.copy-line[hidden], .line-copied:empty { display: none; }
+.line-copied { flex: 1 1 100%; font-weight: 600; }
 .copied { font-weight: 600; }
 .copied:empty { display: none; }
 .health { margin-top: 2rem; }
@@ -281,7 +285,7 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .account { padding: 1.25rem; }
   .account > div { flex: 1 1 100%; }
   .qr img { width: min(100%, 16rem); margin-inline: auto; }
-  .copy-account { width: 100%; }
+  .copy-account, .copy-line { width: 100%; }
 
   /* Always one tap away from writing to the coach */
   .bar {

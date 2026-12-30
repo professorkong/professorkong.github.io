@@ -1,5 +1,5 @@
 // Coach Kong: draws the sample weeks, opens the award photos, writes the visitor's
-// first message, and copies the account number.
+// first message, and copies the account number and the LINE ID.
 // Nothing is stored or sent. Without this script all weeks and plain contact links show.
 (function () {
   // --- Sample week ---
@@ -140,22 +140,24 @@
   form.hidden = false;
   write();
 
-  // --- Account number ---
-  const account = document.querySelector(".account");
-  const copyAccount = account.querySelector(".copy-account");
-  const accountCopied = account.querySelector(".account-copied");
-  copyAccount.addEventListener("click", async function () {
-    const number = account.querySelector(".number");
-    accountCopied.textContent = "";
-    try {
-      await navigator.clipboard.writeText(number.textContent);
-      accountCopied.textContent = "คัดลอกเลขบัญชีแล้ว";
-    } catch {
-      getSelection().selectAllChildren(number);
-      accountCopied.textContent = "คัดลอกไม่ได้ กดค้างที่เลขบัญชีเพื่อคัดลอกเอง";
-    }
-  });
-  copyAccount.hidden = false;
+  // --- Copy buttons for the account number and the LINE ID ---
+  // copies a piece of text on the page; if the browser refuses, selects it instead
+  function copyButton(button, source, status, name) {
+    button.addEventListener("click", async function () {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = `คัดลอก${name}แล้ว`;
+      } catch {
+        getSelection().selectAllChildren(source);
+        status.textContent = `คัดลอกไม่ได้ กดค้างที่${name}เพื่อคัดลอกเอง`;
+      }
+    });
+    button.hidden = false;
+  }
+  const find = (selector) => document.querySelector(selector);
+  copyButton(find(".copy-account"), find(".number"), find(".account-copied"), "เลขบัญชี");
+  copyButton(find(".copy-line"), find(".line-id"), find(".line-copied"), "ไอดีไลน์");
 
   // --- The button in the header (or the bar on phones) steps aside while another way to ask is on screen ---
   const onScreen = new Set();
