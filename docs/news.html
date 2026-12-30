@@ -1,356 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News | Kongpob Ontong</title>
+  <meta name="description" content="Career, project and running news from Kongpob Ontong.">
+  <meta property="og:title" content="News | Kongpob Ontong">
+  <meta property="og:description" content="Career, project and running news from Kongpob Ontong.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://professorkong.github.io/news.html">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KONGPOB ONTONG | News</title>
-  <style>
-    html, body {
-      overflow-x: hidden;
-      height: 100%;
-    }
-    body {
-      margin: 0;
-      font-family: 'Merriweather', serif;
-      background: #f9f9f9;
-      color: #333;
-      scroll-behavior: smooth;
-    }
-.footer {
-  text-align: center;
-  font-size: 13px;
-  color: #777;
-  padding: 20px 0;
-}
-.dark-mode .footer {
-  color: #aaa;
-}
-
-    .navbar {
-      background-color: #003366;
-      color: white;
-      padding: 6px 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 999;
-      flex-wrap: wrap;
-      box-sizing: border-box;
-    }
-
-    .navbar a {
-      background-color: rgba(255, 255, 255, 0.1);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: 20px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-      font-size: 14px;
-    }
-
-    .navbar a::after {
-      content: "";
-      position: absolute;
-      width: 0%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      background: rgba(255, 255, 255, 0.3);
-      z-index: 0;
-      transition: width 0.4s ease;
-    }
-
-    .navbar a:hover::after {
-      width: 100%;
-    }
-
-    .navbar a:hover {
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
-      text-decoration: none;
-    }
-
-    #theme-toggle {
-      background-color: rgba(255, 255, 255, 0.2);
-      border: none;
-      border-radius: 20px;
-      padding: 4px 8px;
-      font-size: 16px;
-      cursor: pointer;
-      color: white;
-      transition: background-color 0.3s ease, transform 0.3s ease;
-      line-height: 1;
-    }
-
-    #theme-toggle:hover {
-      background-color: rgba(255, 255, 255, 0.3);
-    }
-
-    #theme-toggle:active {
-      transform: rotate(20deg) scale(1.1);
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 65px auto 30px auto;
-      background: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      padding: 30px;
-      border-radius: 8px;
-    }
-
-    h1 {
-      color: #003366;
-      text-align: center;
-      margin-bottom: 40px;
-      font-weight: 700;
-    }
-
-    .news-item {
-      background: #f0f4f8;
-      border: 1px solid #ddd;
-      padding: 25px 30px;
-      margin-bottom: 30px;
-      border-radius: 8px;
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
-    }
-
-    .news-item h3 {
-      margin-top: 0;
-      color: #003366;
-      font-weight: 700;
-      font-size: 22px;
-    }
-
-    .news-item p {
-      line-height: 1.6;
-      margin-bottom: 15px;
-      font-size: 16px;
-      color: #222;
-    }
-
-    .news-item a {
-      color: #0066cc;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    .news-item a:hover {
-      text-decoration: underline;
-    }
-
-    iframe {
-      width: 100%;
-      height: 315px;
-      border: none;
-      margin-top: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .dark-mode {
-      background-color: #121212;
-      color: #eee;
-    }
-
-    .dark-mode .navbar {
-      background-color: #222;
-      color: white;
-    }
-
-    .dark-mode .navbar a {
-      color: white;
-    }
-
-    .dark-mode .container {
-      background-color: #1e1e1e;
-      color: #eee;
-    }
-
-    .dark-mode .news-item {
-      background-color: #2a2a2a;
-      border-color: #444;
-    }
-
-    .dark-mode .news-item h3 {
-      color: #66ccff;
-    }
-
-    .dark-mode .news-item p,
-    .dark-mode .news-item a {
-      color: #ddd;
-    }
-
-    .dark-mode h1 {
-      color: #ffffff;
-    }
-            canvas#starfield {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -3;
-      display: none;
-    }
-
-    .dark-mode canvas#starfield {
-      display: block;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js"></script>
 </head>
-
 <body>
-  <canvas id="starfield"></canvas>
-  <div class="navbar">
-    <a href="index.html">Home</a>
-    <a href="profile.html">Curriculum Vitae</a>
-    <a href="news.html">News</a>
-    <a href="articles.html">Articles</a>
-    <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
-  </div>
-
-  <div class="container">
-    <h1>Latest News & Updates</h1>
-
-    <div class="news-item">
-      <h3>📌 May 1, 2025 — First Day at TTB Bank</h3>
-      <p>I officially started my journey as a Software Test Engineer at TMBThanachart Bank (ttb bank) where I am committed to ensuring the highest standards of software quality across mission-critical banking systems. My role involves designing and executing comprehensive test plans, identifying potential risks early in the development lifecycle, and collaborating closely with developers and stakeholders to deliver robust, secure, and efficient solutions that align with business objectives. I look forward to growing as a quality advocate and contributing to the continuous improvement of the bank's digital services.</p>
-      <iframe src="https://www.youtube.com/embed/7VHQ5CllNss" allowfullscreen></iframe>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kongpob Ontong</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="profile.html">CV</a>
+        <a href="news.html" aria-current="page">News</a>
+        <a href="articles.html">Projects</a>
+      </nav>
+      <button class="theme" type="button">Light</button>
     </div>
+  </header>
 
-    <div class="news-item">
-      <h3>🏃‍♂️ April 10, 2025 — Personal Best: 5K in 18:57</h3>
-      <p>Achieved a new personal record running 5 kilometers in just 18 minutes and 57 seconds through consistent training, data-driven performance analysis, and mental discipline. This milestone not only reflects physical endurance but also reinforces my belief in structured improvement — a principle I apply equally in software testing and problem-solving.
-</p>
-      <iframe src="https://www.youtube.com/embed/59bqvpwB63c" allowfullscreen></iframe>
+  <main id="content">
+    <div class="straight"></div>
+    <div class="wrap">
+      <div class="page-title"><h1>News</h1></div>
+
+      <section class="section">
+        <h2>2026</h2>
+        <div>
+          <article class="story">
+            <time datetime="2026-12">December 2026</time>
+            <h3>Joined Orange Cap Innovative</h3>
+            <p>I started as a QA Automation Engineer at Orange Cap Innovative, working on HEP+ for Chulalongkorn Hospital and on TAGTHAi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>2025</h2>
+        <div>
+          <article class="story">
+            <time datetime="2025-11">November 2025</time>
+            <h3>Joined Gosoft (Thailand)</h3>
+            <p>I worked on SmartCRM for 7-Eleven until November 2026.</p>
+          </article>
+          <article class="story">
+            <time datetime="2025-05-01">May 1, 2025</time>
+            <h3>First day at ttb</h3>
+            <p>I started my first full-time job as a Software Test Engineer at TMBThanachart Bank (ttb). The role covered designing and executing test plans, identifying risks early in development, and working with developers and stakeholders on banking systems.</p>
+            <p><a href="https://www.youtube.com/watch?v=7VHQ5CllNss">Watch "ttb story" on YouTube</a></p>
+          </article>
+          <article class="story">
+            <time datetime="2025-04-10">April 10, 2025</time>
+            <h3>Personal best: 5K in 18:57</h3>
+            <p>I set a new personal record over 5 kilometers through consistent training, performance analysis and mental discipline. It reinforced my belief in structured improvement, which I apply equally in software testing and problem-solving.</p>
+            <p><a href="https://www.youtube.com/watch?v=59bqvpwB63c">Watch the Good Guy Run 2023 video on YouTube</a></p>
+          </article>
+          <article class="story">
+            <time datetime="2025-03-15">March 15, 2025</time>
+            <h3>Speaker at an AI and image processing seminar</h3>
+            <p>I spoke at a seminar on AI and image processing in testing.</p>
+          </article>
+          <article class="story">
+            <time datetime="2025-02-28">February 28, 2025</time>
+            <h3>3D models from 2D images</h3>
+            <p>I developed a website that turns 2D images into 3D models. It uses deep learning, including convolutional neural networks (CNNs), to extract depth and reconstruct 3D geometry, and shows the result in the browser in real time.</p>
+            <p><a href="https://poligon-mkk.vercel.app/">Open the project</a></p>
+          </article>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <div class="news-item">
-      <h3>🔧 February 28, 2025 — 3D Model Generation from 2D Images Project</h3>
-      <p>Developed a cutting-edge website that transforms 2D images into 3D models by applying deep learning algorithms, including convolutional neural networks (CNNs), to extract depth information and reconstruct 3D geometry. The system integrates web-based rendering frameworks for real-time visualization and user interaction, enabling efficient and scalable deployment for both educational and commercial applications.</p>
-      <a href="https://poligon-mkk.vercel.app/" target="_blank">Explore the project on Website</a>
+  <footer class="foot">
+    <div class="wrap">
+      <p>&copy; 2025&ndash;2026 Kongpob Ontong</p>
+      <a href="mailto:kongpob.on@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/kongpobbbbbb/">LinkedIn</a>
+      <a href="https://github.com/professorkong">GitHub</a>
+      <a href="https://facebook.com/kkongpobb/">Facebook</a>
+      <a href="https://instagram.com/1404_k/">Instagram</a>
+      <a href="https://webring.wonderful.software/#/.com"><img src="webring.svg" alt="Webring" width="28" height="28"></a>
     </div>
-
-    <div class="news-item">
-      <h3>🎤 March 15, 2025 — AI & Image Processing Seminar Speaker</h3>
-      <p>Had the privilege to speak at a seminar focused on AI and Image Processing in testing...</p>
-      <a href="https://www.youtube.com/watch?v=example2" target="_blank">Watch the seminar recording</a>
-    </div>
-  </div>
-
-  <script>
-    const toggleButton = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme');
-if (!currentTheme || currentTheme === 'dark') {
-  document.body.classList.add('dark-mode');
-  toggleButton.textContent = '☀️';
-  localStorage.setItem('theme', 'dark'); // save as default
-} else {
-  toggleButton.textContent = '🌙';
-}
-
-    toggleButton.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      toggleButton.style.transform = 'rotate(360deg)';
-      setTimeout(() => { toggleButton.style.transform = ''; }, 300);
-      const isDark = document.body.classList.contains('dark-mode');
-      toggleButton.textContent = isDark ? '☀️' : '🌙';
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-    
-    const canvas = document.getElementById("starfield");
-    const ctx = canvas.getContext("2d");
-
-    let stars = [];
-    let w, h;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-
-    function randomColor() {
-      const colors = ['#ffffff', '#66ccff', '#ffcc66', '#ff6699', '#99ff66', '#66ffff'];
-      return colors[Math.floor(Math.random() * colors.length)];
-    }
-
-    function createStars(count) {
-      stars = [];
-      for (let i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          z: Math.random() * w,
-          color: randomColor(),
-          speed: 1 + Math.random() * 3
-        });
-      }
-    }
-
-    function drawStars() {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
-      ctx.fillRect(0, 0, w, h);
-
-      for (let star of stars) {
-        star.z -= star.speed;
-
-        if (star.z <= 0) {
-          star.z = w;
-          star.x = Math.random() * w;
-          star.y = Math.random() * h;
-          star.color = randomColor();
-          star.speed = 1 + Math.random() * 3;
-        }
-
-        const k = 128.0 / star.z;
-        const x = (star.x - w / 2) * k + w / 2;
-        const y = (star.y - h / 2) * k + h / 2;
-
-        if (x < 0 || x >= w || y < 0 || y >= h) continue;
-
-        const radius = (1 - star.z / w) * 3;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, 2 * Math.PI);
-        ctx.fillStyle = star.color;
-        ctx.fill();
-      }
-    }
-
-    function animate() {
-      drawStars();
-      requestAnimationFrame(animate);
-    }
-
-    resize();
-    createStars(700);
-    animate();
-
-    window.addEventListener("resize", () => {
-      resize();
-      createStars(700);
-    });
-  </script>
-    <footer class="footer">
-      <a href="https://webring.wonderful.software/#/.com" target="_blank" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;">
-  <img src="webring.svg" alt="Webring" width="32" height="32" style="filter: drop-shadow(0 0 2px #000);">
-</a>
-  Copyright &copy; 2025 Kongpob Ontong All Rights Reserved
-</footer>
+  </footer>
 </body>
 </html>

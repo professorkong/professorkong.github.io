@@ -1,315 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KONGPOB ONTONG | Articles</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet" />
-  <link rel="icon" href="favicon.png" type="image/png" />
-  <style>
-    html, body {
-      overflow-x: hidden;
-      height: 100%;
-    }
-    body {
-      margin: 0;
-      font-family: 'Merriweather', serif;
-      background: #f9f9f9;
-      color: #333;
-      scroll-behavior: smooth;
-    }
-.footer {
-  text-align: center;
-  font-size: 13px;
-  color: #777;
-  padding: 20px 0;
-}
-.dark-mode .footer {
-  color: #aaa;
-}
-
-    .navbar {
-      background-color: #003366;
-      color: white;
-      padding: 6px 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 999;
-      flex-wrap: wrap;
-      box-sizing: border-box;
-    }
-
-    .navbar a {
-      background-color: rgba(255, 255, 255, 0.1);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: 20px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-      font-size: 14px;
-    }
-
-    .navbar a::after {
-      content: "";
-      position: absolute;
-      width: 0%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      background: rgba(255, 255, 255, 0.3);
-      z-index: 0;
-      transition: width 0.4s ease;
-    }
-
-    .navbar a:hover::after {
-      width: 100%;
-    }
-
-    .navbar a:hover {
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2);
-      text-decoration: none;
-    }
-
-    #theme-toggle {
-      background-color: rgba(255, 255, 255, 0.2);
-      border: none;
-      border-radius: 20px;
-      padding: 4px 8px;
-      font-size: 16px;
-      cursor: pointer;
-      color: white;
-      transition: background-color 0.3s ease, transform 0.3s ease;
-      line-height: 1;
-    }
-
-    #theme-toggle:hover {
-      background-color: rgba(255, 255, 255, 0.3);
-    }
-
-    #theme-toggle:active {
-      transform: rotate(20deg) scale(1.1);
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 65px auto 30px auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    h1 {
-      color: #003366;
-      text-align: center;
-      margin-bottom: 40px;
-      font-weight: 700;
-    }
-
-    .article {
-      background: #f0f4f8;
-      border: 1px solid #ddd;
-      padding: 25px 30px;
-      margin-bottom: 30px;
-      border-radius: 8px;
-    }
-
-    .article h3 {
-      margin: 0;
-      color: #003366;
-    }
-
-    .article p {
-      line-height: 1.6;
-    }
-
-    .article a {
-      color: #0066cc;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .article a:hover {
-      text-decoration: underline;
-    }
-
-    .dark-mode {
-      background-color: #121212;
-      color: #eee;
-    }
-
-    .dark-mode .navbar {
-      background-color: #222;
-    }
-
-    .dark-mode .container {
-      background-color: #1e1e1e;
-    }
-
-    .dark-mode .article {
-      background-color: #2a2a2a;
-      border-color: #444;
-    }
-
-    .dark-mode .article h3 {
-      color: #66ccff;
-    }
-
-    .dark-mode a {
-      color: #ffffff;
-    }
-
-    .dark-mode h1 {
-      color: #ffffff;
-    }
-            canvas#starfield {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -3;
-      display: none;
-    }
-
-    .dark-mode canvas#starfield {
-      display: block;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Kongpob Ontong</title>
+  <meta name="description" content="Projects and articles by Kongpob Ontong: software testing work, 3D models from 2D images, and running training.">
+  <meta property="og:title" content="Projects | Kongpob Ontong">
+  <meta property="og:description" content="Projects and articles by Kongpob Ontong: software testing work, 3D models from 2D images, and running training.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://professorkong.github.io/articles.html">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js"></script>
 </head>
 <body>
-  <canvas id="starfield"></canvas>
-  <div class="navbar">
-    <a href="index.html">Home</a>
-    <a href="profile.html">Curriculum Vitae</a>
-    <a href="news.html">News</a>
-    <a href="articles.html">Articles</a>
-    <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
-  </div>
-  <div class="container">
-    <h1>Articles & Projects</h1>
-    <div class="article">
-      <h3>Website for Generating 3D Models from 2D Images</h3>
-      <p>This innovative web application leverages state-of-the-art ML to convert 2D images into 3D models.</p>
-      <a href="https://poligon-mkk.vercel.app/" target="_blank">Explore Project</a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kongpob Ontong</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="profile.html">CV</a>
+        <a href="news.html">News</a>
+        <a href="articles.html" aria-current="page">Projects</a>
+      </nav>
+      <button class="theme" type="button">Light</button>
     </div>
-    <div class="article">
-      <h3>Training for a Sub-40 10K Using Polarized Training</h3>
-      <p>A personal journey toward sub-40min 10K using polarized training: balancing intensity with endurance.</p>
-      <a href="#">Read the full training plan (Coming soon)</a>
+  </header>
+
+  <main id="content">
+    <div class="straight"></div>
+    <div class="wrap">
+      <div class="page-title"><h1>Projects and articles</h1></div>
+
+      <section class="section">
+        <h2>At work</h2>
+        <div>
+          <article class="story">
+            <h3>HEP+ for Chulalongkorn Hospital</h3>
+            <p class="meta">Orange Cap Innovative, from December 2026</p>
+          </article>
+          <article class="story">
+            <h3>TAGTHAi</h3>
+            <p class="meta">Orange Cap Innovative, from December 2026</p>
+          </article>
+          <article class="story">
+            <h3>SmartCRM for 7-Eleven</h3>
+            <p class="meta">Gosoft (Thailand), November 2025 to November 2026</p>
+          </article>
+          <article class="story">
+            <h3>TTB Business One</h3>
+            <p class="meta">TMBThanachart Bank (ttb), from May 2025</p>
+          </article>
+          <article class="story">
+            <h3>TFEM Program for AIS</h3>
+            <p class="meta">G-Able, July to December 2024</p>
+            <p>Tested enterprise features and system integration.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Senior project</h2>
+        <article class="story">
+          <h3>Website for generating 3D models from 2D images</h3>
+          <p>A web application that uses machine learning to convert 2D images into 3D models.</p>
+          <p><a href="https://poligon-mkk.vercel.app/">Open the project</a></p>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Running</h2>
+        <article class="story">
+          <h3>Training for a sub-40 10K using polarized training</h3>
+          <p>A personal journey toward a 10K under 40 minutes, balancing intensity with endurance. My best is now 38:50.</p>
+          <p class="meta">The full training plan is coming soon.</p>
+        </article>
+      </section>
     </div>
-  </div>
-  <script>
-    const toggleButton = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme');
-if (!currentTheme || currentTheme === 'dark') {
-  document.body.classList.add('dark-mode');
-  toggleButton.textContent = '☀️';
-  localStorage.setItem('theme', 'dark'); // save as default
-} else {
-  toggleButton.textContent = '🌙';
-}
+  </main>
 
-    toggleButton.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      toggleButton.style.transform = 'rotate(360deg)';
-      setTimeout(() => { toggleButton.style.transform = ''; }, 300);
-      const isDark = document.body.classList.contains('dark-mode');
-      toggleButton.textContent = isDark ? '☀️' : '🌙';
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-    
-    const canvas = document.getElementById("starfield");
-    const ctx = canvas.getContext("2d");
-
-    let stars = [];
-    let w, h;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-
-    function randomColor() {
-      const colors = ['#ffffff', '#66ccff', '#ffcc66', '#ff6699', '#99ff66', '#66ffff'];
-      return colors[Math.floor(Math.random() * colors.length)];
-    }
-
-    function createStars(count) {
-      stars = [];
-      for (let i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          z: Math.random() * w,
-          color: randomColor(),
-          speed: 1 + Math.random() * 3
-        });
-      }
-    }
-
-    function drawStars() {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
-      ctx.fillRect(0, 0, w, h);
-
-      for (let star of stars) {
-        star.z -= star.speed;
-
-        if (star.z <= 0) {
-          star.z = w;
-          star.x = Math.random() * w;
-          star.y = Math.random() * h;
-          star.color = randomColor();
-          star.speed = 1 + Math.random() * 3;
-        }
-
-        const k = 128.0 / star.z;
-        const x = (star.x - w / 2) * k + w / 2;
-        const y = (star.y - h / 2) * k + h / 2;
-
-        if (x < 0 || x >= w || y < 0 || y >= h) continue;
-
-        const radius = (1 - star.z / w) * 3;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, 2 * Math.PI);
-        ctx.fillStyle = star.color;
-        ctx.fill();
-      }
-    }
-
-    function animate() {
-      drawStars();
-      requestAnimationFrame(animate);
-    }
-
-    resize();
-    createStars(700);
-    animate();
-
-    window.addEventListener("resize", () => {
-      resize();
-      createStars(700);
-    });
-
-  </script>
-    <footer class="footer">
-      <a href="https://webring.wonderful.software/#/.com" target="_blank" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;">
-  <img src="webring.svg" alt="Webring" width="32" height="32" style="filter: drop-shadow(0 0 2px #000);">
-</a>
-  Copyright &copy; 2025 Kongpob Ontong All Rights Reserved
-</footer>
+  <footer class="foot">
+    <div class="wrap">
+      <p>&copy; 2025&ndash;2026 Kongpob Ontong</p>
+      <a href="mailto:kongpob.on@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/kongpobbbbbb/">LinkedIn</a>
+      <a href="https://github.com/professorkong">GitHub</a>
+      <a href="https://facebook.com/kkongpobb/">Facebook</a>
+      <a href="https://instagram.com/1404_k/">Instagram</a>
+      <a href="https://webring.wonderful.software/#/.com"><img src="webring.svg" alt="Webring" width="28" height="28"></a>
+    </div>
+  </footer>
 </body>
 </html>
