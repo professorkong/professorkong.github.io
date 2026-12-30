@@ -11,7 +11,8 @@
   const cards = [...list.children];
 
   // --- The endless strip ---
-  // Copies follow the originals, so jumping back by one full set can't be seen.
+  // Copies follow the originals. The strip stays between half a set and one and a half sets
+  // from its start, so there are always photos on both sides and the jump back can't be seen.
   for (const image of list.querySelectorAll("img")) image.loading = "eager";
   function addCopy() {
     for (const card of cards) {
@@ -23,43 +24,46 @@
   }
   addCopy();
   const setWidth = () => list.children[cards.length].offsetLeft - cards[0].offsetLeft;
-  while (setWidth() > 0 && list.scrollWidth < setWidth() + window.innerWidth) addCopy();
+  while (setWidth() > 0 && list.scrollWidth < 2 * setWidth() + window.innerWidth) addCopy();
 
   let running = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let hovered = false;
-  let waitUntil = 0;
+  let waitUntil = 0; // set while a visitor moves the strip by hand
   let last = performance.now();
   let position = setWidth();
   strip.scrollLeft = position;
 
   function wrap(value) {
     const width = setWidth();
-    if (value <= 0) return value + width;
-    return value > width ? value - width : value;
+    if (value < width / 2) return value + width;
+    return value >= width * 1.5 ? value - width : value;
   }
   function frame(now) {
     const passed = Math.min(now - last, 100) / 1000;
     last = now;
-    const still = !running || hovered || viewer.open || now < waitUntil || strip.querySelector(":focus-visible");
-    if (still) {
-      const wrapped = wrap(strip.scrollLeft);
-      if (wrapped !== strip.scrollLeft && now >= waitUntil) strip.scrollLeft = wrapped;
+    const focused = strip.querySelector(":focus-visible"); // someone is tabbing through the photos
+    if (focused || now < waitUntil) {
       position = strip.scrollLeft;
     } else {
-      position = wrap(position - SPEED * passed);
-      strip.scrollLeft = position;
+      const move = running && !viewer.open ? SPEED * passed : 0;
+      const next = wrap((move ? position : strip.scrollLeft) - move);
+      if (next !== position) strip.scrollLeft = next;
+      position = next;
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  // Hold still under the mouse or a finger, so a photo is easy to hit.
-  strip.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovered = true; });
-  strip.addEventListener("pointerleave", () => { hovered = false; });
-  strip.addEventListener("touchstart", () => { waitUntil = Infinity; }, { passive: true });
+  // A swipe or a sideways scroll takes over, then the strip carries on by itself.
+  strip.addEventListener("touchstart", function () {
+    waitUntil = Infinity;
+    strip.scrollLeft = wrap(strip.scrollLeft);
+  }, { passive: true });
   for (const type of ["touchend", "touchcancel"]) {
-    strip.addEventListener(type, () => { waitUntil = performance.now() + 2500; }, { passive: true });
+    strip.addEventListener(type, () => { waitUntil = performance.now() + 1500; }, { passive: true });
   }
+  strip.addEventListener("wheel", function (event) {
+    if (event.deltaX || event.shiftKey) waitUntil = performance.now() + 1000;
+  }, { passive: true });
 
   function showToggle() { toggle.textContent = running ? "Pause" : "Play"; }
   toggle.addEventListener("click", function () {
@@ -92,7 +96,7 @@
     const link = event.target.closest("a.frame");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    if (link.tabIndex < 0) link.blur(); // a copy shouldn't get the focus back later
+    if (event.detail > 0) link.blur(); // or closing the photo gives the link focus, which holds the strip still
     show([...list.children].indexOf(link.closest("li")));
     viewer.showModal();
   });
