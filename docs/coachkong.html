@@ -12,9 +12,13 @@
   <meta property="og:description" content="สำหรับมือใหม่ และคนที่อยากทำเวลา 5K กับ 10K ได้ตารางซ้อมที่จัดให้คุณคนเดียว">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://professorkong.github.io/coachkong.html">
-  <meta property="og:image" content="https://professorkong.github.io/coach-kong.jpg?v=2">
+  <meta property="og:image" content="https://professorkong.github.io/coach-kong-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Coach Kong สอนวิ่งออนไลน์ เดือนละ 500 บาท">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="th_TH">
-  <!-- The same facts as on the page, in the form search engines read. Change the price in both. -->
+  <!-- The same facts as on the page, in the form search engines read. Change the price in both, and in the picture coach-kong-share.jpg. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,8 +50,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=8">
-  <script src="coachkong.js?v=6" defer></script>
+  <link rel="stylesheet" href="coachkong.css?v=9">
+  <script src="coachkong.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
@@ -59,6 +63,7 @@
         <a href="#offer">ราคา</a>
         <a href="#week">ตาราง<span>ซ้อม</span></a>
         <a href="#awards">รางวัล</a>
+        <a href="#faq">คำถาม</a>
       </nav>
       <a class="button" href="#contact">ทักโค้ช</a>
     </div>
@@ -112,71 +117,114 @@
 
     <section class="wrap" id="week">
       <h2>ตัวอย่างตารางซ้อมวิ่ง 1 สัปดาห์</h2>
-      <p class="intro"><span class="keep">เลือกเป้าหมาย</span> <span class="keep">แล้วแตะวันเพื่อดูวิธีซ้อม</span></p>
-      <fieldset class="choices plan-choices" hidden>
-        <legend>เป้าหมายของคุณ</legend>
-        <label><input type="radio" name="plan" value="start" checked><span>วิ่งจบ 5K แรก</span></label>
-        <label><input type="radio" name="plan" value="five"><span>ทำเวลา 5K</span></label>
-        <label><input type="radio" name="plan" value="ten"><span>ทำเวลา 10K</span></label>
-      </fieldset>
+      <p class="intro"><span class="keep">เลือกให้ตรงกับคุณ</span> <span class="keep">แล้วแตะวันเพื่อดูวิธีซ้อม</span></p>
+      <div class="planner" hidden>
+        <fieldset class="choices">
+          <legend>เป้าหมายของคุณ</legend>
+          <label><input type="radio" name="plan" value="start" checked><span>วิ่งจบ 5K แรก</span></label>
+          <label><input type="radio" name="plan" value="five"><span>ทำเวลา 5K</span></label>
+          <label><input type="radio" name="plan" value="ten"><span>ทำเวลา 10K</span></label>
+        </fieldset>
+        <fieldset class="choices">
+          <legend>ซ้อมสัปดาห์ละกี่วัน</legend>
+          <label><input type="radio" name="plan-days" value="2"><span>2 วัน</span></label>
+          <label><input type="radio" name="plan-days" value="3" checked><span>3 วัน</span></label>
+          <label><input type="radio" name="plan-days" value="4"><span>4 วัน</span></label>
+          <label><input type="radio" name="plan-days" value="5"><span>5 วัน</span></label>
+        </fieldset>
+        <fieldset class="choices long-day">
+          <legend>วันที่ว่างวิ่งนานที่สุด</legend>
+          <label><input type="radio" name="long-day" value="0" aria-label="จันทร์"><span>จ.</span></label>
+          <label><input type="radio" name="long-day" value="1" aria-label="อังคาร"><span>อ.</span></label>
+          <label><input type="radio" name="long-day" value="2" aria-label="พุธ"><span>พ.</span></label>
+          <label><input type="radio" name="long-day" value="3" aria-label="พฤหัส"><span>พฤ.</span></label>
+          <label><input type="radio" name="long-day" value="4" aria-label="ศุกร์"><span>ศ.</span></label>
+          <label><input type="radio" name="long-day" value="5" aria-label="เสาร์"><span>ส.</span></label>
+          <label><input type="radio" name="long-day" value="6" aria-label="อาทิตย์" checked><span>อา.</span></label>
+        </fieldset>
+        <fieldset class="best" hidden>
+          <legend>เวลา 5K ล่าสุด <span>ไม่ใส่ก็ได้</span></legend>
+          <label><input class="minutes" type="text" inputmode="numeric" maxlength="2" autocomplete="off"> นาที</label>
+          <label><input class="seconds" type="text" inputmode="numeric" maxlength="2" autocomplete="off"> วินาที</label>
+          <p class="small" role="status"></p>
+        </fieldset>
+      </div>
 
-      <!-- data-steps draws the graph: minutes + effort (w walk or jog, e easy, t tempo, f fast) -->
-      <div class="plan" data-plan="start">
+      <!-- Every session of a goal is listed here; coachkong.js shows the ones that fit the choices above.
+           data-on    "3:2 4:2" = in a week of 3 or 4 days, this session comes 2 days after the longest one (0 = the longest one)
+           data-steps minutes + effort (w walk or jog, e easy, t tempo, f fast), draws the graph
+           data-pace  which pace to show once the visitor gives a 5K time; data-lap is the length of a fast lap in km
+           Without the script, the weeks show as written, less the sessions marked hidden. -->
+      <div class="plan" data-plan="start" data-days="3">
         <h3>วิ่งจบ 5K แรก</h3>
-        <p class="about"><strong>ซ้อม 3 วัน รวม 1 ชั่วโมง 35 นาที</strong> <span class="keep">สำหรับคนที่ยังวิ่งต่อเนื่องไม่ได้</span> <span class="keep">วิ่งช้าพอที่จะคุยได้ตลอด</span></p>
+        <p class="about"><strong aria-live="polite">ซ้อม 3 วัน รวม 1 ชั่วโมง 35 นาที</strong> <span class="keep">สำหรับคนที่ยังวิ่งต่อเนื่องไม่ได้</span> <span class="keep">วิ่งช้าพอที่จะคุยได้ตลอด</span></p>
         <ol class="days">
-          <li><details name="start" open>
-            <summary data-steps="5w 5x(2e 2w) 5w"><b>อังคาร</b> <span class="what">วิ่งสลับเดิน</span> <span class="time">30 นาที</span></summary>
+          <li data-on="4:1" hidden><details name="start">
+            <summary data-steps="30w"><b>จันทร์</b> <span class="what">เดินเร็ว</span> <span class="time">30 นาที</span></summary>
+            <div class="detail">
+              <ol><li>เดินเร็ว 30 นาที ไม่ต้องวิ่ง</li></ol>
+              <p><b>ซ้อมเพื่อ</b> ให้ขาหายตึงจากรอบยาว และติดนิสัยออกมาซ้อม</p>
+            </div>
+          </details></li>
+          <li data-on="2:3 3:3 4:3"><details name="start" open>
+            <summary data-steps="5w 5x(2e 2w) 5w"><b>พุธ</b> <span class="what">วิ่งสลับเดิน</span> <span class="time">30 นาที</span></summary>
             <div class="detail">
               <ol><li>เดินเร็วอุ่นร่างกาย 5 นาที</li><li>วิ่งช้า 2 นาที สลับเดิน 2 นาที ทำ 5 รอบ</li><li>เดินช้าลงให้หายเหนื่อย 5 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> ให้ขาและหัวใจค่อย ๆ ชินกับการวิ่ง</p>
             </div>
           </details></li>
-          <li><details name="start">
-            <summary data-steps="5w 10x(1e 1w) 5w"><b>พฤหัส</b> <span class="what">วิ่งสลับเดิน รอบสั้น</span> <span class="time">30 นาที</span></summary>
+          <li data-on="3:5 4:5"><details name="start">
+            <summary data-steps="5w 10x(1e 1w) 5w"><b>ศุกร์</b> <span class="what">วิ่งสลับเดิน รอบสั้น</span> <span class="time">30 นาที</span></summary>
             <div class="detail">
               <ol><li>เดินเร็วอุ่นร่างกาย 5 นาที</li><li>วิ่งช้า 1 นาที สลับเดิน 1 นาที ทำ 10 รอบ</li><li>เดินช้าลงให้หายเหนื่อย 5 นาที</li></ol>
-              <p><b>ซ้อมเพื่อ</b> ฝึกก้าวให้สบาย และเก็บแรงไว้วันเสาร์</p>
+              <p><b>ซ้อมเพื่อ</b> ฝึกก้าวให้สบาย และเก็บแรงไว้วิ่งรอบยาว</p>
             </div>
           </details></li>
-          <li><details name="start">
-            <summary data-steps="5w 5x(3e 2w) 5w"><b>เสาร์</b> <span class="what">วิ่งสลับเดิน รอบยาว</span> <span class="time">35 นาที</span></summary>
+          <li data-on="2:0 3:0 4:0"><details name="start">
+            <summary data-steps="5w 5x(3e 2w) 5w"><b>อาทิตย์</b> <span class="what">วิ่งสลับเดิน รอบยาว</span> <span class="time">35 นาที</span></summary>
             <div class="detail">
               <ol><li>เดินเร็วอุ่นร่างกาย 5 นาที</li><li>วิ่งช้า 3 นาที สลับเดิน 2 นาที ทำ 5 รอบ</li><li>เดินช้าลงให้หายเหนื่อย 5 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> วิ่งได้นานขึ้นทีละนิด จนจบ 5K โดยไม่ต้องหยุด</p>
             </div>
           </details></li>
-          <li class="rest"><b>พัก</b> <span>จันทร์ พุธ ศุกร์ อาทิตย์</span></li>
+          <li class="rest"><b>พัก</b> <span>จันทร์ อังคาร พฤหัส เสาร์</span></li>
         </ol>
         <a class="button want" href="#contact" data-goal="วิ่งจบ 5K แรก" data-now="ยังไม่ได้เริ่มวิ่ง" data-days="3 วัน">ทักโค้ชขอตารางแบบนี้</a>
       </div>
 
-      <div class="plan" data-plan="five">
+      <div class="plan" data-plan="five" data-days="4">
         <h3>ทำเวลา 5K</h3>
-        <p class="about"><strong>ซ้อม 4 วัน รวมราว 2 ชั่วโมง 45 นาที</strong> <span class="keep">สำหรับคนที่วิ่ง 5K ได้แล้ว</span> <span class="keep">ช่วงหนักไม่ถึงหนึ่งในห้าของเวลาทั้งหมด</span></p>
+        <p class="about"><strong aria-live="polite">ซ้อม 4 วัน รวมราว 2 ชั่วโมง 45 นาที</strong> <span class="keep">สำหรับคนที่วิ่ง 5K ได้แล้ว</span> <span class="keep load">วิ่งเร็วราว 27 นาที ที่เหลือวิ่งเบา</span></p>
         <ol class="days">
-          <li><details name="five" open>
-            <summary data-steps="10e 6x(2f 1.5w) 10e"><b>อังคาร</b> <span class="what">วิ่งเร็วเป็นรอบ <small>Interval</small></span> <span class="time">ราว 40 นาที</span></summary>
+          <li data-on="2:3 3:2 4:2 5:2" data-pace="five"><details name="five" open>
+            <summary data-steps="10e 6x(2f 1.5w) 10e" data-lap="0.4"><b>อังคาร</b> <span class="what">วิ่งเร็วเป็นรอบ <small>Interval</small></span> <span class="time">ราว 40 นาที</span></summary>
             <div class="detail">
-              <ol><li>วิ่งเบาอุ่นร่างกาย 10 นาที</li><li>วิ่งเร็ว 400 เมตร สลับจ็อกช้า 90 วินาที ทำ 6 รอบ</li><li>วิ่งเบาให้หายเหนื่อย 10 นาที</li></ol>
+              <ol><li>วิ่งเบาอุ่นร่างกาย 10 นาที</li><li>วิ่งเร็ว 400 เมตร<span class="lap"></span> สลับจ็อกช้า 90 วินาที ทำ 6 รอบ</li><li>วิ่งเบาให้หายเหนื่อย 10 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> ให้ขาชินกับความเร็วที่ใช้แข่ง 5K</p>
             </div>
           </details></li>
-          <li><details name="five">
+          <li data-on="3:4 4:3 5:3" data-pace="easy"><details name="five">
             <summary data-steps="30e"><b>พุธ</b> <span class="what">วิ่งเบา <small>Easy</small></span> <span class="time">30 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งสบาย ๆ 30 นาที ถ้าคุยไม่ไหวแปลว่าเร็วไป</li></ol>
-              <p><b>ซ้อมเพื่อ</b> ให้ขาฟื้นจากเมื่อวาน และได้ระยะเพิ่ม</p>
+              <p><b>ซ้อมเพื่อ</b> ให้ขาฟื้นจากวันวิ่งเร็ว และได้ระยะเพิ่ม</p>
             </div>
           </details></li>
-          <li><details name="five">
+          <li data-on="4:5 5:5" data-pace="tempo"><details name="five">
             <summary data-steps="10e 15t 10e"><b>ศุกร์</b> <span class="what">เร็วแบบคุมได้ <small>Tempo</small></span> <span class="time">35 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งเบาอุ่นร่างกาย 10 นาที</li><li>วิ่งเร็วแบบคุมได้ 15 นาที ช้ากว่าความเร็วแข่งเล็กน้อย</li><li>วิ่งเบาให้หายเหนื่อย 10 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> วิ่งเร็วได้นานขึ้น โดยไม่หมดแรงกลางทาง</p>
             </div>
           </details></li>
-          <li><details name="five">
+          <li data-on="5:6" data-pace="easy" hidden><details name="five">
+            <summary data-steps="30e"><b>เสาร์</b> <span class="what">วิ่งเบา <small>Easy</small></span> <span class="time">30 นาที</span></summary>
+            <div class="detail">
+              <ol><li>วิ่งสบาย ๆ 30 นาที</li></ol>
+              <p><b>ซ้อมเพื่อ</b> ให้ขาหายตึง ก่อนวิ่งยาววันพรุ่งนี้</p>
+            </div>
+          </details></li>
+          <li data-on="2:0 3:0 4:0 5:0" data-pace="easy"><details name="five">
             <summary data-steps="60e"><b>อาทิตย์</b> <span class="what">วิ่งยาว <small>Long run</small></span> <span class="time">60 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งช้าสม่ำเสมอ 60 นาที คุยได้ตลอดทาง</li></ol>
@@ -188,39 +236,39 @@
         <a class="button want" href="#contact" data-goal="ทำเวลา 5K ให้ดีขึ้น" data-now="วิ่งได้ 5K ขึ้นไป" data-days="4 วัน">ทักโค้ชขอตารางแบบนี้</a>
       </div>
 
-      <div class="plan" data-plan="ten">
+      <div class="plan" data-plan="ten" data-days="5">
         <h3>ทำเวลา 10K</h3>
-        <p class="about"><strong>ซ้อม 5 วัน รวมราว 4 ชั่วโมง 10 นาที</strong> <span class="keep">สำหรับคนที่วิ่งติดต่อกันได้ 1 ชั่วโมง</span> <span class="keep">ช่วงหนักไม่ถึงหนึ่งในห้าของเวลาทั้งหมด</span></p>
+        <p class="about"><strong aria-live="polite">ซ้อม 5 วัน รวมราว 4 ชั่วโมง 10 นาที</strong> <span class="keep">สำหรับคนที่วิ่งติดต่อกันได้ 1 ชั่วโมง</span> <span class="keep load">วิ่งเร็วราว 45 นาที ที่เหลือวิ่งเบา</span></p>
         <ol class="days">
-          <li><details name="ten" open>
-            <summary data-steps="15e 5x(5f 2w) 10e"><b>อังคาร</b> <span class="what">วิ่งเร็วเป็นรอบ <small>Interval</small></span> <span class="time">ราว 60 นาที</span></summary>
+          <li data-on="2:3 3:2 4:2 5:2" data-pace="ten"><details name="ten" open>
+            <summary data-steps="15e 5x(5f 2w) 10e" data-lap="1"><b>อังคาร</b> <span class="what">วิ่งเร็วเป็นรอบ <small>Interval</small></span> <span class="time">ราว 60 นาที</span></summary>
             <div class="detail">
-              <ol><li>วิ่งเบาอุ่นร่างกาย 15 นาที</li><li>วิ่ง 1 กิโลเมตรที่ความเร็วแข่ง 10K สลับจ็อกช้า 2 นาที ทำ 5 รอบ</li><li>วิ่งเบาให้หายเหนื่อย 10 นาที</li></ol>
+              <ol><li>วิ่งเบาอุ่นร่างกาย 15 นาที</li><li>วิ่ง 1 กิโลเมตรที่ความเร็วแข่ง 10K<span class="lap"></span> สลับจ็อกช้า 2 นาที ทำ 5 รอบ</li><li>วิ่งเบาให้หายเหนื่อย 10 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> จำจังหวะความเร็วแข่งให้ได้ก่อนวันจริง</p>
             </div>
           </details></li>
-          <li><details name="ten">
+          <li data-on="3:4 4:3 5:3" data-pace="easy"><details name="ten">
             <summary data-steps="40e"><b>พุธ</b> <span class="what">วิ่งเบา <small>Easy</small></span> <span class="time">40 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งสบาย ๆ 40 นาที ถ้าคุยไม่ไหวแปลว่าเร็วไป</li></ol>
-              <p><b>ซ้อมเพื่อ</b> ให้ขาฟื้นจากเมื่อวาน และได้ระยะเพิ่ม</p>
+              <p><b>ซ้อมเพื่อ</b> ให้ขาฟื้นจากวันวิ่งเร็ว และได้ระยะเพิ่ม</p>
             </div>
           </details></li>
-          <li><details name="ten">
+          <li data-on="4:5 5:5" data-pace="tempo"><details name="ten">
             <summary data-steps="10e 10t 2w 10t 10e"><b>ศุกร์</b> <span class="what">เร็วแบบคุมได้ <small>Tempo</small></span> <span class="time">ราว 40 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งเบาอุ่นร่างกาย 10 นาที</li><li>วิ่งเร็วแบบคุมได้ 10 นาที 2 รอบ จ็อกช้าคั่น 2 นาที</li><li>วิ่งเบาให้หายเหนื่อย 10 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> รักษาความเร็วในช่วงท้ายที่หลายคนมักแผ่ว</p>
             </div>
           </details></li>
-          <li><details name="ten">
+          <li data-on="5:6" data-pace="easy"><details name="ten">
             <summary data-steps="30e"><b>เสาร์</b> <span class="what">วิ่งเบา <small>Easy</small></span> <span class="time">30 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งสบาย ๆ 30 นาที</li></ol>
               <p><b>ซ้อมเพื่อ</b> ให้ขาหายตึง ก่อนวิ่งยาววันพรุ่งนี้</p>
             </div>
           </details></li>
-          <li><details name="ten">
+          <li data-on="2:0 3:0 4:0 5:0" data-pace="easy"><details name="ten">
             <summary data-steps="80e"><b>อาทิตย์</b> <span class="what">วิ่งยาว <small>Long run</small></span> <span class="time">80 นาที</span></summary>
             <div class="detail">
               <ol><li>วิ่งช้าสม่ำเสมอ 80 นาที คุยได้ตลอดทาง</li></ol>
@@ -235,10 +283,10 @@
       <ul class="legend" aria-label="ความหนักในกราฟ" hidden>
         <li><i class="w"></i>เดินหรือจ็อกช้า</li>
         <li><i class="e"></i>เบา คุยได้สบาย</li>
-        <li class="hard"><i class="t"></i>เร็วแบบคุมได้ พูดได้สั้น ๆ</li>
-        <li class="hard"><i class="f"></i>เร็ว พูดแทบไม่ออก</li>
+        <li><i class="t"></i>เร็วแบบคุมได้ พูดได้สั้น ๆ</li>
+        <li><i class="f"></i>เร็ว พูดแทบไม่ออก</li>
       </ul>
-      <p class="small">นี่คือตัวอย่าง ตารางจริงจัดตามเวลาที่คุณวิ่งได้และวันที่คุณว่าง</p>
+      <p class="small">นี่คือตัวอย่าง ตารางจริงโค้ชจัดให้ตามเวลาที่คุณวิ่งได้และวันที่คุณว่าง</p>
     </section>
 
     <section id="coach">
@@ -441,7 +489,7 @@
           </div>
           <div class="message">
             <label for="message">ข้อความของคุณ แก้ได้</label>
-            <textarea id="message" rows="6"></textarea>
+            <textarea id="message" rows="7"></textarea>
             <p class="small"><span class="keep">แตะปุ่มแล้วข้อความจะถูกคัดลอกให้</span> <span class="keep">วางในแชตแล้วกดส่งได้เลย</span></p>
             <a class="button copy" href="https://line.me/ti/p/~ts.kongza" target="_blank" rel="noopener">คัดลอกแล้วเปิด LINE</a>
             <p class="others">

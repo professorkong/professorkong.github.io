@@ -3,8 +3,28 @@
 // Nothing is stored or sent. Without this script all weeks and plain contact links show.
 (function () {
   // --- Sample week ---
-  const planChoices = document.querySelector(".plan-choices");
-  const plans = document.querySelectorAll(".plan");
+  // The page lists every session of each goal. The visitor's choices decide which ones
+  // show and on which day; a 5K time adds the pace to run them at.
+  const weekdays = ["จันทร์", "อังคาร", "พุธ", "พฤหัส", "ศุกร์", "เสาร์", "อาทิตย์"];
+  const planner = document.querySelector(".planner");
+  const legend = document.querySelector(".legend");
+  const best = planner.querySelector(".best");
+  const bestStatus = best.querySelector("[role=status]");
+  const dayInputs = [...planner.querySelectorAll('[name="plan-days"]')];
+  const plans = [...document.querySelectorAll(".plan")].map(function (box) {
+    const sessions = [...box.querySelectorAll("[data-on]")].map(function (row) {
+      const on = new Map(row.dataset.on.split(" ").map((pair) => pair.split(":").map(Number)));
+      const graph = document.createElement("span");
+      graph.className = "graph";
+      graph.setAttribute("aria-hidden", "true");
+      row.querySelector(".time").before(graph);
+      const pace = document.createElement("small");
+      pace.className = "pace";
+      row.querySelector(".what").append(pace);
+      return { row, on, graph, pace, summary: row.querySelector("summary") };
+    });
+    return { box, sessions, most: Math.max(...sessions.flatMap(({ on }) => [...on.keys()])) };
+  });
 
   // "10e 6x(2f 1.5w) 10e" becomes a list of { minutes, effort }
   function readSteps(text) {
@@ -14,41 +34,120 @@
       .map((step) => ({ minutes: parseFloat(step), effort: step.slice(-1) }));
   }
   function drawBars(graph, steps) {
-    for (const { minutes, effort } of steps) {
+    graph.replaceChildren(...steps.map(function ({ minutes, effort }) {
       const bar = document.createElement("i");
       bar.className = effort;
       bar.style.flexGrow = minutes;
-      graph.append(bar);
-    }
+      return bar;
+    }));
   }
   const skyline = document.querySelector(".skyline");
   drawBars(skyline, readSteps(skyline.dataset.steps));
 
-  // The longest day of the week fills the row; the others are drawn to the same scale.
-  for (const plan of plans) {
-    const days = [...plan.querySelectorAll("[data-steps]")].map(function (row) {
-      const steps = readSteps(row.dataset.steps);
-      return { row, steps, total: steps.reduce((sum, step) => sum + step.minutes, 0) };
-    });
-    const longest = Math.max(...days.map((day) => day.total));
-    for (const { row, steps, total } of days) {
-      const graph = document.createElement("span");
-      graph.className = "graph";
-      graph.setAttribute("aria-hidden", "true");
-      graph.style.width = `${(total / longest) * 100}%`;
-      drawBars(graph, steps);
-      row.querySelector(".time").before(graph);
-    }
+  const sum = (steps) => steps.reduce((total, step) => total + step.minutes, 0);
+  const toFive = (minutes) => Math.round(minutes / 5) * 5;
+  function hours(minutes) {
+    const h = Math.floor(minutes / 60), m = minutes % 60;
+    return [h && `${h} ชั่วโมง`, m && `${m} นาที`].filter(Boolean).join(" ");
+  }
+  function clock(minutes, step = 1) { // 5.27 becomes "5:16"
+    const seconds = Math.round((minutes * 60) / step) * step;
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   }
 
-  function showPlan() {
-    const chosen = planChoices.querySelector("input:checked").value;
-    for (const plan of plans) plan.hidden = plan.dataset.plan !== chosen;
+  // Minutes per km from a 5K time, by Jack Daniels' formula: the time gives a fitness
+  // score, and each kind of running uses a share of it. 10K pace is by Riegel's formula.
+  function pacesFrom(time) {
+    const speed = 5000 / time;
+    const share = 0.8 + 0.1894393 * Math.exp(-0.012778 * time) + 0.2989558 * Math.exp(-0.1932605 * time);
+    const fitness = (-4.6 + 0.182258 * speed + 0.000104 * speed ** 2) / share;
+    const at = (part) => 1000 / ((-0.182258 + Math.sqrt(0.182258 ** 2 + 4 * 0.000104 * (fitness * part + 4.6))) / (2 * 0.000104));
+    return { easy: [at(0.7), at(0.62)], tempo: [at(0.88)], five: [time / 5], ten: [(time * 2 ** 1.06) / 10] };
   }
-  planChoices.addEventListener("change", showPlan);
-  planChoices.hidden = false;
-  document.querySelector(".legend").hidden = false;
-  showPlan();
+  // The 5K time in minutes; null when empty, NaN when it is not a time we can use
+  function readBest() {
+    const [minutes, seconds] = [".minutes", ".seconds"].map((name) => best.querySelector(name).value.trim());
+    if (!minutes && !seconds) return null;
+    if (!/^\d+$/.test(minutes) || !/^\d*$/.test(seconds) || Number(seconds) > 59) return NaN;
+    const time = Number(minutes) + Number(seconds) / 60;
+    return time >= 13 && time <= 40 ? time : NaN;
+  }
+
+  const chosen = (name) => planner.querySelector(`[name="${name}"]:checked`).value;
+  let daysPicked = false; // until then, each goal opens with the number of days that suits it
+  let week = {}; // what the message to the coach says about it
+
+  function showWeek() {
+    const plan = plans.find(({ box }) => box.dataset.plan === chosen("plan"));
+    const { box, sessions, most } = plan;
+    for (const other of plans) other.box.hidden = other !== plan;
+
+    if (!daysPicked) dayInputs.find((input) => input.value === box.dataset.days).checked = true;
+    if (Number(chosen("plan-days")) > most) dayInputs.find((input) => Number(input.value) === most).checked = true;
+    for (const input of dayInputs) input.parentElement.hidden = Number(input.value) > most;
+    const days = Number(chosen("plan-days"));
+    const longDay = Number(chosen("long-day"));
+
+    best.hidden = !box.querySelector("[data-pace]");
+    const time = best.hidden ? null : readBest();
+    const paces = time ? pacesFrom(time) : null;
+    if (!Number.isNaN(time)) bestStatus.textContent = time
+      ? "เพซ คือเวลาต่อ 1 กิโลเมตร ตัวเลขในตารางเป็นค่าประมาณ"
+      : "ใส่แล้วตารางจะบอกเพซของแต่ละวัน";
+
+    // This week's sessions, Monday first
+    const shown = sessions.filter(({ on }) => on.has(days));
+    for (const session of sessions) session.row.hidden = !shown.includes(session);
+    for (const session of shown) {
+      const { row, on, summary, pace } = session;
+      session.day = (longDay + on.get(days)) % 7;
+      row.querySelector("b").textContent = weekdays[session.day];
+      const range = paces?.[row.dataset.pace];
+      const lap = Number(summary.dataset.lap); // the length of a fast lap: how long it takes depends on the pace
+      pace.textContent = range ? `เพซ ${range.map((minutes) => clock(minutes, lap ? 1 : 5)).join("-")}` : "";
+      if (lap) row.querySelector(".lap").textContent = range ? ` (${clock(range[0] * lap)} นาที)` : "";
+      session.steps = readSteps(summary.dataset.steps).map((step) =>
+        lap && range && step.effort === "f" ? { ...step, minutes: range[0] * lap } : step);
+      session.total = sum(session.steps);
+      session.rough = Boolean(lap) || session.total % 5 !== 0;
+      row.querySelector(".time").textContent = `${session.rough ? "ราว " : ""}${toFive(session.total)} นาที`;
+    }
+    shown.sort((a, b) => a.day - b.day);
+    const rest = box.querySelector(".rest");
+    const inOrder = [...box.querySelectorAll("[data-on]:not([hidden])")].every((row, index) => row === shown[index].row);
+    if (!inOrder) rest.before(...shown.map(({ row }) => row));
+    rest.querySelector("span").textContent = weekdays.filter((_, day) => !shown.some((session) => session.day === day)).join(" ");
+    if (!shown.some(({ row }) => row.querySelector("details").open)) shown[0].row.querySelector("details").open = true;
+
+    // The longest day of the week fills the row; the others are drawn to the same scale.
+    const longest = Math.max(...shown.map(({ total }) => total));
+    for (const session of shown) {
+      const { graph, steps, total } = session;
+      graph.style.width = `${(total / longest) * 100}%`;
+      const drawing = JSON.stringify(steps);
+      if (session.drawing !== drawing) drawBars(graph, steps);
+      session.drawing = drawing;
+    }
+
+    const all = shown.flatMap(({ steps }) => steps);
+    box.querySelector(".about strong").textContent =
+      `ซ้อม ${days} วัน รวม${shown.some(({ rough }) => rough) ? "ราว" : ""} ${hours(toFive(sum(all)))}`;
+    const load = box.querySelector(".load");
+    if (load) load.textContent = `วิ่งเร็วราว ${Math.round(sum(all.filter(({ effort }) => "tf".includes(effort))))} นาที ที่เหลือวิ่งเบา`;
+    for (const item of legend.children) item.hidden = !all.some(({ effort }) => effort === item.firstElementChild.className);
+
+    box.querySelector(".want").dataset.days = days === 5 ? "5 วันขึ้นไป" : `${days} วัน`;
+    week = { longDay: weekdays[longDay], best: time ? clock(time) : "" };
+  }
+  planner.addEventListener("change", function (event) {
+    if (event.target.name === "plan-days") daysPicked = true;
+    showWeek();
+    if (Number.isNaN(readBest())) bestStatus.textContent = "ใส่เวลา 5K ระหว่าง 13 ถึง 40 นาที ถ้าช้ากว่านี้ ลองเลือก วิ่งจบ 5K แรก";
+  });
+  best.addEventListener("input", showWeek);
+  planner.hidden = false;
+  legend.hidden = false;
+  showWeek();
 
   // --- Awards: a photo opens larger. Without this script it opens as a file. ---
   const awards = [...document.querySelectorAll(".awards a")];
@@ -90,6 +189,7 @@
   const mail = form.querySelector(".mail");
   const copied = form.querySelector(".copied");
   const address = mail.getAttribute("href");
+  let fromWeek = false; // the visitor has set up a week, so the message says which
 
   function setMailLink() {
     mail.href = `${address}?subject=${encodeURIComponent("สนใจเรียนวิ่งออนไลน์")}` +
@@ -101,6 +201,8 @@
       `เป้าหมาย: ${goal}\n` +
       `ตอนนี้: ${now}\n` +
       `ซ้อมได้: สัปดาห์ละ ${days}\n` +
+      (week.longDay && fromWeek ? `ว่างวิ่งนานที่สุด: วัน${week.longDay}\n` : "") +
+      (week.best && fromWeek && now === "วิ่งได้ 5K ขึ้นไป" ? `เวลา 5K ล่าสุด: ${week.best}\n` : "") +
       "อยากทราบวันเริ่มเรียน";
     copied.textContent = "";
     setMailLink();
@@ -114,14 +216,17 @@
   form.addEventListener("input", () => { answered = true; });
 
   function answerFrom(link) {
+    fromWeek = true;
     for (const [name, value] of Object.entries(link.dataset)) {
       form.querySelector(`input[name="${name}"][value="${value}"]`).checked = true;
     }
     write();
   }
-  planChoices.addEventListener("change", function () {
-    if (!answered) answerFrom(document.querySelector(".plan:not([hidden]) .want"));
-  });
+  for (const kind of ["change", "input"]) {
+    planner.addEventListener(kind, function () {
+      if (!answered) answerFrom(document.querySelector(".plan:not([hidden]) .want"));
+    });
+  }
   for (const link of document.querySelectorAll(".want")) {
     link.addEventListener("click", () => answerFrom(link));
   }
