@@ -23,7 +23,8 @@
       row.querySelector(".what").append(pace);
       return { row, on, graph, pace, summary: row.querySelector("summary") };
     });
-    return { box, sessions, most: Math.max(...sessions.flatMap(({ on }) => [...on.keys()])) };
+    const able = sessions.flatMap(({ on }) => [...on.keys()]); // the numbers of days this goal has a week for
+    return { box, sessions, least: Math.min(...able), most: Math.max(...able) };
   });
 
   // "10e 6x(2f 1.5w) 10e" becomes a list of { minutes, effort }
@@ -56,13 +57,14 @@
   }
 
   // Minutes per km from a 5K time, by Jack Daniels' formula: the time gives a fitness
-  // score, and each kind of running uses a share of it. 10K pace is by Riegel's formula.
+  // score, and each kind of running uses a share of it. 10K and half marathon paces are by Riegel's formula.
   function pacesFrom(time) {
     const speed = 5000 / time;
     const share = 0.8 + 0.1894393 * Math.exp(-0.012778 * time) + 0.2989558 * Math.exp(-0.1932605 * time);
     const fitness = (-4.6 + 0.182258 * speed + 0.000104 * speed ** 2) / share;
     const at = (part) => 1000 / ((-0.182258 + Math.sqrt(0.182258 ** 2 + 4 * 0.000104 * (fitness * part + 4.6))) / (2 * 0.000104));
-    return { easy: [at(0.7), at(0.62)], tempo: [at(0.88)], five: [time / 5], ten: [(time * 2 ** 1.06) / 10] };
+    const raceFor = (km) => (time * (km / 5) ** 1.06) / km;
+    return { easy: [at(0.7), at(0.62)], tempo: [at(0.88)], five: [time / 5], ten: [raceFor(10)], half: [raceFor(21.0975)] };
   }
   // The 5K time in minutes; null when empty, NaN when it is not a time we can use
   function readBest() {
@@ -79,13 +81,15 @@
 
   function showWeek() {
     const plan = plans.find(({ box }) => box.dataset.plan === chosen("plan"));
-    const { box, sessions, most } = plan;
+    const { box, sessions, least, most } = plan;
     for (const other of plans) other.box.hidden = other !== plan;
 
     if (!daysPicked) dayInputs.find((input) => input.value === box.dataset.days).checked = true;
-    if (Number(chosen("plan-days")) > most) dayInputs.find((input) => Number(input.value) === most).checked = true;
-    for (const input of dayInputs) input.parentElement.hidden = Number(input.value) > most;
-    const days = Number(chosen("plan-days"));
+    const days = Math.min(most, Math.max(least, Number(chosen("plan-days"))));
+    for (const input of dayInputs) {
+      input.checked = Number(input.value) === days;
+      input.parentElement.hidden = Number(input.value) < least || Number(input.value) > most;
+    }
     const longDay = Number(chosen("long-day"));
 
     best.hidden = !box.querySelector("[data-pace]");
@@ -192,12 +196,12 @@
   let fromWeek = false; // the visitor has set up a week, so the message says which
 
   function setMailLink() {
-    mail.href = `${address}?subject=${encodeURIComponent("สนใจเรียนวิ่งออนไลน์")}` +
+    mail.href = `${address}?subject=${encodeURIComponent("ขอทดลองเรียนวิ่งออนไลน์ฟรี 7 วัน")}` +
       `&body=${encodeURIComponent(message.value)}`;
   }
   function write() {
     const { goal, now, days } = Object.fromEntries(new FormData(form));
-    message.value = "สวัสดี Coach Kong สนใจเรียนวิ่งออนไลน์\n" +
+    message.value = "สวัสดี Coach Kong อยากทดลองเรียนฟรี 7 วัน\n" +
       `เป้าหมาย: ${goal}\n` +
       `ตอนนี้: ${now}\n` +
       `ซ้อมได้: สัปดาห์ละ ${days}\n` +

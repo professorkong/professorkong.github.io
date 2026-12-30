@@ -71,6 +71,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 .words { align-self: center; padding-block: 2.5rem calc(var(--peak) + 2.5rem); }
 .lead { max-width: 35rem; margin-top: 1.25rem; font-size: 1.25rem; }
 .from { margin-top: 1rem; font-family: var(--head); font-size: 1.375rem; font-weight: 600; }
+.from b { display: block; color: var(--sky); font-size: clamp(1.75rem, 8vw, 2.25rem); font-weight: 700; line-height: 1.4; }
 .from strong { font-size: 2.25rem; font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.75rem; }
 .actions a:not(.button) { padding-block: .6rem; }
@@ -109,8 +110,9 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .choices input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 3px; }
 
 /* The sample week: one row a day, with a graph of how hard each minute is */
-.planner { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.5rem 3.5rem; margin-top: 1.5rem; }
+.planner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem 3.5rem; margin-top: 1.5rem; }
 .planner[hidden] { display: none; }
+.planner .goals { grid-column: 1 / -1; }
 .long-day { gap: .4rem; }
 .long-day span { justify-content: center; min-width: 3.25rem; padding-inline: .5rem; }
 .best { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0; padding: 0; border: 0; }
@@ -169,6 +171,8 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; gap: 2rem 4rem; }
 .price { margin-top: 1.25rem; font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
 .price strong { display: block; color: var(--sky); font-size: clamp(4.5rem, 10vw, 7.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+.trial { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--edge); border-radius: 10px; color: var(--muted); }
+.trial b { display: block; color: var(--text); font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.5; }
 .offer div { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
 .offer div:first-child { padding-top: .4rem; }
 .offer div:last-child { border: 0; }
@@ -186,6 +190,9 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .story, .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem 4rem; }
 .story { margin-top: 1.5rem; }
 .story h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.before { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 1.25rem 0 .75rem; }
+.before figcaption { color: var(--muted); }
+.before b { display: block; color: var(--text); font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.4; }
 .story p { color: #d5def5; line-height: 1.8; } /* a step softer than white, for longer reading */
 .story p + p { margin-top: 1rem; }
 .now { margin-top: 2.75rem; font-size: 1.375rem; }
@@ -197,7 +204,7 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .study li + li { margin-top: 1rem; }
 .teams { display: flex; gap: 1rem 1.5rem; }
 .study .teams li { width: 8.25rem; margin: 0; font-family: var(--head); font-size: 1rem; font-weight: 600; text-align: center; white-space: nowrap; }
-.teams img, .school img { display: block; width: 8.25rem; max-width: 100%; height: auto; border: 2px solid var(--edge); border-radius: 50%; }
+.before img, .teams img, .school img { display: block; width: 8.25rem; max-width: 100%; height: auto; border: 2px solid var(--edge); border-radius: 50%; }
 .teams img { margin-bottom: .5rem; }
 .school li { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .school p { flex: 1 1 17rem; }
@@ -275,7 +282,7 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
 .bar { display: none; }
 
-@media (max-width: 64rem) { .planner { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 70rem) { .planner { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 48rem) {
   body { padding-bottom: 5rem; } /* room for the bar */
   .top .button { display: none; } /* the bar at the bottom has it */
@@ -301,6 +308,9 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .planner { gap: 1.25rem; }
   .choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; } /* one line of equal buttons */
   .choices span { justify-content: center; height: 100%; padding: .3rem .25rem; font-size: 1rem; line-height: 1.4; text-align: center; }
+  .goals { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); } /* three, then two */
+  .goals label { grid-column: span 2; }
+  .goals label:nth-of-type(n + 4) { grid-column: span 3; }
   .long-day { gap: .25rem; }
   .long-day span { min-width: 0; padding-inline: 0; }
   .get { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
