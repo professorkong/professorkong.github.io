@@ -54,8 +54,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=17">
-  <script src="coachkong.js?v=13" defer></script>
+  <link rel="stylesheet" href="coachkong.css?v=18">
+  <script src="coachkong.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
@@ -125,22 +125,12 @@
             <li><b>รับตารางเดือนเต็มภายใน 1 วัน</b> <span class="keep">เริ่มนับ 30 วัน</span><span class="keep">จากวันที่ได้ตารางนี้</span> <span class="keep">โค้ชดูผลแล้วปรับตารางให้</span></li>
           </ol>
         </div>
-        <!-- Part of the monthly price. data-park is the answer picked in the form: the same words are in PARK in signup-sheet/Code.gs -->
         <div class="start" id="park">
           <h3>ซ้อมกับโค้ชที่สวนลุมพินี <span class="soon">รวมในค่าเรียน</span></h3>
           <p class="often"><span class="keep">กลุ่มละไม่เกิน 6 คน</span> <span class="keep">นัดซ้อมอย่างน้อยเดือนละ 1-2 ครั้ง</span></p>
-          <p class="intro"><span class="keep">ไม่บังคับ เรียนออนไลน์อย่างเดียวก็ได้</span> <span class="keep">ราคาเท่ากัน</span> <span class="keep">เลือกวันที่สะดวกไว้ในใบสมัคร</span> <span class="keep">โค้ชจะนัดวันซ้อมในแชต</span></p>
-          <ul class="meets">
-            <li><b>วันอังคาร 18.30-19.30 น.</b>
-              <p><span class="keep">ซ้อมวิ่งเร็วเป็นรอบ</span> <span class="keep">สำหรับคนที่อยากทำเวลา</span></p>
-              <button class="button second signup" type="button" data-park="สนใจ วันอังคาร">เลือกวันอังคาร</button></li>
-            <li><b>วันพุธ 18.30-19.30 น.</b>
-              <p><span class="keep">วิ่งสลับเดินและดูท่าวิ่ง</span> <span class="keep">สำหรับมือใหม่และคนที่อยากลดน้ำหนัก</span></p>
-              <button class="button second signup" type="button" data-park="สนใจ วันพุธ">เลือกวันพุธ</button></li>
-          </ul>
-          <button class="signup plain" type="button" data-park="สนใจ แต่สะดวกวันอื่น">สะดวกวันอื่น บอกไว้ในใบสมัคร</button>
-          <div class="private">
-            <p><b>อยากเจอโค้ช ทักมาคุยส่วนตัวได้</b> <span class="keep">บอกวันที่สะดวก</span> <span class="keep">แล้วค่อยนัดกัน</span></p>
+          <p class="intro"><span class="keep">ไม่บังคับ เรียนออนไลน์อย่างเดียวก็ได้</span> <span class="keep">ราคาเท่ากัน</span></p>
+          <div class="meet">
+            <p><b><span class="keep">วันจันทร์ พุธ ศุกร์</span> <span class="keep">เวลา 18.30-20.00 น.</span></b> ติดต่อโค้ชทาง LINE เพื่อเลือกวัน</p>
             <a class="button second" href="https://lin.ee/52OL50lx" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-line"></use></svg>ทักโค้ชทาง LINE</a>
           </div>
         </div>
@@ -710,9 +700,7 @@
         <p class="field"><label for="su-days">ซ้อมได้สัปดาห์ละ</label><select id="su-days" name="days">
           <option>2 วัน</option><option selected>3 วัน</option><option>4 วัน</option><option>5 วันขึ้นไป</option>
         </select></p>
-        <p class="field whole"><label for="su-park">ซ้อมที่สวนลุมพินี <span>ไม่บังคับ รวมในค่าเรียน</span></label><select id="su-park" name="park">
-          <option>ยังไม่สนใจ</option><option>สนใจ วันอังคาร</option><option>สนใจ วันพุธ</option><option>สนใจ ได้ทั้งสองวัน</option><option>สนใจ แต่สะดวกวันอื่น</option>
-        </select></p>
+        <p class="whole park-note"><b>พบกับโค้ชที่สวนลุมพินี</b> <span class="keep">วันจันทร์ พุธ ศุกร์</span> <span class="keep">18.30-20.00 น.</span> <a href="https://lin.ee/52OL50lx" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-line"></use></svg><span>ติดต่อโค้ชทาง LINE <span class="keep">เพื่อเลือกวัน</span></span></a></p>
         <p class="field whole"><label for="su-health">โรคประจำตัวหรืออาการบาดเจ็บ <span>ไม่ใส่ก็ได้</span></label><textarea id="su-health" name="health" placeholder="เช่น หอบหืด ความดันสูง เจ็บเข่า" rows="2" maxlength="500"></textarea></p>
         <p class="trap" aria-hidden="true"><label for="su-website">ไม่ต้องกรอกช่องนี้</label><input id="su-website" name="website" tabindex="-1" autocomplete="off"></p>
       </div>
@@ -744,7 +732,7 @@
       <li><b>โปรเปิดตัว 699 บาท ต่อ 30 วัน</b> สำหรับ 10 คนแรก นับตามลำดับการสมัคร โค้ชจะยืนยันสิทธิ์ในแชตก่อนเริ่มทดลองเรียน ถ้ามีคนไม่เรียนต่อหลังทดลอง สิทธิ์นั้นเปิดให้คนถัดไป คนที่ได้โปรจ่ายราคานี้ทุกรอบที่เรียนต่อเนื่อง ถ้าเว้นเกิน 30 วันหลังครบกำหนด รอบใหม่ใช้ราคาในวันนั้น</li>
       <li><b>การชำระเงิน</b> โอนเข้าบัญชีหรือ QR ที่แสดงในหน้านี้เท่านั้น บัญชีที่ส่งให้ใน LINE ของโค้ชเป็นบัญชีเดียวกัน โอนแล้วส่งสลิปในแชต โค้ชจะส่งตารางให้ภายใน 1 วันหลังได้รับสลิป</li>
       <li><b>เรียนต่อ</b> ไม่มีการตัดเงินอัตโนมัติ ครบ 30 วันแล้วอยากเรียนต่อ ให้โอนรอบใหม่เอง ถ้าราคาเปลี่ยน จะใช้กับรอบถัดไปเท่านั้น และไม่กระทบคนที่ได้โปรเปิดตัว</li>
-      <li><b>ซ้อมที่สวนลุมพินี</b> ไม่บังคับ นัดอย่างน้อยเดือนละ 1-2 ครั้ง กลุ่มละไม่เกิน 6 คน โค้ชนัดวันในแชต ถ้าฝนตก สวนปิด หรือโค้ชไม่ว่าง โค้ชจะนัดวันใหม่ให้ ถ้าคุณไม่ได้มาเอง ค่าเรียนเท่าเดิม</li>
+      <li><b>ซ้อมที่สวนลุมพินี</b> ไม่บังคับ วันจันทร์ พุธ หรือศุกร์ เวลา 18.30-20.00 น. อย่างน้อยเดือนละ 1-2 ครั้ง กลุ่มละไม่เกิน 6 คน เลือกวันกับโค้ชใน LINE ถ้าฝนตก สวนปิด หรือโค้ชไม่ว่าง โค้ชจะนัดวันใหม่ให้ ถ้าคุณไม่ได้มาเอง ค่าเรียนเท่าเดิม</li>
       <li><b>การคืนเงิน</b> โอนแล้วไม่คืนเงินทุกกรณี โปรดใช้ช่วงทดลองเรียนฟรีเพื่อตัดสินใจก่อน</li>
       <li><b>ถ้าโค้ชสอนไม่ได้</b> โค้ชจะขยายวันเรียนให้เท่ากับจำนวนวันที่สอนไม่ได้</li>
       <li><b>ถ้าคุณป่วยหรือซ้อมไม่ครบ</b> แจ้งโค้ชในแชต โค้ชจะดูให้เป็นรายกรณี</li>
@@ -755,7 +743,7 @@
 
     <h3>ข้อมูลส่วนตัวของคุณ</h3>
     <ol>
-      <li><b>ข้อมูลที่เก็บ</b> ชื่อ นามสกุล ชื่อเล่น อายุ เบอร์โทร LINE ID (ถ้าให้ไว้) เป้าหมาย ระดับการวิ่ง จำนวนวันที่ซ้อมได้ ความสนใจซ้อมที่สวน วันเวลาที่สมัคร การยอมรับเงื่อนไขนี้ และสิ่งที่คุณส่งในแชต เช่น ผลซ้อมและคลิปวิ่ง ถ้าเรียนต่อ จะบันทึกวันที่โอน จำนวนเงิน และช่วงวันที่เรียนด้วย</li>
+      <li><b>ข้อมูลที่เก็บ</b> ชื่อ นามสกุล ชื่อเล่น อายุ เบอร์โทร LINE ID (ถ้าให้ไว้) เป้าหมาย ระดับการวิ่ง จำนวนวันที่ซ้อมได้ วันเวลาที่สมัคร การยอมรับเงื่อนไขนี้ และสิ่งที่คุณส่งในแชต เช่น ผลซ้อมและคลิปวิ่ง ถ้าเรียนต่อ จะบันทึกวันที่โอน จำนวนเงิน และช่วงวันที่เรียนด้วย</li>
       <li><b>ข้อมูลสุขภาพ</b> เก็บเฉพาะที่คุณเขียนในใบสมัครหรือบอกโค้ชในแชต การติ๊กยอมรับถือเป็นการยินยอมให้โค้ชเก็บและใช้ข้อมูลนี้จัดตารางให้ปลอดภัยเท่านั้น เว้นว่างไว้ก็สมัครได้ และถอนความยินยอมได้ทุกเมื่อ</li>
       <li><b>ใช้เพื่ออะไร</b> ติดต่อคุณ จัดตาราง ดูแลการเรียน บันทึกการชำระเงิน และเช็กสิทธิ์ทดลองเรียน ซึ่งจำเป็นต่อการให้บริการที่คุณสมัคร ไม่ขายและไม่นำไปทำโฆษณา</li>
       <li><b>เก็บที่ไหน</b> ใบสมัครและประวัติการชำระเงินอยู่ใน Google Sheets ในบัญชี Google ของโค้ช ส่วนแชต ผลซ้อม คลิป และสลิปอยู่ใน LINE Official Account ของโค้ช หรือแอปอื่นที่คุณใช้ทักมา มีแค่โค้ชที่เปิดดู ผู้ให้บริการอย่าง Google และ LINE เป็นผู้ดูแลระบบ และอาจเก็บข้อมูลไว้บนเซิร์ฟเวอร์ในต่างประเทศ</li>

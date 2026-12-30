@@ -168,11 +168,6 @@ function makeBoard(sheet) {
     "=LET(cutoff, EDATE(TODAY(), -12), old, COUNTIF(" + signed("O") + ', "<="&cutoff), unsure, COUNTIFS(' + signed("A") + ', "<="&cutoff, ' + signed("O") + ', "")+' +
     "COUNTIFS(" + signed("A") + ', "<="&cutoff, ' + signed("O") + ', ">"&cutoff, ' + signed("P") + ', ""), ' +
     'IF(old+unsure=0, "ข้อมูลส่วนตัว: ยังไม่มีแถวที่ต้องลบ", "ข้อมูลส่วนตัว: ต้องลบ " & old & " แถว (สีแดง) และเช็กว่ายังต้องเก็บไว้ไหม " & unsure & " แถว (สีเหลือง) ในแท็บ ' + SHEET + '"))').setFontColor(QUIET);
-  // Those who have stopped no longer count. "Both days" counts for each day
-  const keen = (...answers) => answers.map((answer) => "COUNTIFS(" + signed("Q") + ', "' + answer + '", ' + signed("O") + ', "")').join("+");
-  const [, tuesday, wednesday, both, other] = PARK;
-  sheet.getRange("B27").setFormula('="สนใจซ้อมที่สวน: วันอังคาร " & ' + keen(tuesday, both) + ' & " คน / วันพุธ " & ' + keen(wednesday, both) +
-    ' & " คน / วันอื่น " & ' + keen(other) + ' & " คน (กลุ่มละไม่เกิน 6 คน)"').setFontColor(QUIET);
 
   // The figures behind the charts stay on the page, under them
   title(sheet, 28, "12 เดือนล่าสุด");

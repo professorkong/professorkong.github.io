@@ -322,7 +322,7 @@
     if (target.hasAttribute("aria-invalid")) showWrong(target.name); // clears the note once it is right
   });
 
-  function openSignup(event) {
+  function openSignup() {
     if (!signedUp.hidden) { // signed up before on this visit: start a clean form
       signedUp.hidden = true;
       entry.hidden = false;
@@ -331,8 +331,6 @@
       for (const [name, value] of new FormData(form)) if (field(name)) field(name).value = value;
       entryId = crypto.randomUUID(); // lets the sheet tell a second try from a second person
     }
-    const park = event?.currentTarget.dataset.park; // the buttons for training in the park say which day
-    if (park) field("park").value = park;
     signupBox.showModal();
     signupBox.scrollTop = 0;
   }
@@ -347,7 +345,7 @@
     const value = (name) => field(name).value.trim();
     const answers = {
       id: entryId, first: value("first"), last: value("last"), nick: value("nick"), phone: phoneFrom(value("phone")), age: Number(value("age")),
-      line: value("line"), goal: value("goal"), now: value("now"), days: value("days"), park: value("park"),
+      line: value("line"), goal: value("goal"), now: value("now"), days: value("days"),
       // The one tick box also covers the health notes and, under 20, the guardian: its label says so
       health: value("health"), healthOk: Boolean(value("health")), guardianOk: Number(value("age")) < 20, terms: termsBox.dataset.version, website: value("website"),
     };
