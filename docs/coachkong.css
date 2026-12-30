@@ -98,6 +98,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 /* Sections */
 main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 #offer, #coach, #reviews, #contact { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
+#reviews[hidden] + section { border-top: 1px solid var(--line); } /* without the reviews, two blocks of the same shade meet */
 .intro { max-width: 40rem; margin-top: .5rem; color: var(--muted); }
 
 /* Big tap targets instead of small round buttons */
