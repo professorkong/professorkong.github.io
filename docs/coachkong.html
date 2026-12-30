@@ -28,6 +28,8 @@
       "@type": "Person",
       "name": "Kongpob Ontong",
       "alternateName": "Coach Kong",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง" },
+      "award": ["ชนะเลิศ Overall SJC Run 3 ระยะ 10.5 กม. ปี 2026", "ชนะเลิศ Overall Dan Chang Trail ระยะ 10 กม. ปี 2026", "ชนะเลิศ Overall Mater Dei Run ระยะ 10 กม."],
       "sameAs": ["https://facebook.com/kkongpobb/", "https://instagram.com/1404_k/"]
     },
     "offers": {
@@ -43,8 +45,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=2">
-  <script src="coachkong.js?v=2" defer></script>
+  <link rel="stylesheet" href="coachkong.css?v=3">
+  <script src="coachkong.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
@@ -53,9 +55,9 @@
     <div class="wrap">
       <a class="brand" href="#content">Coach Kong</a>
       <nav aria-label="เมนู">
-        <a href="#week">ตัวอย่างตาราง</a>
-        <a href="#offer">สิ่งที่ได้และราคา</a>
-        <a href="#coach">โค้ช</a>
+        <a href="#offer">ราคา</a>
+        <a href="#week">ตาราง<span>ซ้อม</span></a>
+        <a href="#awards">รางวัล</a>
       </nav>
       <a class="button" href="#contact">ทักโค้ช</a>
     </div>
@@ -75,13 +77,32 @@
         </div>
         <div class="portrait">
           <img src="coach-kong.jpg" alt="Coach Kong ยิ้ม สวมป้ายเบอร์ 1 ในงาน SJC Run 3" width="480" height="600">
+          <a class="proof" href="#awards"><b>ชนะเลิศ Overall 3 รายการ</b> <span>ดูรางวัลของโค้ช</span></a>
         </div>
       </div>
       <div class="skyline" data-steps="10e 6x(2f 1.5w) 10e" aria-hidden="true"></div>
     </div>
 
+    <section id="offer">
+      <div class="wrap">
+        <div class="get">
+          <div>
+            <h2>สิ่งที่คุณจะได้</h2>
+            <p class="price">เดือนละ <strong>500</strong> บาท <span>ได้ครบทั้ง 4 อย่าง</span></p>
+          </div>
+          <dl class="offer">
+            <div><dt>ตารางซ้อมส่วนตัว</dt><dd>จัดตามเป้าหมาย เวลาที่วิ่งได้ตอนนี้ และวันที่คุณว่าง</dd></div>
+            <div><dt>ตรวจผลซ้อม</dt><dd>ส่งผลจาก Strava หรือ Garmin มา แล้วโค้ชปรับตารางให้ตามที่ซ้อมได้จริง</dd></div>
+            <div><dt>ดูท่าวิ่งจากคลิป</dt><dd>ถ่ายคลิปตอนวิ่งส่งมา แล้วรับคำแนะนำว่าควรแก้ตรงไหน</dd></div>
+            <div><dt>ปรึกษาทางแชต</dt><dd>สงสัยเรื่องซ้อมหรือเรื่องแข่ง ถามได้ระหว่างสัปดาห์</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap" id="week">
       <h2>ตัวอย่างตารางซ้อมวิ่ง 1 สัปดาห์</h2>
+      <p class="intro"><span class="keep">เลือกเป้าหมาย</span> <span class="keep">แล้วแตะวันเพื่อดูวิธีซ้อม</span></p>
       <fieldset class="choices plan-choices" hidden>
         <legend>เป้าหมายของคุณ</legend>
         <label><input type="radio" name="plan" value="start" checked><span>วิ่งจบ 5K แรก</span></label>
@@ -94,7 +115,6 @@
         <h3>วิ่งจบ 5K แรก</h3>
         <p class="about"><strong>ซ้อม 3 วัน รวม 1 ชั่วโมง 35 นาที</strong> <span class="keep">สำหรับคนที่ยังวิ่งต่อเนื่องไม่ได้</span> <span class="keep">วิ่งช้าพอที่จะคุยได้ตลอด</span></p>
         <ol class="days">
-          <li class="rest"><b>จันทร์</b> พัก</li>
           <li><details name="start" open>
             <summary data-steps="5w 5x(2e 2w) 5w"><b>อังคาร</b> <span class="what">วิ่งสลับเดิน</span> <span class="time">30 นาที</span></summary>
             <div class="detail">
@@ -102,7 +122,6 @@
               <p><b>ซ้อมเพื่อ</b> ให้ขาและหัวใจค่อย ๆ ชินกับการวิ่ง</p>
             </div>
           </details></li>
-          <li class="rest"><b>พุธ</b> พัก</li>
           <li><details name="start">
             <summary data-steps="5w 10x(1e 1w) 5w"><b>พฤหัส</b> <span class="what">วิ่งสลับเดิน รอบสั้น</span> <span class="time">30 นาที</span></summary>
             <div class="detail">
@@ -110,7 +129,6 @@
               <p><b>ซ้อมเพื่อ</b> ฝึกก้าวให้สบาย และเก็บแรงไว้วันเสาร์</p>
             </div>
           </details></li>
-          <li class="rest"><b>ศุกร์</b> พัก</li>
           <li><details name="start">
             <summary data-steps="5w 5x(3e 2w) 5w"><b>เสาร์</b> <span class="what">วิ่งสลับเดิน รอบยาว</span> <span class="time">35 นาที</span></summary>
             <div class="detail">
@@ -118,7 +136,7 @@
               <p><b>ซ้อมเพื่อ</b> วิ่งได้นานขึ้นทีละนิด จนจบ 5K โดยไม่ต้องหยุด</p>
             </div>
           </details></li>
-          <li class="rest"><b>อาทิตย์</b> พัก</li>
+          <li class="rest"><b>พัก</b> <span>จันทร์ พุธ ศุกร์ อาทิตย์</span></li>
         </ol>
         <a class="button want" href="#contact" data-goal="วิ่งจบ 5K แรก" data-now="ยังไม่ได้เริ่มวิ่ง" data-days="3 วัน">ทักโค้ชขอตารางแบบนี้</a>
       </div>
@@ -127,7 +145,6 @@
         <h3>ทำเวลา 5K</h3>
         <p class="about"><strong>ซ้อม 4 วัน รวมราว 2 ชั่วโมง 45 นาที</strong> <span class="keep">สำหรับคนที่วิ่ง 5K ได้แล้ว</span> <span class="keep">ช่วงหนักไม่ถึงหนึ่งในห้าของเวลาทั้งหมด</span></p>
         <ol class="days">
-          <li class="rest"><b>จันทร์</b> พัก</li>
           <li><details name="five" open>
             <summary data-steps="10e 6x(2f 1.5w) 10e"><b>อังคาร</b> <span class="what">วิ่งเร็วเป็นรอบ <small>Interval</small></span> <span class="time">ราว 40 นาที</span></summary>
             <div class="detail">
@@ -142,7 +159,6 @@
               <p><b>ซ้อมเพื่อ</b> ให้ขาฟื้นจากเมื่อวาน และได้ระยะเพิ่ม</p>
             </div>
           </details></li>
-          <li class="rest"><b>พฤหัส</b> พัก</li>
           <li><details name="five">
             <summary data-steps="10e 15t 10e"><b>ศุกร์</b> <span class="what">เร็วแบบคุมได้ <small>Tempo</small></span> <span class="time">35 นาที</span></summary>
             <div class="detail">
@@ -150,7 +166,6 @@
               <p><b>ซ้อมเพื่อ</b> วิ่งเร็วได้นานขึ้น โดยไม่หมดแรงกลางทาง</p>
             </div>
           </details></li>
-          <li class="rest"><b>เสาร์</b> พัก</li>
           <li><details name="five">
             <summary data-steps="60e"><b>อาทิตย์</b> <span class="what">วิ่งยาว <small>Long run</small></span> <span class="time">60 นาที</span></summary>
             <div class="detail">
@@ -158,6 +173,7 @@
               <p><b>ซ้อมเพื่อ</b> สร้างความอึด ให้ 5K รู้สึกสั้นลง</p>
             </div>
           </details></li>
+          <li class="rest"><b>พัก</b> <span>จันทร์ พฤหัส เสาร์</span></li>
         </ol>
         <a class="button want" href="#contact" data-goal="ทำเวลา 5K ให้ดีขึ้น" data-now="วิ่งได้ 5K ขึ้นไป" data-days="4 วัน">ทักโค้ชขอตารางแบบนี้</a>
       </div>
@@ -166,7 +182,6 @@
         <h3>ทำเวลา 10K</h3>
         <p class="about"><strong>ซ้อม 5 วัน รวมราว 4 ชั่วโมง 10 นาที</strong> <span class="keep">สำหรับคนที่วิ่งติดต่อกันได้ 1 ชั่วโมง</span> <span class="keep">ช่วงหนักไม่ถึงหนึ่งในห้าของเวลาทั้งหมด</span></p>
         <ol class="days">
-          <li class="rest"><b>จันทร์</b> พัก</li>
           <li><details name="ten" open>
             <summary data-steps="15e 5x(5f 2w) 10e"><b>อังคาร</b> <span class="what">วิ่งเร็วเป็นรอบ <small>Interval</small></span> <span class="time">ราว 60 นาที</span></summary>
             <div class="detail">
@@ -181,7 +196,6 @@
               <p><b>ซ้อมเพื่อ</b> ให้ขาฟื้นจากเมื่อวาน และได้ระยะเพิ่ม</p>
             </div>
           </details></li>
-          <li class="rest"><b>พฤหัส</b> พัก</li>
           <li><details name="ten">
             <summary data-steps="10e 10t 2w 10t 10e"><b>ศุกร์</b> <span class="what">เร็วแบบคุมได้ <small>Tempo</small></span> <span class="time">ราว 40 นาที</span></summary>
             <div class="detail">
@@ -203,6 +217,7 @@
               <p><b>ซ้อมเพื่อ</b> สร้างความอึดให้ยืนระยะได้ถึงเส้นชัย</p>
             </div>
           </details></li>
+          <li class="rest"><b>พัก</b> <span>จันทร์ พฤหัส</span></li>
         </ol>
         <a class="button want" href="#contact" data-goal="ทำเวลา 10K ให้ดีขึ้น" data-now="วิ่งได้ 5K ขึ้นไป" data-days="5 วันขึ้นไป">ทักโค้ชขอตารางแบบนี้</a>
       </div>
@@ -216,75 +231,188 @@
       <p class="small">นี่คือตัวอย่าง ตารางจริงจัดตามเวลาที่คุณวิ่งได้และวันที่คุณว่าง</p>
     </section>
 
-    <section id="offer">
-      <div class="wrap">
-        <div class="get">
-          <div>
-            <h2>สิ่งที่คุณจะได้</h2>
-            <p class="price">เดือนละ <strong>500</strong> บาท ได้ครบทั้ง 4 อย่าง</p>
-          </div>
-          <dl class="offer">
-            <div><dt>ตารางซ้อมส่วนตัว</dt><dd>จัดตามเป้าหมาย เวลาที่วิ่งได้ตอนนี้ และวันที่คุณว่าง</dd></div>
-            <div><dt>ตรวจผลซ้อม</dt><dd>ส่งผลจาก Strava หรือ Garmin มา แล้วโค้ชปรับตารางให้ตามที่ซ้อมได้จริง</dd></div>
-            <div><dt>ดูท่าวิ่งจากคลิป</dt><dd>ถ่ายคลิปตอนวิ่งส่งมา แล้วรับคำแนะนำว่าควรแก้ตรงไหน</dd></div>
-            <div><dt>ปรึกษาทางแชต</dt><dd>สงสัยเรื่องซ้อมหรือเรื่องแข่ง ถามได้ระหว่างสัปดาห์</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
     <section class="coach" id="coach">
       <div class="wrap">
         <h2>รู้จัก Coach Kong</h2>
-        <p>Kongpob Ontong ชนะเลิศ Overall มาแล้ว 3 รายการ คือ <span class="keep">SJC Run 3,</span> <span class="keep">Dan Chang Trail</span> <span class="keep">และ Mater Dei Run</span></p>
+        <p><span class="keep">โค้ชชื่อ Kongpob Ontong</span> <span class="keep">และนี่คือเวลาวิ่งที่ดีที่สุดของโค้ชตอนนี้</span></p>
         <dl class="bests">
           <div><dt>5K</dt><dd>18:57</dd></div>
           <div><dt>10K</dt><dd>38:50</dd></div>
           <div><dt>ฮาล์ฟมาราธอน</dt><dd>1:28:54</dd></div>
         </dl>
+        <div class="study">
+          <h3>การศึกษาและใบรับรอง</h3>
+          <ul>
+            <li><b><span class="keep">ปริญญาตรี วิทยาศาสตรบัณฑิต</span> <span class="keep">(เทคโนโลยีสารสนเทศ)</span></b> <span class="keep">สถาบันเทคโนโลยีพระจอมเกล้า</span><span class="keep">เจ้าคุณทหารลาดกระบัง (สจล.)</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" id="contact">
-      <h2>ทักโค้ช</h2>
-      <p class="intro"><span class="keep">แตะเลือก 3 ข้อ แล้วได้ข้อความพร้อมส่ง</span> <span class="keep">ถามรายละเอียดได้ก่อนตัดสินใจ</span></p>
-      <form class="ask" hidden>
-        <div>
-          <fieldset class="choices">
-            <legend>เป้าหมายของคุณ</legend>
-            <label><input type="radio" name="goal" value="วิ่งจบ 5K แรก" checked><span>วิ่งจบ 5K แรก</span></label>
-            <label><input type="radio" name="goal" value="ทำเวลา 5K ให้ดีขึ้น"><span>ทำเวลา 5K</span></label>
-            <label><input type="radio" name="goal" value="ทำเวลา 10K ให้ดีขึ้น"><span>ทำเวลา 10K</span></label>
-          </fieldset>
-          <fieldset class="choices">
-            <legend>ตอนนี้วิ่งได้แค่ไหน</legend>
-            <label><input type="radio" name="now" value="ยังไม่ได้เริ่มวิ่ง" checked><span>ยังไม่ได้เริ่ม</span></label>
-            <label><input type="radio" name="now" value="วิ่งได้ไม่ถึง 5K"><span>ไม่ถึง 5K</span></label>
-            <label><input type="radio" name="now" value="วิ่งได้ 5K ขึ้นไป"><span>5K ขึ้นไป</span></label>
-          </fieldset>
-          <fieldset class="choices">
-            <legend>ซ้อมได้สัปดาห์ละกี่วัน</legend>
-            <label><input type="radio" name="days" value="2 วัน"><span>2 วัน</span></label>
-            <label><input type="radio" name="days" value="3 วัน" checked><span>3 วัน</span></label>
-            <label><input type="radio" name="days" value="4 วัน"><span>4 วัน</span></label>
-            <label><input type="radio" name="days" value="5 วันขึ้นไป"><span>5 วันขึ้นไป</span></label>
-          </fieldset>
+    <section id="awards">
+      <div class="wrap">
+        <h2>รางวัลที่โค้ชได้รับ</h2>
+        <p class="intro"><span class="keep">ขึ้นรับรางวัลมาแล้ว 9 รายการ</span> <span class="keep">แตะรูปเพื่อดูใหญ่</span></p>
+        <ul class="awards">
+          <li><a href="award-sjc-run-3.jpg">
+            <img src="award-sjc-run-3.jpg" alt="Coach Kong คนขวา รับรางวัลที่ 1 งาน SJC Run 3" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p1" aria-hidden="true">1</i>
+              <span>
+                <b>SJC Run 3</b>
+                <span>ชนะเลิศ Overall 10.5 กม.</span>
+                <span class="small">11 ม.ค. 2026</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-dan-chang-trail.jpg">
+            <img src="award-dan-chang-trail.jpg" alt="ผู้ชนะระยะ 10 กม. งาน Dan Chang Trail Coach Kong คือคนที่ 5 จากซ้าย สวมป้ายหมายเลข 1" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p1" aria-hidden="true">1</i>
+              <span>
+                <b>Dan Chang Trail</b>
+                <span>ชนะเลิศ Overall 10 กม.</span>
+                <span class="small">2026</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-mater-dei-run.jpg">
+            <img src="award-mater-dei-run.jpg" alt="Coach Kong คนขวา รับรางวัลที่ 1 งาน Mater Dei Run" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p1" aria-hidden="true">1</i>
+              <span>
+                <b>Mater Dei Run</b>
+                <span>ชนะเลิศ Overall 10 กม.</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-cgd-mini-marathon.jpg">
+            <img src="award-cgd-mini-marathon.jpg" alt="Coach Kong ใส่เสื้อสีส้ม รับถ้วยบนเวทีงานกรมบัญชีกลางมินิมาราธอน ครั้งที่ 21" width="828" height="552" loading="lazy">
+            <span class="result">
+              <i class="p2" aria-hidden="true">2</i>
+              <span>
+                <b>กรมบัญชีกลางมินิมาราธอน</b>
+                <span>อันดับ 2 Overall ชาย</span>
+                <span class="small">15 ธ.ค. 2024</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-good-guy-run.jpg">
+            <img src="award-good-guy-run.jpg" alt="Coach Kong คนขวา รับถ้วยงาน Good Guy Run 2024" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p2" aria-hidden="true">2</i>
+              <span>
+                <b>Good Guy Run</b>
+                <span>อันดับ 2 Overall 5 กม.</span>
+                <span class="small">2024</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-run-for-relife.jpg">
+            <img src="award-run-for-relife.jpg" alt="Coach Kong คนขวา รับถ้วยงานราชทัณฑ์ Run for Relife 2025" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p2" aria-hidden="true">2</i>
+              <span>
+                <b>Run for Relife</b>
+                <span>อันดับ 2 ชาย 16-39 ปี</span>
+                <span class="small">25 พ.ค. 2025</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-yothin-run.jpg">
+            <img src="award-yothin-run.jpg" alt="Coach Kong คนขวา รับถ้วยงานวิ่ง 90 ปี โรงเรียนโยธินบูรณะ" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p3" aria-hidden="true">3</i>
+              <span>
+                <b>โยธินบูรณะ 90 ปี</b>
+                <span>อันดับ 3 รุ่นอายุ 10 กม.</span>
+                <span class="small">2025</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-kmutnb-walk-run.jpg">
+            <img src="award-kmutnb-walk-run.jpg" alt="ผู้รับรางวัล 4 คนบนเวทีงาน KMUTNB Walk Run Coach Kong อยู่ขวาสุด" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p3" aria-hidden="true">3</i>
+              <span>
+                <b>KMUTNB Walk Run</b>
+                <span>อันดับ 3 รุ่นอายุ</span>
+                <span class="small">ส.ค. 2024</span>
+              </span>
+            </span>
+          </a></li>
+          <li><a href="award-chomtrirun.jpg">
+            <img src="award-chomtrirun.jpg" alt="ผู้รับรางวัลบนลู่วิ่งงานจอมไตรรัน Coach Kong คือคนที่ 4 จากซ้าย ถือป้ายหมายเลข 3" width="1000" height="667" loading="lazy">
+            <span class="result">
+              <i class="p3" aria-hidden="true">3</i>
+              <span>
+                <b>จอมไตรรัน</b>
+                <span>อันดับ 3 รุ่นอายุ 5 กม.</span>
+                <span class="small">2024</span>
+              </span>
+            </span>
+          </a></li>
+        </ul>
+      </div>
+      <dialog class="viewer" aria-labelledby="viewer-title">
+        <img src="award-sjc-run-3.jpg" alt="" width="1000" height="667" loading="lazy">
+        <div class="viewer-foot">
+          <div>
+            <h3 id="viewer-title"></h3>
+            <p></p>
+          </div>
+          <button class="button second viewer-previous" type="button">ก่อนหน้า</button>
+          <button class="button second viewer-next" type="button">ถัดไป</button>
+          <button class="button viewer-close" type="button">ปิด</button>
         </div>
-        <div class="message">
-          <label for="message">ข้อความของคุณ แก้ได้</label>
-          <textarea id="message" rows="6"></textarea>
-          <a class="button copy" href="https://line.me/ti/p/~ts.kongza" target="_blank" rel="noopener">คัดลอกแล้วเปิด LINE</a>
-          <p class="small line-id">หรือเพิ่มเพื่อนด้วย LINE ID: <b>ts.kongza</b></p>
-          <a class="button second copy" href="https://facebook.com/kkongpobb/" target="_blank" rel="noopener">คัดลอกแล้วเปิด Facebook</a>
-          <a class="button second copy" href="https://instagram.com/1404_k/" target="_blank" rel="noopener">คัดลอกแล้วเปิด Instagram</a>
-          <a class="button second mail" href="mailto:kongpob.on@gmail.com">ส่งทางอีเมล</a>
-          <p class="copied" role="status"></p>
-        </div>
-      </form>
-      <noscript>
-        <p>ทักได้ทาง <a href="https://line.me/ti/p/~ts.kongza">LINE ts.kongza</a>, <a href="https://facebook.com/kkongpobb/">Facebook</a>, <a href="https://instagram.com/1404_k/">Instagram</a> หรือ <a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a></p>
-      </noscript>
-      <p class="small">ถ้ามีโรคประจำตัวหรือกำลังบาดเจ็บ ควรปรึกษาแพทย์ก่อนเริ่มซ้อม</p>
+      </dialog>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>ทักโค้ช</h2>
+        <p class="intro"><span class="keep">ถามรายละเอียดได้ก่อนตัดสินใจ</span> <span class="keep">เลือก 3 ข้อ แล้วเราเขียนข้อความให้</span></p>
+        <form class="ask" hidden>
+          <div>
+            <fieldset class="choices">
+              <legend>เป้าหมายของคุณ</legend>
+              <label><input type="radio" name="goal" value="วิ่งจบ 5K แรก" checked><span>วิ่งจบ 5K แรก</span></label>
+              <label><input type="radio" name="goal" value="ทำเวลา 5K ให้ดีขึ้น"><span>ทำเวลา 5K</span></label>
+              <label><input type="radio" name="goal" value="ทำเวลา 10K ให้ดีขึ้น"><span>ทำเวลา 10K</span></label>
+            </fieldset>
+            <fieldset class="choices">
+              <legend>ตอนนี้วิ่งได้แค่ไหน</legend>
+              <label><input type="radio" name="now" value="ยังไม่ได้เริ่มวิ่ง" checked><span>ยังไม่ได้เริ่ม</span></label>
+              <label><input type="radio" name="now" value="วิ่งได้ไม่ถึง 5K"><span>ไม่ถึง 5K</span></label>
+              <label><input type="radio" name="now" value="วิ่งได้ 5K ขึ้นไป"><span>5K ขึ้นไป</span></label>
+            </fieldset>
+            <fieldset class="choices">
+              <legend>ซ้อมได้สัปดาห์ละกี่วัน</legend>
+              <label><input type="radio" name="days" value="2 วัน"><span>2 วัน</span></label>
+              <label><input type="radio" name="days" value="3 วัน" checked><span>3 วัน</span></label>
+              <label><input type="radio" name="days" value="4 วัน"><span>4 วัน</span></label>
+              <label><input type="radio" name="days" value="5 วันขึ้นไป"><span>5 วัน+</span></label>
+            </fieldset>
+          </div>
+          <div class="message">
+            <label for="message">ข้อความของคุณ แก้ได้</label>
+            <textarea id="message" rows="6"></textarea>
+            <p class="small"><span class="keep">แตะปุ่มแล้วข้อความจะถูกคัดลอกให้</span> <span class="keep">วางในแชตแล้วกดส่งได้เลย</span></p>
+            <a class="button copy" href="https://line.me/ti/p/~ts.kongza" target="_blank" rel="noopener">คัดลอกแล้วเปิด LINE</a>
+            <p class="others">
+              <a class="button second copy" href="https://facebook.com/kkongpobb/" target="_blank" rel="noopener">Facebook</a>
+              <a class="button second copy" href="https://instagram.com/1404_k/" target="_blank" rel="noopener">Instagram</a>
+              <a class="button second mail" href="mailto:kongpob.on@gmail.com">อีเมล</a>
+            </p>
+            <p class="copied" role="status"></p>
+            <p class="small">เพิ่มเพื่อนใน LINE เองก็ได้ ID: <b class="line-id">ts.kongza</b></p>
+          </div>
+        </form>
+        <noscript>
+          <p>ทักได้ทาง <a href="https://line.me/ti/p/~ts.kongza">LINE ts.kongza</a>, <a href="https://facebook.com/kkongpobb/">Facebook</a>, <a href="https://instagram.com/1404_k/">Instagram</a> หรือ <a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a></p>
+        </noscript>
+        <p class="small health">ถ้ามีโรคประจำตัวหรือกำลังบาดเจ็บ ควรปรึกษาแพทย์ก่อนเริ่มซ้อม</p>
+      </div>
     </section>
   </main>
 

@@ -29,8 +29,8 @@ body {
   font-size: 1.125rem; line-height: 1.7;
 }
 
-h1, h2, h3, p, dl, dd, ol, figure { margin: 0; padding: 0; }
-ol { list-style: none; }
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
 h1, h2, h3, dt, legend { font-family: var(--head); font-weight: 600; line-height: 1.4; }
 h1 { font-size: clamp(2.375rem, 6.2vw, 4.75rem); font-weight: 700; line-height: 1.28; }
 h2 { font-size: clamp(1.75rem, 3.8vw, 2.75rem); font-weight: 700; text-wrap: balance; }
@@ -56,11 +56,11 @@ a { color: var(--sky); text-underline-offset: .25em; }
 .button.second:hover { border-color: var(--sky); background: var(--deep); }
 
 /* Header: stays on top, and offers the button once the first one has scrolled away */
-.top { position: sticky; top: 0; z-index: 3; background: rgb(5 8 15 / .86); backdrop-filter: blur(12px); }
+.top { position: sticky; top: 0; z-index: 3; background: rgb(5 8 15 / .94); backdrop-filter: blur(12px); }
 .top .wrap { display: flex; align-items: center; gap: 2rem; min-height: 4.25rem; }
-.brand { margin-right: 1rem; color: var(--text); font-family: var(--head); font-size: 1.375rem; font-weight: 700; text-decoration: none; }
+.brand { margin-right: 1rem; padding-block: .25rem; white-space: nowrap; color: var(--text); font-family: var(--head); font-size: 1.375rem; font-weight: 700; text-decoration: none; }
 .top nav { display: flex; gap: 1.75rem; margin-right: auto; }
-.top nav a { padding-block: .5rem; color: var(--text); text-decoration: none; }
+.top nav a { padding-block: .5rem; white-space: nowrap; color: var(--text); text-decoration: none; }
 .top nav a:hover { color: var(--sky); }
 .top .button { min-height: 2.75rem; padding-inline: 1.25rem; }
 .asking .top .button { visibility: hidden; }
@@ -76,6 +76,13 @@ a { color: var(--sky); text-underline-offset: .25em; }
 .actions a:not(.button) { padding-block: .6rem; }
 .portrait { position: relative; z-index: 1; align-self: end; } /* in front of the graph, in its own colours */
 .portrait img { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0; }
+.proof {
+  position: absolute; inset: auto 1rem 1rem; padding: .7rem 1rem; border-radius: 10px;
+  background: rgb(5 8 15 / .9); color: var(--text); line-height: 1.5; text-decoration: none;
+}
+.proof b { display: block; font-family: var(--head); font-weight: 600; }
+.proof span { color: var(--sky); text-decoration: underline; text-underline-offset: .25em; }
+.proof:hover { background: var(--night); }
 .skyline { position: absolute; inset: auto 0 0; height: var(--peak); display: flex; align-items: flex-end; gap: clamp(2px, .4vw, 6px); }
 .skyline i, .graph i { flex: 1 1 0; min-width: 0; border-radius: 3px 3px 0 0; transform-origin: bottom; }
 .w { height: 24%; --tone: var(--walk); }
@@ -86,7 +93,9 @@ a { color: var(--sky); text-underline-offset: .25em; }
 .skyline i { background: linear-gradient(var(--tone), rgb(42 98 245 / .22)); }
 
 /* Sections */
-main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+#offer, #contact { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
+.intro { max-width: 40rem; margin-top: .5rem; color: var(--muted); }
 
 /* Big tap targets instead of small round buttons */
 .choices { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -100,7 +109,7 @@ main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .choices input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 3px; }
 
 /* The sample week: one row a day, with a graph of how hard each minute is */
-.plan-choices { margin-top: 1.25rem; }
+.plan-choices { margin-top: 1.5rem; }
 .plan { margin-top: 1.75rem; }
 .plan[hidden] { display: none; }
 .plan-choices:not([hidden]) ~ .plan h3 { display: none; } /* the choice above already says it */
@@ -110,7 +119,7 @@ main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .days > li { border-bottom: 1px solid var(--line); }
 .days b { font-family: var(--head); font-weight: 600; }
 .rest, .days summary { display: grid; grid-template-columns: 5.5rem 15rem minmax(0, 1fr) 7.5rem 1.25rem; align-items: center; column-gap: 1rem; padding-inline: 1rem; }
-.rest { min-height: 2.75rem; color: var(--muted); }
+.rest { min-height: 3.25rem; color: var(--muted); }
 .days summary { min-height: 5.25rem; padding-block: .75rem; cursor: pointer; list-style: none; }
 .days summary::-webkit-details-marker { display: none; }
 .days summary:hover, .days details[open] { background: var(--deep); }
@@ -142,7 +151,6 @@ main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 
 /* What you get, with the price beside it */
 .get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; gap: 2rem 4rem; }
-#offer { padding-top: 0; scroll-margin-top: 3rem; }
 .price { margin-top: 1.25rem; font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
 .price strong { display: block; color: var(--sky); font-size: clamp(4.5rem, 10vw, 7.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
 .offer div { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
@@ -157,9 +165,34 @@ main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .bests { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.25rem 2rem; margin-top: 2.5rem; }
 .bests dt { color: #dbe6ff; }
 .bests dd { font-family: var(--head); font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem 4rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .35); }
+.study h3 { font-size: 1.375rem; }
+.study li + li { margin-top: 1rem; }
+.study b { display: block; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
+
+/* Awards: three of each place, so on a wide screen every place has its own row.
+   On a phone they are one row to swipe. */
+.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.75rem; margin-top: 2rem; }
+.awards a { display: block; color: var(--text); text-decoration: none; }
+.awards img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.awards a:hover img { outline: 3px solid var(--blue); outline-offset: 3px; }
+.result { display: flex; align-items: flex-start; gap: .9rem; margin-top: .9rem; line-height: 1.5; }
+.result i { min-width: 2.1rem; font-family: var(--head); font-size: 3.5rem; font-weight: 700; font-style: normal; line-height: 1; }
+.result span span, .result b { display: block; }
+.result b { font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
+.p1 { color: var(--fast); }
+.p2 { color: var(--tempo); }
+.p3 { color: var(--easy); }
+
+.viewer { width: min(94vw, 68rem); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 14px; background: var(--deep); color: var(--text); overflow: hidden; }
+.viewer::backdrop { background: rgb(2 4 9 / .92); }
+.viewer img { display: block; width: 100%; height: auto; max-height: calc(92dvh - 8rem); object-fit: contain; background: var(--night); }
+.viewer-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem 1.25rem; }
+.viewer-foot div { flex: 1 1 16rem; line-height: 1.5; }
+.viewer-foot p { color: var(--muted); }
+.viewer-foot .button { min-height: 2.9rem; padding-inline: 1.25rem; cursor: pointer; font-size: 1rem; }
 
 /* Write to the coach */
-.intro { max-width: 40rem; margin-top: .5rem; color: var(--muted); }
 .ask { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 4rem; margin-top: 2rem; }
 .ask[hidden] { display: none; }
 .ask fieldset + fieldset { margin-top: 1.75rem; }
@@ -167,20 +200,25 @@ main > section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .message label { font-family: var(--head); font-weight: 600; }
 .message textarea {
   width: 100%; padding: 1rem 1.1rem; border: 2px solid var(--edge); border-radius: 10px; resize: vertical;
-  background: var(--deep); color: inherit; font: inherit; line-height: 1.7;
+  background: var(--night); color: inherit; font: inherit; line-height: 1.7;
 }
-.line-id { text-align: center; }
-.line-id b { color: var(--text); user-select: all; }
-.copied { min-height: 1.75em; font-weight: 600; }
-#contact > .small { margin-top: 1.5rem; }
+.others { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.others .button { padding-inline: .25rem; }
+.line-id { color: var(--text); user-select: all; }
+.copied { font-weight: 600; }
+.copied:empty { display: none; }
+.health { margin-top: 2rem; }
 
 footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
 .bar { display: none; }
 
 @media (max-width: 48rem) {
   body:not(.asking) { padding-bottom: 5rem; } /* room for the bar */
-  .top nav, .top .button { display: none; }
-  .top .wrap { min-height: 3.75rem; }
+  .top .button { display: none; } /* the bar at the bottom has it */
+  .top .wrap { min-height: 3.75rem; gap: .5rem; justify-content: space-between; }
+  .top nav { gap: .25rem; margin: 0 -.4rem 0 0; font-size: 1rem; }
+  .top nav a { padding: .6rem .4rem; }
+  .brand { margin: 0; font-size: 1.25rem; }
   .opening { grid-template-columns: minmax(0, 1fr); }
   .words { padding-block: 1.25rem 0; }
   .portrait { width: min(100%, 21rem); margin: 1.75rem auto 0; }
@@ -195,9 +233,25 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .graph { grid-area: 2 / 1 / auto / -1; height: 2.75rem; }
   .detail { grid-template-columns: minmax(0, 1fr); padding: .25rem .6rem 1.25rem; }
   .want { width: 100%; }
-  .get { grid-template-columns: minmax(0, 1fr); }
-  .bests { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .bests dd { font-size: 3.75rem; }
+  .choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; } /* one line of equal buttons */
+  .choices span { justify-content: center; height: 100%; padding: .3rem .25rem; font-size: 1rem; line-height: 1.4; text-align: center; }
+  .get { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .price { line-height: 1.6; }
+  .price strong { display: inline; font-size: 3.5rem; line-height: 1.2; }
+  .price span { display: block; }
+  .bests { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 1.25rem; }
+  .bests div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .bests dd { font-size: 3.25rem; line-height: 1.35; }
+  .study { grid-template-columns: minmax(0, 1fr); margin-top: 1.25rem; padding-top: 1.25rem; }
+  .awards {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 22rem); gap: 1rem;
+    margin-inline: calc(-1 * clamp(1.25rem, 5vw, 3rem)); padding: 6px clamp(1.25rem, 5vw, 3rem) .75rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(1.25rem, 5vw, 3rem); overscroll-behavior-x: contain;
+  }
+  .awards li { scroll-snap-align: start; }
+  .viewer-foot { padding: 1rem; }
+  .viewer-foot div { flex-basis: 100%; }
+  .viewer-foot .button { flex: 1; padding-inline: .5rem; }
   .ask { grid-template-columns: minmax(0, 1fr); }
 
   /* Always one tap away from writing to the coach */
@@ -209,7 +263,10 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .asking .bar { display: none; }
 }
 
-@media (max-width: 22.5rem) { /* the smallest phones */
+@media (max-width: 24rem) { /* the smallest phones */
+  .top nav span { display: none; }
+  .top nav a { padding-inline: .3rem; }
+  .brand { font-size: 1.125rem; }
   .rest, .days summary { grid-template-columns: 3.75rem minmax(0, 1fr) auto .8rem; column-gap: .4rem; padding-inline: .4rem; }
   .what, .time { font-size: 1rem; }
 }

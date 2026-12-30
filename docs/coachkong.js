@@ -1,4 +1,4 @@
-// Coach Kong: draws the sample weeks, and writes the visitor's first message.
+// Coach Kong: draws the sample weeks, opens the award photos, and writes the visitor's first message.
 // Nothing is stored or sent. Without this script all weeks and plain contact links show.
 (function () {
   // --- Sample week ---
@@ -48,6 +48,40 @@
   planChoices.hidden = false;
   document.querySelector(".legend").hidden = false;
   showPlan();
+
+  // --- Awards: a photo opens larger. Without this script it opens as a file. ---
+  const awards = [...document.querySelectorAll(".awards a")];
+  const viewer = document.querySelector(".viewer");
+  const photo = viewer.querySelector("img");
+  let current = 0;
+
+  function showAward(index) {
+    current = (index + awards.length) % awards.length;
+    const small = awards[current].querySelector("img");
+    const [name, ...rest] = [...awards[current].querySelectorAll(".result b, .result span span")].map((part) => part.textContent.trim());
+    photo.src = awards[current].href;
+    photo.alt = small.alt;
+    photo.width = small.getAttribute("width");
+    photo.height = small.getAttribute("height");
+    viewer.querySelector("h3").textContent = name;
+    viewer.querySelector("p").textContent = rest.join(", ");
+  }
+  awards.forEach(function (link, index) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      showAward(index);
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector(".viewer-previous").addEventListener("click", () => showAward(current - 1));
+  viewer.querySelector(".viewer-next").addEventListener("click", () => showAward(current + 1));
+  viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); }); // the dark area
+  viewer.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") showAward(current - 1);
+    if (event.key === "ArrowRight") showAward(current + 1);
+  });
 
   // --- Message to the coach ---
   const form = document.querySelector(".ask");
