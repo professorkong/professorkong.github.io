@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=6">
+  <link rel="stylesheet" href="coachkong.css?v=7">
   <script src="coachkong.js?v=5" defer></script>
 </head>
 <body>
@@ -244,7 +244,17 @@
     <section class="coach" id="coach">
       <div class="wrap">
         <h2>รู้จัก Coach Kong</h2>
-        <p><span class="keep">โค้ชชื่อ Kongpob Ontong</span> <span class="keep">และนี่คือเวลาวิ่งที่ดีที่สุดของโค้ชตอนนี้</span></p>
+        <div class="story">
+          <h3><span class="keep">วันแรกผมวิ่งได้ 3 กิโล</span> <span class="keep">แล้วก็หยุดไป 1 สัปดาห์</span></h3>
+          <div>
+            <p>ผมชื่อ Kongpob Ontong ปี 2022 ผมหนัก 70 กิโล และอยากลดน้ำหนัก เลยออกไปวิ่ง วันแรกไปได้แค่ 3 กิโล ใช้เวลา 32 นาที กว่าจะกลับมาวิ่งอีกครั้งก็ผ่านไป 1 สัปดาห์</p>
+            <p>ช่วงที่เกือบเลิกจริง ๆ คือตอนเรียนหนักและต้องอ่านหนังสือสอบ บางสัปดาห์แทบไม่ได้วิ่งเลย แต่พอสอบเสร็จ ผมก็หยิบรองเท้าวิ่งออกมาใส่อีกครั้ง</p>
+            <p>งานแข่งแรกของผมคือจอมไตรรัน ครั้งที่ 1 ที่ สจล. ส่วนรางวัลแรก ๆ มาในปี 2024 และต้นปี 2026 ผมก็ชนะเลิศ Overall ที่งาน SJC Run 3</p>
+            <p>วันนี้ผมหนัก 56 กิโล วิ่ง 5K ได้ใน 18:57 นาที ไกลกว่าวันแรก 2 กิโล แต่ใช้เวลาน้อยกว่า 13 นาที</p>
+            <p>ผมมาเป็นโค้ชเพราะอยากให้ทุกคนวิ่งได้สถิติที่ดี โดยไม่ต้องกดดันตัวเองเกินไป สัปดาห์ไหนซ้อมไม่ได้ก็กลับมาเริ่มใหม่ได้ ผมเองก็เริ่มแบบนั้น</p>
+          </div>
+        </div>
+        <h3 class="now">เวลาวิ่งที่ดีที่สุดของผมตอนนี้</h3>
         <dl class="bests">
           <div><dt>5K</dt><dd>18:57</dd></div>
           <div><dt>10K</dt><dd>38:50</dd></div>
@@ -376,6 +386,18 @@
           <button class="button viewer-close" type="button">ปิด</button>
         </div>
       </dialog>
+    </section>
+
+    <!-- Real reviews only. With the first one, swap the .waiting box for:
+         <ul class="reviews"><li><blockquote>words of the student</blockquote><p><b>name</b> goal, time before and after</p></li></ul> -->
+    <section id="reviews">
+      <div class="wrap">
+        <h2>รีวิวจากลูกศิษย์</h2>
+        <div class="waiting">
+          <p><b>พื้นที่นี้รอรีวิวแรก</b> <span class="keep">เคยเรียนกับโค้ชแล้ว</span> <span class="keep">ส่งรีวิวมาทางแชตได้เลย</span></p>
+          <a class="button second" href="https://line.me/ti/p/~ts.kongza" target="_blank" rel="noopener">ส่งรีวิวทาง LINE</a>
+        </div>
+      </div>
     </section>
 
     <section id="faq">

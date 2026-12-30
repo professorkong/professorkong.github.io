@@ -94,7 +94,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 
 /* Sections */
 main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-#offer, #faq, #pay { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
+#offer, #reviews, #contact { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
 .intro { max-width: 40rem; margin-top: .5rem; color: var(--muted); }
 
 /* Big tap targets instead of small round buttons */
@@ -168,11 +168,15 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 
 /* The coach: the one full block of blue */
 .coach { background: #1d4fd7; color: #fff; }
-.coach p { max-width: 40rem; margin-top: .75rem; }
-.bests { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.25rem 2rem; margin-top: 2.5rem; }
+.story, .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem 4rem; }
+.story { margin-top: 1.5rem; }
+.story h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.story p + p { margin-top: .9rem; }
+.now { margin-top: 2.75rem; font-size: 1.375rem; }
+.bests { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.25rem 2rem; margin-top: 1rem; }
 .bests dt { color: #dbe6ff; }
 .bests dd { font-family: var(--head); font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem 4rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .35); }
+.study { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .35); }
 .study h3 { font-size: 1.375rem; }
 .study li + li { margin-top: 1rem; }
 .study b { display: block; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
@@ -199,6 +203,18 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .viewer-foot p { color: var(--muted); }
 .viewer-foot .button { min-height: 2.9rem; padding-inline: 1.25rem; cursor: pointer; font-size: 1rem; }
 
+/* Reviews: a box that waits for the first one, then a card for each */
+.waiting {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
+  margin-top: 1.75rem; padding: 1.75rem 2rem; border: 2px dashed var(--edge); border-radius: 14px; color: var(--muted);
+}
+.waiting b { display: block; color: var(--text); font-family: var(--head); font-size: 1.375rem; font-weight: 600; }
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; margin-top: 1.75rem; }
+.reviews li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: 1.75rem; border-radius: 14px; background: var(--night); }
+.reviews blockquote { margin: 0; }
+.reviews p { color: var(--muted); }
+.reviews b { display: block; color: var(--text); font-family: var(--head); font-weight: 600; }
+
 /* Write to the coach */
 .ask { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 4rem; margin-top: 2rem; }
 .ask[hidden] { display: none; }
@@ -207,7 +223,7 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .message label { font-family: var(--head); font-weight: 600; }
 .message textarea {
   width: 100%; padding: 1rem 1.1rem; border: 2px solid var(--edge); border-radius: 10px; resize: vertical;
-  background: var(--deep); color: inherit; font: inherit; line-height: 1.7;
+  background: var(--night); color: inherit; font: inherit; line-height: 1.7;
 }
 .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .others .button { padding-inline: .25rem; }
@@ -221,7 +237,7 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .health { margin-top: 2rem; }
 
 /* Paying: the number is written without spaces, so copying it by hand works too */
-.account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 1.75rem 2rem; border-radius: 14px; background: var(--night); }
+.account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 1.75rem 2rem; border-radius: 14px; background: var(--deep); }
 .bank { display: flex; align-items: center; gap: .8rem; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 .bank img { flex: none; }
 .qr { display: grid; gap: .75rem; width: 12.5rem; text-align: center; }
@@ -268,10 +284,13 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .price { line-height: 1.6; }
   .price strong { display: inline; font-size: 3.5rem; line-height: 1.2; }
   .price span { display: block; }
-  .bests { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 1.25rem; }
+  .bests { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: .5rem; }
   .bests div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
   .bests dd { font-size: 3.25rem; line-height: 1.35; }
-  .study { grid-template-columns: minmax(0, 1fr); margin-top: 1.25rem; padding-top: 1.25rem; }
+  .story, .study { grid-template-columns: minmax(0, 1fr); }
+  .story { margin-top: 1rem; }
+  .now { margin-top: 2rem; }
+  .study { margin-top: 1.25rem; padding-top: 1.25rem; }
   .awards {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 22rem); gap: 1rem;
     margin-inline: calc(-1 * clamp(1.25rem, 5vw, 3rem)); padding: 6px clamp(1.25rem, 5vw, 3rem) .75rem;
@@ -285,7 +304,8 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .account { padding: 1.25rem; }
   .account > div { flex: 1 1 100%; }
   .qr img { width: min(100%, 16rem); margin-inline: auto; }
-  .copy-account, .copy-line { width: 100%; }
+  .copy-account, .copy-line, .waiting .button { width: 100%; }
+  .waiting { padding: 1.5rem 1.25rem; }
 
   /* Always one tap away from writing to the coach */
   .bar {
