@@ -49,7 +49,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 .button {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3.25rem; padding: .5rem 1.75rem; border: 2px solid var(--blue); border-radius: 10px;
-  background: var(--blue); color: #fff; font-family: var(--head); font-weight: 600; text-decoration: none; text-align: center;
+  background: var(--blue); color: #fff; font-family: var(--head); font-size: inherit; font-weight: 600; text-decoration: none; text-align: center;
 }
 .button:hover { border-color: #1c4fd6; background: #1c4fd6; }
 .button.second { border-color: var(--edge); background: none; color: var(--text); }
@@ -209,11 +209,27 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .copied:empty { display: none; }
 .health { margin-top: 2rem; }
 
+/* Paying: the number is written without spaces, so copying it by hand works too */
+.how-to-pay { margin-top: .75rem; }
+.how-to-pay a { display: inline-block; padding-block: .4rem; }
+.account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 1.75rem 2rem; border-radius: 14px; background: var(--deep); }
+.bank { display: flex; align-items: center; gap: .8rem; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
+.bank img { flex: none; }
+.qr { display: grid; gap: .75rem; width: 12.5rem; text-align: center; }
+.qr img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.account:has(.qr) .number { font-size: clamp(2rem, 3.6vw, 2.75rem); } /* leaves room beside it */
+@media (hover: hover) and (pointer: fine) { .qr .small { display: none; } } /* a tip for phones only */
+.number { margin-block: .6rem .35rem; font-family: var(--head); font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1.3; white-space: nowrap; user-select: all; font-variant-numeric: tabular-nums; }
+.number span + span { margin-left: .28em; }
+.copy-account { margin-top: 1.25rem; cursor: pointer; }
+.copy-account[hidden], .account-copied:empty { display: none; }
+.account-copied { margin-top: .75rem; font-weight: 600; }
+
 footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
 .bar { display: none; }
 
 @media (max-width: 48rem) {
-  body:not(.asking) { padding-bottom: 5rem; } /* room for the bar */
+  body { padding-bottom: 5rem; } /* room for the bar */
   .top .button { display: none; } /* the bar at the bottom has it */
   .top .wrap { min-height: 3.75rem; gap: .5rem; justify-content: space-between; }
   .top nav { gap: .25rem; margin: 0 -.4rem 0 0; font-size: 1rem; }
@@ -253,6 +269,10 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .viewer-foot div { flex-basis: 100%; }
   .viewer-foot .button { flex: 1; padding-inline: .5rem; }
   .ask { grid-template-columns: minmax(0, 1fr); }
+  .account { padding: 1.25rem; }
+  .account > div { flex: 1 1 100%; }
+  .qr img { width: min(100%, 16rem); margin-inline: auto; }
+  .copy-account { width: 100%; }
 
   /* Always one tap away from writing to the coach */
   .bar {

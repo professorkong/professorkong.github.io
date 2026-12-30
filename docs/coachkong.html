@@ -7,6 +7,7 @@
   <meta name="description" content="เรียนวิ่งออนไลน์กับ Coach Kong สำหรับมือใหม่ และคนที่อยากทำเวลา 5K กับ 10K ได้ตารางซ้อมวิ่งส่วนตัว ตรวจผลจาก Strava หรือ Garmin ดูท่าวิ่งจากคลิป และปรึกษาทางแชต เดือนละ 500 บาท">
   <link rel="canonical" href="https://professorkong.github.io/coachkong.html">
   <meta name="theme-color" content="#05080f">
+  <meta name="format-detection" content="telephone=no"> <!-- or iPhones turn the account number into a phone link -->
   <meta property="og:title" content="Coach Kong สอนวิ่งออนไลน์">
   <meta property="og:description" content="สำหรับมือใหม่ และคนที่อยากทำเวลา 5K กับ 10K ได้ตารางซ้อมที่จัดให้คุณคนเดียว">
   <meta property="og:type" content="website">
@@ -45,8 +46,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=3">
-  <script src="coachkong.js?v=3" defer></script>
+  <link rel="stylesheet" href="coachkong.css?v=4">
+  <script src="coachkong.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
@@ -89,6 +90,7 @@
           <div>
             <h2>สิ่งที่คุณจะได้</h2>
             <p class="price">เดือนละ <strong>500</strong> บาท <span>ได้ครบทั้ง 4 อย่าง</span></p>
+            <p class="how-to-pay"><a href="#pay">ดูช่องทางการชำระเงิน</a></p>
           </div>
           <dl class="offer">
             <div><dt>ตารางซ้อมส่วนตัว</dt><dd>จัดตามเป้าหมาย เวลาที่วิ่งได้ตอนนี้ และวันที่คุณว่าง</dd></div>
@@ -241,7 +243,7 @@
           <div><dt>ฮาล์ฟมาราธอน</dt><dd>1:28:54</dd></div>
         </dl>
         <div class="study">
-          <h3>การศึกษาและใบรับรอง</h3>
+          <h3>การศึกษา</h3>
           <ul>
             <li><b><span class="keep">ปริญญาตรี วิทยาศาสตรบัณฑิต</span> <span class="keep">(เทคโนโลยีสารสนเทศ)</span></b> <span class="keep">สถาบันเทคโนโลยีพระจอมเกล้า</span><span class="keep">เจ้าคุณทหารลาดกระบัง (สจล.)</span></li>
           </ul>
@@ -414,10 +416,34 @@
         <p class="small health">ถ้ามีโรคประจำตัวหรือกำลังบาดเจ็บ ควรปรึกษาแพทย์ก่อนเริ่มซ้อม</p>
       </div>
     </section>
+
+    <section id="pay">
+      <div class="wrap get">
+        <div>
+          <h2>ช่องทางการชำระเงิน</h2>
+          <p class="intro"><span class="keep">คุยกับโค้ชให้เรียบร้อยก่อน แล้วค่อยโอน</span> <span class="keep">โอนเสร็จส่งสลิปในแชตเดิมได้เลย</span></p>
+        </div>
+        <!-- data-nosnippet keeps the account out of the text Google shows in search results -->
+        <div class="account" data-nosnippet>
+          <div>
+            <p class="bank"><img src="krungthai.svg" alt="" width="52" height="52"> ธนาคารกรุงไทย</p>
+            <p class="number"><span>989</span><span>9</span><span>54627</span><span>5</span></p>
+            <p>นายก้องภพ อ่อนทอง</p>
+            <button class="button copy-account" type="button" hidden>คัดลอกเลขบัญชี</button>
+            <p class="account-copied" role="status"></p>
+          </div>
+          <div class="qr">
+            <img src="pay-qr.jpg" alt="QR code พร้อมเพย์สำหรับโอนเงินให้ Coach Kong" width="640" height="640" loading="lazy">
+            <a class="button second" href="pay-qr.jpg" download="Coach-Kong-QR.jpg">บันทึก QR</a>
+            <p class="small">iPhone: กดค้างที่รูปเพื่อบันทึก</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap">
-    <p class="small">&copy; 2026 Coach Kong</p>
+    <p class="small">&copy; 2026-2027 Kongpob Ontong</p>
   </footer>
 
   <p class="bar"><a class="button" href="#contact">ทักโค้ช</a></p>

@@ -1,4 +1,5 @@
-// Coach Kong: draws the sample weeks, opens the award photos, and writes the visitor's first message.
+// Coach Kong: draws the sample weeks, opens the award photos, writes the visitor's
+// first message, and copies the account number.
 // Nothing is stored or sent. Without this script all weeks and plain contact links show.
 (function () {
   // --- Sample week ---
@@ -138,6 +139,23 @@
   form.addEventListener("submit", (event) => event.preventDefault());
   form.hidden = false;
   write();
+
+  // --- Account number ---
+  const account = document.querySelector(".account");
+  const copyAccount = account.querySelector(".copy-account");
+  const accountCopied = account.querySelector(".account-copied");
+  copyAccount.addEventListener("click", async function () {
+    const number = account.querySelector(".number");
+    accountCopied.textContent = "";
+    try {
+      await navigator.clipboard.writeText(number.textContent);
+      accountCopied.textContent = "คัดลอกเลขบัญชีแล้ว";
+    } catch {
+      getSelection().selectAllChildren(number);
+      accountCopied.textContent = "คัดลอกไม่ได้ กดค้างที่เลขบัญชีเพื่อคัดลอกเอง";
+    }
+  });
+  copyAccount.hidden = false;
 
   // --- The button in the header (or the bar on phones) steps aside while another way to ask is on screen ---
   const onScreen = new Set();
