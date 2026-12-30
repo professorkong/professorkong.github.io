@@ -1,4 +1,4 @@
-/* Shared styles for index, profile, news and articles.
+/* Shared styles for index, profile, news, articles and award.
    The hero is a running track seen from above: the blue band wraps the
    content, and the photo closes the bend. */
 
@@ -248,14 +248,16 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 42rem) {
   :root { --lane: 7px; --bend: 7rem; --photo: clamp(8.5rem, 44vw, 16rem); }
-  .top nav { order: 3; width: 100%; gap: 1.25rem; }
+  .top nav { order: 3; width: 100%; gap: clamp(.65rem, 5vw - .35rem, 1.25rem); }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .jobs .when { grid-row: 2; }
   .pairs, .entries > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .pairs dd + dt { margin-top: .75rem; }
   .results .time { font-size: 1.6rem; }
   .runner { width: 10px; height: 10px; }
-  .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .awards { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .awards li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .awards img { margin-bottom: 0; }
   .pace-readout { order: 3; width: 100%; }
 }
 
