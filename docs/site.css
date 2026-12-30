@@ -131,6 +131,29 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .button:hover { text-decoration: underline; }
 
+/* The runner on the inside lane, and the controls for its pace (run.js) */
+.runner {
+  position: absolute; top: 0; left: 0;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #ffd23f; box-shadow: 0 0 0 2px #10255f;
+  pointer-events: none;
+}
+.pace { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1rem .25rem; }
+.pace[hidden] { display: none; }
+.pace-choices { display: flex; }
+.pace button {
+  padding: .4rem .8rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: none; color: inherit; font: inherit; font-size: .9375rem; cursor: pointer;
+}
+.pace button:hover { border-color: currentColor; }
+.pace-choices button { border-radius: 0; }
+.pace-choices button + button { margin-left: -1px; }
+.pace-choices button:first-child { border-radius: 6px 0 0 6px; }
+.pace-choices button:last-child { border-radius: 0 6px 6px 0; }
+.pace-choices button[aria-pressed="true"] { background: var(--track); border-color: var(--track); color: #fff; font-weight: 650; }
+.pace-readout { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pace-toggle { min-width: 4.5rem; margin-left: auto; }
+
 /* A straight piece of the same track for the inner pages */
 .straight {
   height: calc(var(--lane) * 3 + 2px);
@@ -226,6 +249,8 @@ a:hover { text-decoration-thickness: 2px; }
   .pairs, .entries > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .pairs dd + dt { margin-top: .75rem; }
   .results .time { font-size: 1.6rem; }
+  .runner { width: 10px; height: 10px; }
+  .pace-readout { order: 3; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
