@@ -7,7 +7,8 @@
 const BOARD = "ภาพรวม";
 const PAID = "การชำระเงิน";
 const PEOPLE = "ผู้เรียน";
-const PRICE = 500;
+// The first PROMO_SEATS people pay PRICE for as long as they stay. Everyone after them pays FULL_PRICE
+const PRICE = 699, FULL_PRICE = 999, PROMO_SEATS = 10;
 const WAITING = "รอส่งตาราง", ENDED = "ครบกำหนดแล้ว", ENDING = "ใกล้ครบกำหนด", ACTIVE = "กำลังเรียน", STOPPED = "เลิกเรียน";
 const NEW = "รอติดต่อกลับ", TRYING = "กำลังทดลอง", TRIED = "ทดลองครบแล้ว"; // before the first payment
 const TRIAL_DAYS = 7;
@@ -108,6 +109,9 @@ function makeBoard(sheet) {
 
   sheet.getRange("B1").setValue("ภาพรวม Coach Kong").setFontSize(20).setFontWeight("bold");
   sheet.getRange("B2").setFormula('="ข้อมูลถึงวันที่ " & TEXT(TODAY(), "d mmm yyyy") & " คำนวณใหม่เองทุกครั้งที่เปิด"').setFontColor(QUIET);
+  // Someone who stops without ever paying gives the seat back
+  sheet.getRange("B3").setFormula("=LET(used, " + everyone + "-COUNTIFS(" + people("G") + ', "' + STOPPED + '", ' + people("C") + ', 0), ' +
+    '"โปร ' + PRICE + ' บาท ใช้ไปแล้ว " & used & " จาก ' + PROMO_SEATS + ' คน" & IF(used>=' + PROMO_SEATS + ', " ครบแล้ว เปลี่ยนราคาบนเว็บและใน LINE เป็น ' + FULL_PRICE + ' บาท", ""))').setFontColor(QUIET);
   sheet.setRowHeight(1, 40);
 
   title(sheet, 4, "การชำระเงิน");
@@ -164,6 +168,11 @@ function makeBoard(sheet) {
     "=LET(cutoff, EDATE(TODAY(), -12), old, COUNTIF(" + signed("O") + ', "<="&cutoff), unsure, COUNTIFS(' + signed("A") + ', "<="&cutoff, ' + signed("O") + ', "")+' +
     "COUNTIFS(" + signed("A") + ', "<="&cutoff, ' + signed("O") + ', ">"&cutoff, ' + signed("P") + ', ""), ' +
     'IF(old+unsure=0, "ข้อมูลส่วนตัว: ยังไม่มีแถวที่ต้องลบ", "ข้อมูลส่วนตัว: ต้องลบ " & old & " แถว (สีแดง) และเช็กว่ายังต้องเก็บไว้ไหม " & unsure & " แถว (สีเหลือง) ในแท็บ ' + SHEET + '"))').setFontColor(QUIET);
+  // Those who have stopped no longer count. "Both days" counts for each day
+  const keen = (...answers) => answers.map((answer) => "COUNTIFS(" + signed("Q") + ', "' + answer + '", ' + signed("O") + ', "")').join("+");
+  const [, tuesday, wednesday, both, other] = PARK;
+  sheet.getRange("B27").setFormula('="สนใจซ้อมที่สวน: วันอังคาร " & ' + keen(tuesday, both) + ' & " คน / วันพุธ " & ' + keen(wednesday, both) +
+    ' & " คน / วันอื่น " & ' + keen(other) + ' & " คน (กลุ่มละไม่เกิน 6 คน)"').setFontColor(QUIET);
 
   // The figures behind the charts stay on the page, under them
   title(sheet, 28, "12 เดือนล่าสุด");

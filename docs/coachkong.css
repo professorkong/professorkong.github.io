@@ -74,6 +74,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 .from { margin-top: 1rem; font-family: var(--head); font-size: 1.375rem; font-weight: 600; }
 .from b { display: block; color: var(--sky); font-size: clamp(1.75rem, 8vw, 2.25rem); font-weight: 700; line-height: 1.4; }
 .from strong { font-size: 2.25rem; font-weight: 700; }
+.from small { display: block; color: var(--muted); font-family: "IBM Plex Sans Thai", sans-serif; font-size: 1rem; font-weight: 400; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.75rem; }
 .actions a:not(.button) { padding-block: .6rem; }
 .portrait { position: relative; z-index: 1; align-self: end; } /* in front of the graph, in its own colours */
@@ -172,6 +173,10 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; gap: 2rem 4rem; }
 .price { margin-top: 1.25rem; font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
 .price strong { display: block; color: var(--sky); font-size: clamp(4.5rem, 10vw, 7.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+.promo { display: inline-block; margin-top: 1.25rem; padding: .2rem .9rem; border-radius: 10px; background: var(--sky); color: var(--night); font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
+.promo + .price { margin-top: .75rem; }
+.full { margin-top: .75rem; color: var(--muted); }
+.full b { display: block; color: var(--text); font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 .trial { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--edge); border-radius: 10px; color: var(--muted); }
 .trial b { display: block; color: var(--text); font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.5; }
 .offer div { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
@@ -186,6 +191,16 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .steps li::before { content: counter(step); display: block; color: var(--sky); font-family: var(--head); font-size: 3rem; font-weight: 700; line-height: 1.2; }
 .steps b { display: block; color: var(--text); font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 .steps a { display: block; width: fit-content; padding-block: .4rem; }
+#park h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.soon { padding: .1rem .8rem; border: 1px solid var(--edge); border-radius: 10px; color: var(--sky); font-size: 1rem; font-weight: 600; }
+.often { margin-top: .5rem; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
+.meets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 1.25rem .75rem; }
+.meets li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem 1.5rem 1.5rem; border-radius: 14px; background: var(--night); }
+.meets b { color: var(--sky); font-family: var(--head); font-size: 1.375rem; font-weight: 600; line-height: 1.4; }
+.meets p { margin-block: .25rem 1rem; color: var(--muted); }
+.meets .button { margin-top: auto; }
+.private { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--edge); border-radius: 14px; color: var(--muted); }
+.private b { display: block; color: var(--text); font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 
 /* The coach */
 .story, .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem 4rem; }
@@ -376,6 +391,7 @@ footer a { white-space: nowrap; }
   .get { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .start { margin-top: 1rem; padding-top: 1.75rem; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .meets { grid-template-columns: minmax(0, 1fr); }
   .steps li { position: relative; padding-left: 3rem; }
   .steps li::before { position: absolute; left: 0; top: -.35rem; }
   .price { line-height: 1.6; }
