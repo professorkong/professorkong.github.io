@@ -60,15 +60,15 @@ function makePeople(sheet) {
     "=LET(names, " + FULL_NAMES + ', MAP(A2:A, LAMBDA(name, IF(name="", "", LET(found, XLOOKUP(name, names, ' +
     "'" + SHEET + "'!" + column + "2:" + column + ', "", 0, -1), IF(found="", "", found))))))';
   const money = (column) => "'" + PAID + "'!" + column + "2:" + column;
-  sheet.getRange("A1:I1").setValues([["ผู้เรียน", "สมัครเมื่อ", "จ่ายแล้ว (ครั้ง)", "จ่ายแล้ว (บาท)", "เรียนถึงวันที่", "เลิกเรียนเมื่อ", "สถานะ", "วันที่ต้องตาม", "ทดลองถึงวันที่"]]);
-  header(sheet, "A1:I1", { A1: "แท็บนี้คำนวณให้เองทั้งหมด ไม่ต้องพิมพ์อะไร" });
-  sheet.getRange("A2:I2").setFormulas([[
+  sheet.getRange("A1:J1").setValues([["ผู้เรียน", "สมัครเมื่อ", "จ่ายแล้ว (ครั้ง)", "จ่ายแล้ว (บาท)", "เรียนถึงวันที่", "เลิกเรียนเมื่อ", "สถานะ", "วันที่ต้องตาม", "ทดลองถึงวันที่", "ชื่อเล่น"]]);
+  header(sheet, "A1:J1", { A1: "แท็บนี้คำนวณให้เองทั้งหมด ไม่ต้องพิมพ์อะไร" });
+  sheet.getRange("A2:J2").setFormulas([[
     "=LET(names, " + FULL_NAMES + ', IFNA(UNIQUE(FILTER(names, names<>"")), ""))',
     latest("A"),
     each("COUNTIFS(" + money("B") + ", name, " + money("A") + ', "<>")'),
     each("SUMIFS(" + money("C") + ", " + money("B") + ", name, " + money("A") + ', "<>")'),
     each("LET(until, MAXIFS(" + money("F") + ", " + money("B") + ', name), IF(until=0, "", until))'),
-    latest("N"),
+    latest("O"),
     '=MAP(A2:A, C2:C, E2:E, F2:F, I2:I, LAMBDA(name, times, until, stopped, tried, IFS(name="", "", ' +
       'AND(stopped<>"", N(stopped)<=TODAY()), "' + STOPPED + '", ' +
       'times=0, IFS(tried="", "' + NEW + '", tried<=TODAY(), "' + TRIED + '", TRUE, "' + TRYING + '"), ' +
@@ -79,11 +79,12 @@ function makePeople(sheet) {
       'OR(status="' + ENDED + '", status="' + ENDING + '"), until, TRUE, "")))',
     // The trial is once per person, so a start date on any of their sign-ups counts. The day it starts is day 1.
     "=LET(names, " + FULL_NAMES + ', MAP(A2:A, LAMBDA(name, IF(name="", "", LET(start, MAX(IFNA(FILTER(' +
-      "'" + SHEET + "'!O2:O, names=name), 0)), IF(start=0, " + '"", start+' + (TRIAL_DAYS - 1) + "))))))",
+      "'" + SHEET + "'!P2:P, names=name), 0)), IF(start=0, " + '"", start+' + (TRIAL_DAYS - 1) + "))))))",
+    latest("D"),
   ]]);
   for (const column of ["B", "E", "F", "H", "I"]) sheet.getRange(column + "2:" + column).setNumberFormat("d mmm yyyy");
   sheet.getRange("D2:D").setNumberFormat("#,##0");
-  [200, 110, 110, 110, 120, 120, 130, 120, 120].forEach((width, index) => sheet.setColumnWidth(index + 1, width));
+  [200, 110, 110, 110, 120, 120, 130, 120, 120, 100].forEach((width, index) => sheet.setColumnWidth(index + 1, width));
   warnBeforeEditing(sheet);
 }
 
@@ -148,8 +149,9 @@ function makeBoard(sheet) {
   sheet.getRange("H15").setValue("ทำอะไร");
   sheet.getRange("B15:I15").setFontColor(QUIET).setBorder(null, null, true, null, null, null, LINE, SpreadsheetApp.BorderStyle.SOLID);
   // Plans to send first (promised within 1 day), then new sign-ups, then whoever has waited longest
+  const called = "ARRAYFORMULA(" + people("A") + " & IF(" + people("J") + '="", "", " (" & ' + people("J") + ' & ")"))'; // with the nickname
   const todo = (column, none) =>
-    "=LET(open, FILTER(HSTACK(" + people("A") + ", " + people("G") + ", " + people("H") + "), " + isOpen + "), " +
+    "=LET(open, FILTER(HSTACK(" + called + ", " + people("G") + ", " + people("H") + "), " + isOpen + "), " +
     'IF(ISNA(INDEX(open, 1, 1)), "' + none + '", LET(what, CHOOSECOLS(open, 2), CHOOSECOLS(ARRAY_CONSTRAIN(' +
     'SORT(open, (what<>"' + WAITING + '")*2-(what="' + NEW + '"), TRUE, 3, TRUE), 10, 3), ' + column + "))))";
   sheet.getRange("B16").setFormula(todo(1, "ไม่มีเรื่องค้าง"));
@@ -159,8 +161,8 @@ function makeBoard(sheet) {
     Object.keys(next).map((status) => '"' + status + '", "' + next[status] + '"').join(", ") + ', "")))');
   sheet.getRange("G16:G25").setNumberFormat("d mmm yyyy").setHorizontalAlignment("left");
   sheet.getRange("B26").setFormula(
-    "=LET(cutoff, EDATE(TODAY(), -12), old, COUNTIF(" + signed("N") + ', "<="&cutoff), unsure, COUNTIFS(' + signed("A") + ', "<="&cutoff, ' + signed("N") + ', "")+' +
-    "COUNTIFS(" + signed("A") + ', "<="&cutoff, ' + signed("N") + ', ">"&cutoff, ' + signed("O") + ', ""), ' +
+    "=LET(cutoff, EDATE(TODAY(), -12), old, COUNTIF(" + signed("O") + ', "<="&cutoff), unsure, COUNTIFS(' + signed("A") + ', "<="&cutoff, ' + signed("O") + ', "")+' +
+    "COUNTIFS(" + signed("A") + ', "<="&cutoff, ' + signed("O") + ', ">"&cutoff, ' + signed("P") + ', ""), ' +
     'IF(old+unsure=0, "ข้อมูลส่วนตัว: ยังไม่มีแถวที่ต้องลบ", "ข้อมูลส่วนตัว: ต้องลบ " & old & " แถว (สีแดง) และเช็กว่ายังต้องเก็บไว้ไหม " & unsure & " แถว (สีเหลือง) ในแท็บ ' + SHEET + '"))').setFontColor(QUIET);
 
   // The figures behind the charts stay on the page, under them
@@ -179,13 +181,13 @@ function makeBoard(sheet) {
   sheet.getRange("I46").setValue("คน");
   CHOICES.goal.forEach((goal, index) => {
     sheet.getRange(47 + index, 7).setValue(goal);
-    sheet.getRange(47 + index, 9).setFormula("=COUNTIF(" + signed("G") + ", G" + (47 + index) + ")");
+    sheet.getRange(47 + index, 9).setFormula("=COUNTIF(" + signed("H") + ", G" + (47 + index) + ")");
   });
   sheet.getRange("G53").setValue("ตอนนี้วิ่งได้");
   sheet.getRange("I53").setValue("คน");
   CHOICES.now.forEach((now, index) => {
     sheet.getRange(54 + index, 7).setValue(now);
-    sheet.getRange(54 + index, 9).setFormula("=COUNTIF(" + signed("H") + ", G" + (54 + index) + ")");
+    sheet.getRange(54 + index, 9).setFormula("=COUNTIF(" + signed("I") + ", G" + (54 + index) + ")");
   });
   for (const range of ["B46:E46", "G46:I46", "G53:I53"])
     sheet.getRange(range).setFontColor(QUIET).setBorder(null, null, true, null, null, null, LINE, SpreadsheetApp.BorderStyle.SOLID);

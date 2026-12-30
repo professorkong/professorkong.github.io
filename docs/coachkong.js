@@ -297,8 +297,9 @@
   const checks = {
     first: () => field("first").value.trim() ? "" : "ใส่ชื่อของคุณ",
     last: () => field("last").value.trim() ? "" : "ใส่นามสกุลของคุณ",
-    phone: () => /^(0\d{8,9}|\+\d{9,14})$/.test(phoneFrom(field("phone").value)) ? "" : "ใส่เบอร์โทร 9 ถึง 10 หลัก ขึ้นต้นด้วย 0",
+    nick: () => field("nick").value.trim() ? "" : "ใส่ชื่อเล่นของคุณ",
     age: () => /^[1-9]\d$/.test(field("age").value.trim()) ? "" : "ใส่อายุ 10 ถึง 99 ปี",
+    phone: () => /^(0\d{8,9}|\+\d{9,14})$/.test(phoneFrom(field("phone").value)) ? "" : "ใส่เบอร์โทร 9 ถึง 10 หลัก ขึ้นต้นด้วย 0",
     terms: () => field("terms").checked ? "" : "อ่านและติ๊กยอมรับก่อนส่งใบสมัคร",
   };
   function showWrong(name) {
@@ -343,7 +344,7 @@
 
     const value = (name) => field(name).value.trim();
     const answers = {
-      id: entryId, first: value("first"), last: value("last"), phone: phoneFrom(value("phone")), age: Number(value("age")),
+      id: entryId, first: value("first"), last: value("last"), nick: value("nick"), phone: phoneFrom(value("phone")), age: Number(value("age")),
       line: value("line"), goal: value("goal"), now: value("now"), days: value("days"),
       // The one tick box also covers the health notes and, under 20, the guardian: its label says so
       health: value("health"), healthOk: Boolean(value("health")), guardianOk: Number(value("age")) < 20, terms: termsBox.dataset.version, website: value("website"),

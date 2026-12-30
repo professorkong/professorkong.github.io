@@ -53,8 +53,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=15">
-  <script src="coachkong.js?v=11" defer></script>
+  <link rel="stylesheet" href="coachkong.css?v=16">
+  <script src="coachkong.js?v=12" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
@@ -671,11 +671,12 @@
       </div>
       <p class="intro"><span class="keep">เริ่มด้วยทดลองเรียนฟรี 7 วัน</span> <span class="keep">ยังไม่ต้องจ่ายอะไรตอนสมัคร</span></p>
       <div class="fields">
-        <p class="field"><label for="su-first">ชื่อ</label><input id="su-first" name="first" autocomplete="given-name" maxlength="60" required></p>
-        <p class="field"><label for="su-last">นามสกุล</label><input id="su-last" name="last" autocomplete="family-name" maxlength="60" required></p>
-        <p class="field"><label for="su-phone">เบอร์โทร</label><input id="su-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required></p>
-        <p class="field"><label for="su-age">อายุ</label><input id="su-age" name="age" inputmode="numeric" autocomplete="off" maxlength="2" required></p>
-        <p class="field whole"><label for="su-line">LINE ID <span>ไม่ใส่ก็ได้</span></label><input id="su-line" name="line" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></p>
+        <p class="field"><label for="su-first">ชื่อ</label><input id="su-first" name="first" placeholder="เช่น สมชาย" autocomplete="given-name" maxlength="60" required></p>
+        <p class="field"><label for="su-last">นามสกุล</label><input id="su-last" name="last" placeholder="เช่น ใจดี" autocomplete="family-name" maxlength="60" required></p>
+        <p class="field"><label for="su-nick">ชื่อเล่น</label><input id="su-nick" name="nick" placeholder="เช่น ชาย" autocomplete="nickname" maxlength="30" required></p>
+        <p class="field"><label for="su-age">อายุ</label><input id="su-age" name="age" placeholder="เช่น 30" inputmode="numeric" autocomplete="off" maxlength="2" required></p>
+        <p class="field"><label for="su-phone">เบอร์โทร</label><input id="su-phone" name="phone" placeholder="เบอร์มือถือ" type="tel" autocomplete="tel" maxlength="20" required></p>
+        <p class="field"><label for="su-line">LINE ID <span>ไม่ใส่ก็ได้</span></label><input id="su-line" name="line" placeholder="e.g. run5k" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></p>
         <p class="field whole"><label for="su-goal">เป้าหมาย</label><select id="su-goal" name="goal">
           <option>วิ่งจบ 5K แรก</option><option>ลดน้ำหนัก</option><option>ทำเวลา 5K ให้ดีขึ้น</option><option>ทำเวลา 10K ให้ดีขึ้น</option><option>วิ่งฮาล์ฟมาราธอน</option>
         </select></p>
@@ -685,7 +686,7 @@
         <p class="field"><label for="su-days">ซ้อมได้สัปดาห์ละ</label><select id="su-days" name="days">
           <option>2 วัน</option><option selected>3 วัน</option><option>4 วัน</option><option>5 วันขึ้นไป</option>
         </select></p>
-        <p class="field whole"><label for="su-health">โรคประจำตัวหรืออาการบาดเจ็บ <span>ไม่ใส่ก็ได้</span></label><textarea id="su-health" name="health" rows="2" maxlength="500"></textarea></p>
+        <p class="field whole"><label for="su-health">โรคประจำตัวหรืออาการบาดเจ็บ <span>ไม่ใส่ก็ได้</span></label><textarea id="su-health" name="health" placeholder="เช่น หอบหืด ความดันสูง เจ็บเข่า" rows="2" maxlength="500"></textarea></p>
         <p class="trap" aria-hidden="true"><label for="su-website">ไม่ต้องกรอกช่องนี้</label><input id="su-website" name="website" tabindex="-1" autocomplete="off"></p>
       </div>
       <p class="check"><label><input type="checkbox" name="terms" required> <span>ฉันได้อ่านและยอมรับ <a href="#terms">ข้อกำหนดและเงื่อนไข (Terms &amp; Conditions)</a> และยินยอมให้ใช้ข้อมูลส่วนตัวและข้อมูลสุขภาพที่กรอกตามเงื่อนไขนี้ <small>ถ้าอายุต่ำกว่า 20 ปี ผู้ปกครองรับรู้และยินยอมแล้ว</small></span></label></p>
@@ -694,8 +695,9 @@
     </form>
     <div class="signed-up" hidden>
       <h2 tabindex="-1">สมัครเรียบร้อยแล้ว</h2>
-      <p><span class="keep">โค้ชจะติดต่อกลับตามเบอร์หรือ LINE ที่ให้ไว้</span> <span class="keep">อยากเริ่มเร็วขึ้น ทัก LINE มาก่อนได้เลย</span></p>
+      <p><b>เหลืออีกขั้นเดียว</b> <span class="keep">ทักโค้ชทาง LINE แล้วส่งชื่อที่ใช้สมัครมา</span> <span class="keep">โค้ชจะนัดวันเริ่มและส่งตารางให้ในแชต</span></p>
       <a class="button" href="https://lin.ee/52OL50lx" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-line"></use></svg>ทักโค้ชทาง LINE</a>
+      <p class="small">ถ้าไม่ได้ใช้ LINE โค้ชจะติดต่อกลับตามเบอร์ที่ให้ไว้</p>
       <button class="button second close" type="button">ปิด</button>
     </div>
   </dialog>
@@ -712,7 +714,7 @@
     <ol>
       <li><b>ทดลองเรียนฟรี 7 วัน</b> คนละ 1 ครั้ง ได้ครบทุกอย่างเหมือนเรียนจริง ถ้าไม่เรียนต่อ ไม่ต้องจ่ายอะไร</li>
       <li><b>ค่าเรียน 500 บาท ต่อ 30 วัน</b> เริ่มนับจากวันที่ได้ตารางเดือนเต็ม ไม่นับ 7 วันที่ทดลองเรียน</li>
-      <li><b>การชำระเงิน</b> โอนเข้าบัญชีหรือ QR ที่แสดงในหน้านี้เท่านั้น แล้วส่งสลิปในแชต โค้ชจะส่งตารางให้ภายใน 1 วันหลังได้รับสลิป</li>
+      <li><b>การชำระเงิน</b> โอนเข้าบัญชีหรือ QR ที่แสดงในหน้านี้เท่านั้น บัญชีที่ส่งให้ใน LINE ของโค้ชเป็นบัญชีเดียวกัน โอนแล้วส่งสลิปในแชต โค้ชจะส่งตารางให้ภายใน 1 วันหลังได้รับสลิป</li>
       <li><b>เรียนต่อ</b> ไม่มีการตัดเงินอัตโนมัติ ครบ 30 วันแล้วอยากเรียนต่อ ให้โอนรอบใหม่เอง ถ้าราคาเปลี่ยน จะใช้กับรอบถัดไปเท่านั้น</li>
       <li><b>การคืนเงิน</b> โอนแล้วไม่คืนเงินทุกกรณี โปรดใช้ช่วงทดลองเรียนฟรีเพื่อตัดสินใจก่อน</li>
       <li><b>ถ้าโค้ชสอนไม่ได้</b> โค้ชจะขยายวันเรียนให้เท่ากับจำนวนวันที่สอนไม่ได้</li>
@@ -724,10 +726,10 @@
 
     <h3>ข้อมูลส่วนตัวของคุณ</h3>
     <ol>
-      <li><b>ข้อมูลที่เก็บ</b> ชื่อ นามสกุล อายุ เบอร์โทร LINE ID (ถ้าให้ไว้) เป้าหมาย ระดับการวิ่ง จำนวนวันที่ซ้อมได้ วันเวลาที่สมัคร การยอมรับเงื่อนไขนี้ และถ้าเรียนต่อ จะบันทึกวันที่โอน จำนวนเงิน และช่วงวันที่เรียน</li>
-      <li><b>ข้อมูลสุขภาพ</b> เก็บเฉพาะเมื่อคุณเขียนมาในใบสมัคร การติ๊กยอมรับถือเป็นการยินยอมให้โค้ชเก็บและใช้ข้อมูลนี้จัดตารางให้ปลอดภัยเท่านั้น เว้นว่างไว้ก็สมัครได้ และถอนความยินยอมได้ทุกเมื่อ</li>
+      <li><b>ข้อมูลที่เก็บ</b> ชื่อ นามสกุล ชื่อเล่น อายุ เบอร์โทร LINE ID (ถ้าให้ไว้) เป้าหมาย ระดับการวิ่ง จำนวนวันที่ซ้อมได้ วันเวลาที่สมัคร การยอมรับเงื่อนไขนี้ และสิ่งที่คุณส่งในแชต เช่น ผลซ้อมและคลิปวิ่ง ถ้าเรียนต่อ จะบันทึกวันที่โอน จำนวนเงิน และช่วงวันที่เรียนด้วย</li>
+      <li><b>ข้อมูลสุขภาพ</b> เก็บเฉพาะที่คุณเขียนในใบสมัครหรือบอกโค้ชในแชต การติ๊กยอมรับถือเป็นการยินยอมให้โค้ชเก็บและใช้ข้อมูลนี้จัดตารางให้ปลอดภัยเท่านั้น เว้นว่างไว้ก็สมัครได้ และถอนความยินยอมได้ทุกเมื่อ</li>
       <li><b>ใช้เพื่ออะไร</b> ติดต่อคุณ จัดตาราง ดูแลการเรียน บันทึกการชำระเงิน และเช็กสิทธิ์ทดลองเรียน ซึ่งจำเป็นต่อการให้บริการที่คุณสมัคร ไม่ขายและไม่นำไปทำโฆษณา</li>
-      <li><b>เก็บที่ไหน</b> Google Sheets ในบัญชี Google ของโค้ช มีแค่โค้ชที่เปิดดู Google เป็นผู้ดูแลระบบ และอาจเก็บข้อมูลไว้บนเซิร์ฟเวอร์ในต่างประเทศ</li>
+      <li><b>เก็บที่ไหน</b> ใบสมัครและประวัติการชำระเงินอยู่ใน Google Sheets ในบัญชี Google ของโค้ช ส่วนแชต ผลซ้อม คลิป และสลิปอยู่ใน LINE Official Account ของโค้ช หรือแอปอื่นที่คุณใช้ทักมา มีแค่โค้ชที่เปิดดู ผู้ให้บริการอย่าง Google และ LINE เป็นผู้ดูแลระบบ และอาจเก็บข้อมูลไว้บนเซิร์ฟเวอร์ในต่างประเทศ</li>
       <li><b>เก็บนานแค่ไหน</b> ตลอดเวลาที่เรียน และอีก 1 ปีหลังเลิกเรียน แล้วจึงลบ ถ้าสมัครแล้วไม่ได้เรียน จะลบเมื่อครบ 1 ปีนับจากวันสมัคร</li>
       <li><b>สลิปโอนเงิน</b> ที่คุณส่งในแชต ใช้ตรวจการชำระเงินเท่านั้น</li>
       <li><b>สิทธิของคุณ</b> ขอดู ขอสำเนา แก้ไข ลบ ระงับหรือคัดค้านการใช้ข้อมูล และถอนความยินยอมได้ แจ้งที่ <a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a> หรือ LINE @069mnzxb โค้ชจะตอบภายใน 30 วัน และคุณร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลได้</li>

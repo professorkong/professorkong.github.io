@@ -7,7 +7,7 @@
  */
 const SHEET = "ผู้สมัคร";
 const COLUMNS = [
-  "สมัครเมื่อ", "ชื่อ", "นามสกุล", "อายุ", "เบอร์โทร", "LINE ID", "เป้าหมาย", "ตอนนี้วิ่งได้", "ซ้อมได้สัปดาห์ละ",
+  "สมัครเมื่อ", "ชื่อ", "นามสกุล", "ชื่อเล่น", "อายุ", "เบอร์โทร", "LINE ID", "เป้าหมาย", "ตอนนี้วิ่งได้", "ซ้อมได้สัปดาห์ละ",
   "โรคประจำตัวหรืออาการบาดเจ็บ", "ยินยอมเก็บข้อมูลสุขภาพ", "ผู้ปกครองยินยอม", "ยอมรับเงื่อนไขฉบับ",
   "เลิกเรียนเมื่อ", "เริ่มทดลองเมื่อ", // these two are typed by the coach
 ];
@@ -22,22 +22,24 @@ const MOST_IN_10_MINUTES = 20; // more than this is not people signing up
 function setup() {
   const file = SpreadsheetApp.getActive();
   const sheet = file.getSheetByName(SHEET) || file.insertSheet(SHEET);
+  // A sheet from before the form asked for a nickname: open a column for it, and all that is saved moves along
+  if (sheet.getRange("D1").getValue() === "อายุ") sheet.insertColumnAfter(3);
   sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight("bold");
   sheet.setFrozenRows(1);
-  sheet.getRange("A:O").setWrap(true).setVerticalAlignment("top");
-  sheet.setColumnWidth(1, 150).setColumnWidth(10, 260); // the date, and the health notes
+  sheet.getRange("A:P").setWrap(true).setVerticalAlignment("top");
+  sheet.setColumnWidth(1, 150).setColumnWidth(11, 260); // the date, and the health notes
   sheet.getRange("A2:A").setNumberFormat("d mmm yyyy hh:mm");
-  sheet.getRange("N2:O").setNumberFormat("d mmm yyyy").setDataValidation(aDate()); // Dashboard.gs
-  sheet.getRange("N1").setNote("ใส่เมื่อเลิกเรียน หรือเมื่อรู้ว่าจะไม่เรียนต่อ ชื่อจะหายจากรายการที่ต้องทำ");
-  sheet.getRange("O1").setNote("วันแรกของช่วงทดลอง 7 วัน ใส่หลังทักคนสมัครและตกลงวันเริ่มแล้ว");
+  sheet.getRange("O2:P").setNumberFormat("d mmm yyyy").setDataValidation(aDate()); // Dashboard.gs
+  sheet.getRange("O1").setNote("ใส่เมื่อเลิกเรียน หรือเมื่อรู้ว่าจะไม่เรียนต่อ ชื่อจะหายจากรายการที่ต้องทำ");
+  sheet.getRange("P1").setNote("วันแรกของช่วงทดลอง 7 วัน ใส่หลังทักคนสมัครและตกลงวันเริ่มแล้ว");
   // The terms promise to delete a row 1 year after the student stops. Red: time to delete it.
   // Yellow: signed up over a year ago, with no stop date or no trial. Those who never trained go 1 year after signing up.
-  const rows = [sheet.getRange("A2:O")];
+  const rows = [sheet.getRange("A2:P")];
   const colour = (formula, background) =>
     SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(formula).setBackground(background).setRanges(rows).build();
   sheet.setConditionalFormatRules([
-    colour('=AND($N2<>"", EDATE($N2, 12) <= TODAY())', "#f4b6b6"),
-    colour('=AND($A2<>"", OR($N2="", $O2=""), EDATE($A2, 12) <= TODAY())', "#fbe7a1"),
+    colour('=AND($O2<>"", EDATE($O2, 12) <= TODAY())', "#f4b6b6"),
+    colour('=AND($A2<>"", OR($O2="", $P2=""), EDATE($A2, 12) <= TODAY())', "#fbe7a1"),
   ]);
   setupDashboard(file); // Dashboard.gs
   MailApp.getRemainingDailyQuota();
@@ -87,8 +89,9 @@ function rowFrom(data) {
   if (health && data.healthOk !== true) throw new Error("health consent");
   const terms = text(data.terms, 10, true);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(terms)) throw new Error("terms");
+  const nick = text(data.nick, 30, false); // the form asks for it, but pages opened before it did send none
   return [
-    new Date(), plain(text(data.first, 60, true)), plain(text(data.last, 60, true)), age, plain(phone), plain(text(data.line, 40, false)),
+    new Date(), plain(text(data.first, 60, true)), plain(text(data.last, 60, true)), plain(nick), age, plain(phone), plain(text(data.line, 40, false)),
     plain(data.goal), plain(data.now), plain(data.days),
     plain(health), health ? "ยินยอม" : "", age < 20 ? "ยินยอม" : "", plain(terms), "",
   ];
