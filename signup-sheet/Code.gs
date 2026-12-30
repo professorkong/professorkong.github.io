@@ -8,7 +8,8 @@
 const SHEET = "ผู้สมัคร";
 const COLUMNS = [
   "สมัครเมื่อ", "ชื่อ", "นามสกุล", "อายุ", "เบอร์โทร", "LINE ID", "เป้าหมาย", "ตอนนี้วิ่งได้", "ซ้อมได้สัปดาห์ละ",
-  "โรคประจำตัวหรืออาการบาดเจ็บ", "ยินยอมเก็บข้อมูลสุขภาพ", "ผู้ปกครองยินยอม", "ยอมรับเงื่อนไขฉบับ", "เลิกเรียนเมื่อ",
+  "โรคประจำตัวหรืออาการบาดเจ็บ", "ยินยอมเก็บข้อมูลสุขภาพ", "ผู้ปกครองยินยอม", "ยอมรับเงื่อนไขฉบับ",
+  "เลิกเรียนเมื่อ", "เริ่มทดลองเมื่อ", // these two are typed by the coach
 ];
 const CHOICES = {
   goal: ["วิ่งจบ 5K แรก", "ลดน้ำหนัก", "ทำเวลา 5K ให้ดีขึ้น", "ทำเวลา 10K ให้ดีขึ้น", "วิ่งฮาล์ฟมาราธอน"],
@@ -23,18 +24,20 @@ function setup() {
   const sheet = file.getSheetByName(SHEET) || file.insertSheet(SHEET);
   sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight("bold");
   sheet.setFrozenRows(1);
-  sheet.getRange("A:N").setWrap(true).setVerticalAlignment("top");
+  sheet.getRange("A:O").setWrap(true).setVerticalAlignment("top");
   sheet.setColumnWidth(1, 150).setColumnWidth(10, 260); // the date, and the health notes
   sheet.getRange("A2:A").setNumberFormat("d mmm yyyy hh:mm");
-  sheet.getRange("N2:N").setNumberFormat("d mmm yyyy");
+  sheet.getRange("N2:O").setNumberFormat("d mmm yyyy").setDataValidation(aDate()); // Dashboard.gs
+  sheet.getRange("N1").setNote("ใส่เมื่อเลิกเรียน หรือเมื่อรู้ว่าจะไม่เรียนต่อ ชื่อจะหายจากรายการที่ต้องทำ");
+  sheet.getRange("O1").setNote("วันแรกของช่วงทดลอง 7 วัน ใส่หลังทักคนสมัครและตกลงวันเริ่มแล้ว");
   // The terms promise to delete a row 1 year after the student stops. Red: time to delete it.
-  // Yellow: signed up over a year ago and no stop date, so check whether they still train.
-  const rows = [sheet.getRange("A2:N")];
+  // Yellow: signed up over a year ago, with no stop date or no trial. Those who never trained go 1 year after signing up.
+  const rows = [sheet.getRange("A2:O")];
   const colour = (formula, background) =>
     SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(formula).setBackground(background).setRanges(rows).build();
   sheet.setConditionalFormatRules([
     colour('=AND($N2<>"", EDATE($N2, 12) <= TODAY())', "#f4b6b6"),
-    colour('=AND($A2<>"", $N2="", EDATE($A2, 12) <= TODAY())', "#fbe7a1"),
+    colour('=AND($A2<>"", OR($N2="", $O2=""), EDATE($A2, 12) <= TODAY())', "#fbe7a1"),
   ]);
   setupDashboard(file); // Dashboard.gs
   MailApp.getRemainingDailyQuota();
