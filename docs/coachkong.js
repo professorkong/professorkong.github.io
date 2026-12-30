@@ -361,7 +361,7 @@
       signupBox.scrollTop = 0;
       signedUp.querySelector("h2").focus();
     } catch {
-      sent.textContent = "ส่งไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ ลองกดส่งอีกครั้ง หรือทักโค้ชทาง LINE ts.kongza";
+      sent.textContent = "ส่งไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ ลองกดส่งอีกครั้ง หรือทักโค้ชทาง LINE @069mnzxb";
     }
     send.disabled = false;
     send.textContent = "ส่งใบสมัคร";
@@ -371,6 +371,10 @@
     document.documentElement.classList.add("can-sign-up");
     for (const button of document.querySelectorAll(".signup")) button.addEventListener("click", openSignup);
     for (const link of document.querySelectorAll(".beside-signup")) link.classList.add("second");
+    if (location.hash === "#signup") { // the LINE greeting and menu link straight to the form
+      openSignup();
+      find("#signup-title").focus(); // starts at the title, so the close button has no ring around it
+    }
   }
 
   // --- The button in the header (or the bar on phones) steps aside while another way to ask is on screen ---
