@@ -94,7 +94,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 
 /* Sections */
 main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-#offer, #contact { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
+#offer, #faq, #pay { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
 .intro { max-width: 40rem; margin-top: .5rem; color: var(--muted); }
 
 /* Big tap targets instead of small round buttons */
@@ -158,6 +158,13 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .offer div:last-child { border: 0; }
 .offer dt { font-size: 1.5rem; }
 .offer dd { color: var(--muted); }
+.start { margin-top: 2.5rem; padding-top: 2.25rem; border-top: 1px solid var(--edge); }
+.start h3 { font-size: 1.75rem; font-weight: 700; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 1.25rem; counter-reset: step; }
+.steps li { counter-increment: step; color: var(--muted); }
+.steps li::before { content: counter(step); display: block; color: var(--sky); font-family: var(--head); font-size: 3rem; font-weight: 700; line-height: 1.2; }
+.steps b { display: block; color: var(--text); font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
+.steps a { display: block; width: fit-content; padding-block: .4rem; }
 
 /* The coach: the one full block of blue */
 .coach { background: #1d4fd7; color: #fff; }
@@ -200,7 +207,7 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .message label { font-family: var(--head); font-weight: 600; }
 .message textarea {
   width: 100%; padding: 1rem 1.1rem; border: 2px solid var(--edge); border-radius: 10px; resize: vertical;
-  background: var(--night); color: inherit; font: inherit; line-height: 1.7;
+  background: var(--deep); color: inherit; font: inherit; line-height: 1.7;
 }
 .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .others .button { padding-inline: .25rem; }
@@ -210,9 +217,7 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .health { margin-top: 2rem; }
 
 /* Paying: the number is written without spaces, so copying it by hand works too */
-.how-to-pay { margin-top: .75rem; }
-.how-to-pay a { display: inline-block; padding-block: .4rem; }
-.account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 1.75rem 2rem; border-radius: 14px; background: var(--deep); }
+.account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 1.75rem 2rem; border-radius: 14px; background: var(--night); }
 .bank { display: flex; align-items: center; gap: .8rem; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 .bank img { flex: none; }
 .qr { display: grid; gap: .75rem; width: 12.5rem; text-align: center; }
@@ -252,6 +257,10 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
   .choices { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; } /* one line of equal buttons */
   .choices span { justify-content: center; height: 100%; padding: .3rem .25rem; font-size: 1rem; line-height: 1.4; text-align: center; }
   .get { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .start { margin-top: 1rem; padding-top: 1.75rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .steps li { position: relative; padding-left: 3rem; }
+  .steps li::before { position: absolute; left: 0; top: -.35rem; }
   .price { line-height: 1.6; }
   .price strong { display: inline; font-size: 3.5rem; line-height: 1.2; }
   .price span { display: block; }

@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=4">
+  <link rel="stylesheet" href="coachkong.css?v=5">
   <script src="coachkong.js?v=4" defer></script>
 </head>
 <body>
@@ -90,7 +90,6 @@
           <div>
             <h2>สิ่งที่คุณจะได้</h2>
             <p class="price">เดือนละ <strong>500</strong> บาท <span>ได้ครบทั้ง 4 อย่าง</span></p>
-            <p class="how-to-pay"><a href="#pay">ดูช่องทางการชำระเงิน</a></p>
           </div>
           <dl class="offer">
             <div><dt>ตารางซ้อมส่วนตัว</dt><dd>จัดตามเป้าหมาย เวลาที่วิ่งได้ตอนนี้ และวันที่คุณว่าง</dd></div>
@@ -98,6 +97,15 @@
             <div><dt>ดูท่าวิ่งจากคลิป</dt><dd>ถ่ายคลิปตอนวิ่งส่งมา แล้วรับคำแนะนำว่าควรแก้ตรงไหน</dd></div>
             <div><dt>ปรึกษาทางแชต</dt><dd>สงสัยเรื่องซ้อมหรือเรื่องแข่ง ถามได้ระหว่างสัปดาห์</dd></div>
           </dl>
+        </div>
+        <div class="start">
+          <h3>เริ่มเรียนอย่างไร</h3>
+          <ol class="steps">
+            <li><b>ทักโค้ช</b> บอกเป้าหมายและวันที่ซ้อมได้ <a href="#contact">เขียนข้อความถึงโค้ช</a></li>
+            <li><b>โอน 500 บาท</b> แล้วส่งสลิปในแชต <a href="#pay">ดูช่องทางการชำระเงิน</a></li>
+            <li><b>รับตารางภายใน 1 วัน</b> เริ่มนับ 30 วันจากวันที่ได้ตาราง</li>
+            <li><b>ซ้อมแล้วส่งผล</b> โค้ชดูผล แล้วปรับตารางให้</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -370,6 +378,19 @@
       </dialog>
     </section>
 
+    <section id="faq">
+      <div class="wrap get">
+        <h2>คำถามที่พบบ่อย</h2>
+        <dl class="offer">
+          <div><dt>โอนแล้วได้ตารางเมื่อไหร่</dt><dd>ภายใน 1 วัน หลังส่งสลิปในแชต</dd></div>
+          <div><dt>500 บาท เรียนได้กี่วัน</dt><dd>30 วัน เริ่มนับจากวันที่ได้ตาราง</dd></div>
+          <div><dt>โค้ชตอบแชตเวลาไหน</dt><dd><span class="keep">จันทร์ถึงศุกร์ หลัง 18.00 น.</span> <span class="keep">เสาร์และอาทิตย์ 10.00-18.00 น.</span> <span class="keep">นอกเวลานี้ก็ปรึกษาได้</span></dd></div>
+          <div><dt>ป่วยหรือซ้อมไม่ครบ ทำอย่างไร</dt><dd>ทักมาบอกโค้ชได้เลย โค้ชจะดูให้เป็นรายกรณี</dd></div>
+          <div><dt>เลิกกลางคันได้เงินคืนไหม</dt><dd><span class="keep">ไม่คืนเงินทุกกรณี</span> <span class="keep">ถามทุกอย่างที่สงสัยก่อนโอนได้</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="wrap">
         <h2>ทักโค้ช</h2>
@@ -421,7 +442,7 @@
       <div class="wrap get">
         <div>
           <h2>ช่องทางการชำระเงิน</h2>
-          <p class="intro"><span class="keep">คุยกับโค้ชให้เรียบร้อยก่อน แล้วค่อยโอน</span> <span class="keep">โอนเสร็จส่งสลิปในแชตเดิมได้เลย</span></p>
+          <p class="intro"><span class="keep">คุยกับโค้ชให้เรียบร้อยก่อน แล้วค่อยโอน</span> <span class="keep">โอนเสร็จส่งสลิปในแชตเดิมได้เลย</span> <span class="keep">โอนแล้วไม่คืนเงินทุกกรณี</span></p>
         </div>
         <!-- data-nosnippet keeps the account out of the text Google shows in search results -->
         <div class="account" data-nosnippet>
