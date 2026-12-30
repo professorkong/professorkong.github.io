@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="site.css">
   <script src="site.js"></script>
   <script src="run.js" defer></script>
+  <script src="bugs.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -65,6 +66,73 @@
           <li>Gosoft (Thailand)</li>
           <li>Orange Cap Innovative</li>
         </ul>
+      </section>
+
+      <section class="section bugs no-print" hidden>
+        <h2>Find the bugs</h2>
+        <div>
+          <p class="bugs-intro">This shop form has 5 bugs in it. Try it out, and press Report next to anything that looks wrong. The shop isn&rsquo;t real, and nothing you type leaves this page.</p>
+          <div class="bugs-bar">
+            <p class="bugs-count" role="status"></p>
+            <button class="plain hint" type="button">Give me a hint</button>
+            <p class="bugs-hint" role="status"></p>
+          </div>
+          <div class="bugs-game">
+            <form class="shop" novalidate autocomplete="off">
+              <div class="shop-head">
+                <h3>Race shirt</h3>
+                <p>&#3647;350 each. 10% off when you buy 3 or more.</p>
+              </div>
+              <div class="field" data-area="size">
+                <label for="shop-size">Size</label>
+                <select id="shop-size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+                <button class="plain report" type="button" aria-label="Report a bug in the size">Report</button>
+                <p class="note" role="status"></p>
+              </div>
+              <div class="field" data-area="quantity">
+                <span id="shop-quantity">Quantity</span>
+                <div class="stepper" role="group" aria-labelledby="shop-quantity">
+                  <button class="plain less" type="button" aria-label="One less">&minus;</button>
+                  <output class="quantity">1</output>
+                  <button class="plain more-one" type="button" aria-label="One more">+</button>
+                </div>
+                <button class="plain report" type="button" aria-label="Report a bug in the quantity">Report</button>
+                <p class="note" role="status"></p>
+              </div>
+              <div class="field" data-area="code">
+                <label for="shop-code">Discount code</label>
+                <div class="with-button">
+                  <input id="shop-code" type="text" placeholder="RUN50" autocapitalize="characters" spellcheck="false">
+                  <button class="plain apply" type="button">Apply</button>
+                </div>
+                <button class="plain report" type="button" aria-label="Report a bug in the discount code">Report</button>
+                <p class="note" role="status"></p>
+              </div>
+              <div class="field" data-area="email">
+                <label for="shop-email">Email</label>
+                <input id="shop-email" type="text" inputmode="email" placeholder="Make one up" autocapitalize="none" spellcheck="false">
+                <button class="plain report" type="button" aria-label="Report a bug in the email">Report</button>
+                <p class="note" role="status"></p>
+              </div>
+              <div class="field field-summary" data-area="summary">
+                <span>Summary</span>
+                <dl class="summary"></dl>
+                <button class="plain report" type="button" aria-label="Report a bug in the summary">Report</button>
+                <p class="note" role="status"></p>
+              </div>
+              <button class="button" type="submit">Place order</button>
+              <p class="placed" role="status"></p>
+            </form>
+            <div>
+              <h3>Bug log</h3>
+              <ol class="bug-log"></ol>
+              <div class="bugs-end" hidden>
+                <p>That&rsquo;s all 5. Picking what to try is called test case design. I do it at work, then automate the checks with Playwright.</p>
+                <p class="actions"><a class="button" href="profile.html">View CV</a> <button class="plain again" type="button">Play again</button></p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="section">
