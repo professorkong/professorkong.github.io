@@ -1,9 +1,44 @@
-// Coach Kong: switches the sample week, and writes the visitor's first message.
-// Nothing is stored or sent. Without this script both weeks and plain contact links show.
+// Coach Kong: draws the sample weeks, and writes the visitor's first message.
+// Nothing is stored or sent. Without this script all weeks and plain contact links show.
 (function () {
   // --- Sample week ---
   const planChoices = document.querySelector(".plan-choices");
   const plans = document.querySelectorAll(".plan");
+
+  // "10e 6x(2f 1.5w) 10e" becomes a list of { minutes, effort }
+  function readSteps(text) {
+    return text
+      .replace(/(\d+)x\(([^)]+)\)/g, (_, times, round) => Array(Number(times)).fill(round).join(" "))
+      .split(" ")
+      .map((step) => ({ minutes: parseFloat(step), effort: step.slice(-1) }));
+  }
+  function drawBars(graph, steps) {
+    for (const { minutes, effort } of steps) {
+      const bar = document.createElement("i");
+      bar.className = effort;
+      bar.style.flexGrow = minutes;
+      graph.append(bar);
+    }
+  }
+  const skyline = document.querySelector(".skyline");
+  drawBars(skyline, readSteps(skyline.dataset.steps));
+
+  // The longest day of the week fills the row; the others are drawn to the same scale.
+  for (const plan of plans) {
+    const days = [...plan.querySelectorAll("[data-steps]")].map(function (row) {
+      const steps = readSteps(row.dataset.steps);
+      return { row, steps, total: steps.reduce((sum, step) => sum + step.minutes, 0) };
+    });
+    const longest = Math.max(...days.map((day) => day.total));
+    for (const { row, steps, total } of days) {
+      const graph = document.createElement("span");
+      graph.className = "graph";
+      graph.setAttribute("aria-hidden", "true");
+      graph.style.width = `${(total / longest) * 100}%`;
+      drawBars(graph, steps);
+      row.querySelector(".time").before(graph);
+    }
+  }
 
   function showPlan() {
     const chosen = planChoices.querySelector("input:checked").value;
@@ -11,6 +46,7 @@
   }
   planChoices.addEventListener("change", showPlan);
   planChoices.hidden = false;
+  document.querySelector(".legend").hidden = false;
   showPlan();
 
   // --- Message to the coach ---
@@ -37,6 +73,24 @@
   form.addEventListener("change", (event) => { if (event.target.type === "radio") write(); });
   message.addEventListener("input", setMailLink);
 
+  // The week the visitor is looking at fills in the three answers,
+  // until they answer for themselves. "Ask for a plan like this" always does.
+  let answered = false;
+  form.addEventListener("input", () => { answered = true; });
+
+  function answerFrom(link) {
+    for (const [name, value] of Object.entries(link.dataset)) {
+      form.querySelector(`input[name="${name}"][value="${value}"]`).checked = true;
+    }
+    write();
+  }
+  planChoices.addEventListener("change", function () {
+    if (!answered) answerFrom(document.querySelector(".plan:not([hidden]) .want"));
+  });
+  for (const link of document.querySelectorAll(".want")) {
+    link.addEventListener("click", () => answerFrom(link));
+  }
+
   function showCopied(done) {
     copied.textContent = done ? "คัดลอกแล้ว วางในแชตแล้วกดส่งได้เลย" : "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอกเอง";
   }
@@ -51,15 +105,14 @@
   form.hidden = false;
   write();
 
-  // --- The bar on phones steps aside while the first button or the form is on screen ---
-  const bar = document.querySelector(".bar");
+  // --- The button in the header (or the bar on phones) steps aside while another way to ask is on screen ---
   const onScreen = new Set();
   const observer = new IntersectionObserver(function (entries) {
     for (const entry of entries) {
       if (entry.isIntersecting) onScreen.add(entry.target);
       else onScreen.delete(entry.target);
     }
-    bar.classList.toggle("away", onScreen.size > 0);
+    document.body.classList.toggle("asking", onScreen.size > 0);
   });
-  for (const target of document.querySelectorAll(".opening .button, #contact")) observer.observe(target);
+  for (const target of document.querySelectorAll(".words .button, .want, #contact")) observer.observe(target);
 })();
