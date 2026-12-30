@@ -197,7 +197,10 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .study li + li { margin-top: 1rem; }
 .teams { display: flex; gap: 1rem 1.5rem; }
 .study .teams li { width: 8.25rem; margin: 0; font-family: var(--head); font-size: 1rem; font-weight: 600; text-align: center; white-space: nowrap; }
-.teams img { display: block; width: 100%; height: auto; margin-bottom: .5rem; border: 2px solid var(--edge); border-radius: 50%; }
+.teams img, .school img { display: block; width: 8.25rem; max-width: 100%; height: auto; border: 2px solid var(--edge); border-radius: 50%; }
+.teams img { margin-bottom: .5rem; }
+.school li { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.school p { flex: 1 1 17rem; }
 .study b { display: block; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 
 /* Awards: three of each place, so on a wide screen every place has its own row.
