@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Source of docs/Kongpob-Ontong-CV.pdf. Edit this file, then print it to PDF
+     from Chrome: A4, default margins, headers and footers off. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kongpob Ontong - Curriculum Vitae</title>
+  <meta name="author" content="Kongpob Ontong">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&amp;display=block">
+  <style>
+    @page { size: A4; margin: 13mm 18mm 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      max-width: 174mm; margin-inline: auto;
+      font: 9.6pt/1.36 "Source Serif 4", Cambria, Georgia, serif;
+      color: #1a1a1a;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      display: grid; grid-template-columns: 1fr 27mm; gap: 8mm; align-items: center;
+      padding-bottom: 4mm; border-bottom: 1.5pt solid #1b2f55;
+    }
+    h1 { font-size: 25pt; line-height: 1.1; font-weight: 650; color: #1b2f55; }
+    .title { margin-top: 1mm; font-size: 12.5pt; }
+    .contact { margin-top: 2.5mm; display: grid; grid-template-columns: auto 1fr; gap: .4mm 4mm; }
+    .contact dt { color: #555; }
+    header img { display: block; width: 27mm; height: 35mm; object-fit: cover; object-position: 50% 10%; border: .5pt solid #b8bfcc; }
+
+    section { margin-top: 3.9mm; }
+    h2 {
+      margin-bottom: 1.6mm; padding-bottom: .5mm;
+      font-size: 12pt; font-weight: 650; color: #1b2f55;
+      border-bottom: .5pt solid #b8bfcc; break-after: avoid;
+    }
+    .entry { break-inside: avoid; }
+    .entry + .entry { margin-top: 2.2mm; }
+    .row { display: flex; justify-content: space-between; gap: 6mm; }
+    h3 { font-size: 10.5pt; font-weight: 650; }
+    .when { white-space: nowrap; }
+    .role { font-style: italic; }
+    ul { margin-top: .6mm; padding-left: 4.5mm; }
+    li { padding-left: .8mm; }
+    li::marker { color: #1b2f55; }
+    .skills { display: grid; grid-template-columns: 38mm 1fr; gap: .3mm 4mm; }
+    .skills dt { font-weight: 650; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kongpob Ontong</h1>
+      <p class="title">QA Automation Engineer</p>
+      <dl class="contact">
+        <dt>Location</dt><dd>Nonthaburi, Thailand</dd>
+        <dt>Email</dt><dd><a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a></dd>
+        <dt>Website</dt><dd><a href="https://professorkong.github.io">professorkong.github.io</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kongpobbbbbb/">linkedin.com/in/kongpobbbbbb</a></dd>
+      </dl>
+    </div>
+    <img src="../docs/Profile.jpg" alt="Portrait of Kongpob Ontong">
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>QA Automation Engineer with experience testing systems for banking, retail, healthcare and telecommunications clients. Skilled in structured test case design, end-to-end system validation, and automated, API and performance testing in Agile teams. Background in AI and image processing.</p>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+
+    <div class="entry">
+      <div class="row"><h3>Orange Cap Innovative</h3><span class="when">December 2026 &ndash; Present</span></div>
+      <p class="role">QA Automation Engineer</p>
+      <ul>
+        <li>Projects: HEP+ for Chulalongkorn Hospital, and TAGTHAi.</li>
+        <li>Automate tests with Playwright, test APIs with Bruno, and run performance tests with k6.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row"><h3>Gosoft (Thailand)</h3><span class="when">November 2025 &ndash; November 2026</span></div>
+      <p class="role">QA Automation Engineer</p>
+      <ul>
+        <li>Project: SmartCRM for 7-Eleven.</li>
+        <li>Wrote automated tests for the CRM system with Playwright, Selenium and Postman.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row"><h3>TMBThanachart Bank (ttb)</h3><span class="when">From May 2025</span></div>
+      <p class="role">Software Test Engineer</p>
+      <ul>
+        <li>Project: TTB Business One.</li>
+        <li>Designed test cases and ran system integration testing (SIT) for mission-critical banking systems.</li>
+        <li>Worked with cross-functional teams to maintain software quality.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row"><h3>G-Able</h3><span class="when">July 2024 &ndash; December 2024</span></div>
+      <p class="role">Software Tester (Internship)</p>
+      <ul>
+        <li>Project: TFEM Program for AIS.</li>
+        <li>Tested enterprise features and system integration for AIS systems.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <h3>King Mongkut's Institute of Technology Ladkrabang (KMITL)</h3>
+      <p class="role">Bachelor of Science in Information Technology</p>
+      <ul>
+        <li>Senior project: a website that uses AI to turn 2D images into 3D models (<a style="white-space: nowrap" href="https://poligon-mkk.vercel.app/">poligon-mkk.vercel.app</a>).</li>
+        <li>Member of the KMITL Athletics Sport Club.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <dt>Test automation</dt><dd>Playwright, Selenium</dd>
+      <dt>API testing</dt><dd>Postman, Bruno</dd>
+      <dt>Performance testing</dt><dd>k6</dd>
+      <dt>Testing methods</dt><dd>Test case design; manual, system integration, regression and usability testing</dd>
+      <dt>AI</dt><dd>Model validation and evaluation, image processing, deep learning</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Additional Information</h2>
+    <ul>
+      <li>Speaker at a seminar on AI and image processing in testing, March 2025.</li>
+      <li>Competitive runner, with bests of 18:57 for 5K, 38:50 for 10K and 1:28:54 for 21K.</li>
+      <li>Race results: 2nd place in two 5K races, 3rd place over 12.5K and 4th place over 10K.</li>
+    </ul>
+  </section>
+</body>
+</html>

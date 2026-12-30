@@ -122,7 +122,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .role { margin-top: 1.25rem; font-size: 1.3125rem; line-height: 1.4; }
 .role a { font-weight: 650; }
-.place { color: var(--muted); }
+.place { margin-bottom: .5rem; color: var(--muted); }
+.lead { max-width: 38rem; margin-top: 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
 .button {
   padding: .7rem 1.25rem; border-radius: 6px;
@@ -153,6 +154,9 @@ a:hover { text-decoration-thickness: 2px; }
 .jobs .when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .jobs .detail { grid-column: 1 / -1; max-width: 42rem; }
 .jobs .detail > * + * { margin-top: .5rem; }
+
+.names { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; }
+.names li { font-size: 1.1875rem; font-stretch: 112%; font-weight: 650; }
 
 .projects { margin-top: .5rem; }
 .projects li { padding-left: 1.1rem; border-left: 3px solid var(--track); }
@@ -198,25 +202,25 @@ a:hover { text-decoration-thickness: 2px; }
 .foot img { display: block; }
 
 @media (max-width: 56rem) {
-  :root { --photo: clamp(16rem, 100svh - 19rem, 20rem); }
-  .infield { gap: 1.5rem; }
-  .section { grid-template-columns: minmax(0, 1fr); padding-block: 2.25rem; }
-}
-
-@media (max-width: 42rem) {
-  :root { --lane: 7px; --photo: clamp(8.5rem, 44vw, 16rem); }
-  .top nav { order: 3; width: 100%; gap: 1.25rem; }
-  .track::before { right: 0; border-radius: 0 7rem 7rem 0; }
+  :root { --photo: 16rem; --bend: 10rem; }
+  .track::before { right: 0; border-radius: 0 var(--bend) var(--bend) 0; }
   .infield {
     gap: 0 .75rem;
     padding-block: calc(var(--band) + 10px) calc(var(--band) + 1.5rem);
     padding-right: calc(var(--band) + 10px);
   }
-  /* name and photo share the first row, the rest runs full width below */
+  /* name and photo share the top, the rest runs full width below */
   .intro { display: contents; }
-  .intro > :not(h1) { grid-column: 1 / -1; }
-  .infield h1 { font-size: min(7.6vw, 3rem); }
-  .portrait { grid-area: 1 / 2; width: calc(var(--photo) * .8); border-radius: 0 calc(7rem - var(--band) - 10px) 0 0; }
+  .intro > * { grid-column: 1 / -1; }
+  .intro > .place { grid-area: 1 / 1; align-self: end; }
+  .intro > h1 { grid-area: 2 / 1; align-self: start; font-size: min(7.6vw, 3rem); }
+  .portrait { grid-area: 1 / 2 / 3 / 3; width: calc(var(--photo) * .8); border-radius: 0 calc(var(--bend) - var(--band) - 10px) 0 0; }
+  .section { grid-template-columns: minmax(0, 1fr); padding-block: 2.25rem; }
+}
+
+@media (max-width: 42rem) {
+  :root { --lane: 7px; --bend: 7rem; --photo: clamp(8.5rem, 44vw, 16rem); }
+  .top nav { order: 3; width: 100%; gap: 1.25rem; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .jobs .when { grid-row: 2; }
   .pairs, .entries > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
