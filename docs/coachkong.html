@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Kong สอนวิ่งออนไลน์</title>
+  <meta name="description" content="สอนวิ่งออนไลน์สำหรับมือใหม่ และคนที่อยากทำเวลา 5K กับ 10K มีตารางซ้อมส่วนตัว ตรวจผลซ้อม ดูท่าวิ่งจากคลิป และปรึกษาทางแชต">
+  <meta name="theme-color" content="#ffd91f">
+  <meta property="og:title" content="Coach Kong สอนวิ่งออนไลน์">
+  <meta property="og:description" content="สำหรับมือใหม่ และคนที่อยากทำเวลา 5K กับ 10K ได้ตารางซ้อมที่จัดให้คุณคนเดียว">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://professorkong.github.io/coachkong.html">
+  <meta property="og:image" content="https://professorkong.github.io/coach-kong.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd91f'/%3E%3Cpath d='M10 7v18M22 7 11 17l11 8' fill='none' stroke='%2316265c' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600&amp;family=Mitr:wght@500;600&amp;display=swap">
+  <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
+  <link rel="stylesheet" href="coachkong.css?v=1">
+  <script src="coachkong.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
+
+  <header class="hero">
+    <div class="wrap top">
+      <a class="brand" href="#content">Coach Kong</a>
+      <nav aria-label="เมนู">
+        <a href="#week">ตัวอย่างตาราง</a>
+        <a href="#offer">สิ่งที่ได้และราคา</a>
+        <a href="#coach">โค้ช</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="hero">
+      <div class="wrap opening">
+        <div>
+          <h1>สอนวิ่งออนไลน์ ด้วยตารางที่จัดให้คุณคนเดียว</h1>
+          <p class="lead"><span class="keep">สำหรับมือใหม่</span> <span class="keep">และคนที่อยากทำเวลา 5K กับ 10K</span> <span class="keep">ซ้อมที่ไหนก็ได้</span> <span class="keep">มีโค้ชดูผลซ้อมให้</span></p>
+          <p class="from">เดือนละ <strong>500</strong> บาท</p>
+          <p class="actions">
+            <a class="button" href="#contact">ทักโค้ช</a>
+            <a href="#week">ดูตัวอย่างตาราง</a>
+          </p>
+        </div>
+        <figure class="bib">
+          <img src="coach-kong.jpg" alt="Coach Kong ยิ้ม สวมป้ายเบอร์ 1 ในงาน SJC Run 3" width="480" height="600">
+          <figcaption><span>5K</span> <strong>18:57</strong></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="wrap" id="week">
+      <h2>หนึ่งสัปดาห์หน้าตาแบบนี้</h2>
+      <fieldset class="choices plan-choices" hidden>
+        <legend>คุณเป็นแบบไหน</legend>
+        <label><input type="radio" name="plan" value="start" checked><span>เพิ่งเริ่มวิ่ง</span></label>
+        <label><input type="radio" name="plan" value="faster"><span>อยากทำเวลา</span></label>
+      </fieldset>
+
+      <div class="plan" data-plan="start">
+        <h3>เพิ่งเริ่มวิ่ง</h3>
+        <ol class="days">
+          <li><b>จันทร์</b> <span>พัก</span></li>
+          <li class="easy"><b>อังคาร</b> <span>วิ่งสลับเดิน <i>20 นาที</i></span></li>
+          <li><b>พุธ</b> <span>พัก</span></li>
+          <li class="easy"><b>พฤหัส</b> <span>วิ่งสลับเดิน <i>20 นาที</i></span></li>
+          <li><b>ศุกร์</b> <span>พัก</span></li>
+          <li class="main"><b>เสาร์</b> <span>วิ่งช้า ๆ สลับเดิน <i>30 นาที</i></span></li>
+          <li><b>อาทิตย์</b> <span>พัก</span></li>
+        </ol>
+      </div>
+
+      <div class="plan" data-plan="faster">
+        <h3>อยากทำเวลา</h3>
+        <ol class="days">
+          <li><b>จันทร์</b> <span>พัก</span></li>
+          <li class="main"><b>อังคาร</b> <span>วิ่งเร็วสลับช้า <i>400 เมตร 6 รอบ</i></span></li>
+          <li class="easy"><b>พุธ</b> <span>วิ่งเบา <i>30 นาที</i></span></li>
+          <li><b>พฤหัส</b> <span>พัก</span></li>
+          <li class="main"><b>ศุกร์</b> <span>วิ่งเร็วปานกลาง <i>20 นาที</i></span></li>
+          <li><b>เสาร์</b> <span>พัก</span></li>
+          <li class="easy"><b>อาทิตย์</b> <span>วิ่งยาวช้า ๆ <i>60 นาที</i></span></li>
+        </ol>
+      </div>
+      <p class="small">นี่คือตัวอย่าง ตารางจริงจัดตามเวลาที่คุณวิ่งได้และวันที่คุณว่าง</p>
+    </section>
+
+    <section class="wrap" id="offer">
+      <h2>สิ่งที่คุณจะได้</h2>
+      <dl class="offer">
+        <div><dt>ตารางซ้อมส่วนตัว</dt><dd>จัดตามเป้าหมาย เวลาที่วิ่งได้ตอนนี้ และวันที่คุณว่าง</dd></div>
+        <div><dt>ตรวจผลซ้อม</dt><dd>ส่งผลจาก Strava หรือ Garmin มา แล้วโค้ชปรับตารางให้ตามที่ซ้อมได้จริง</dd></div>
+        <div><dt>ดูท่าวิ่งจากคลิป</dt><dd>ถ่ายคลิปตอนวิ่งส่งมา แล้วรับคำแนะนำว่าควรแก้ตรงไหน</dd></div>
+        <div><dt>ปรึกษาทางแชต</dt><dd>สงสัยเรื่องซ้อมหรือเรื่องแข่ง ถามได้ระหว่างสัปดาห์</dd></div>
+      </dl>
+      <p class="price"><span>ทั้งหมดนี้ เดือนละ</span> <strong>500 บาท</strong></p>
+    </section>
+
+    <section class="coach" id="coach">
+      <div class="wrap">
+        <h2>โค้ชของคุณ</h2>
+        <p>Kongpob Ontong ชนะเลิศ Overall มาแล้ว 3 รายการ คือ <span class="keep">SJC Run 3,</span> <span class="keep">Dan Chang Trail</span> <span class="keep">และ Mater Dei Run</span></p>
+        <dl class="bests">
+          <div><dt>5K</dt><dd>18:57</dd></div>
+          <div><dt>10K</dt><dd>38:50</dd></div>
+          <div><dt>ฮาล์ฟมาราธอน</dt><dd>1:28:54</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap" id="contact">
+      <h2>ทักโค้ช</h2>
+      <p class="intro"><span class="keep">แตะเลือก 3 ข้อ แล้วได้ข้อความพร้อมส่ง</span> <span class="keep">ถามรายละเอียดได้ก่อนตัดสินใจ</span></p>
+      <form class="ask" hidden>
+        <div>
+          <fieldset class="choices">
+            <legend>เป้าหมายของคุณ</legend>
+            <label><input type="radio" name="goal" value="วิ่งจบ 5K แรก" checked><span>วิ่งจบ 5K แรก</span></label>
+            <label><input type="radio" name="goal" value="ทำเวลา 5K ให้ดีขึ้น"><span>ทำเวลา 5K</span></label>
+            <label><input type="radio" name="goal" value="ทำเวลา 10K ให้ดีขึ้น"><span>ทำเวลา 10K</span></label>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>ตอนนี้วิ่งได้แค่ไหน</legend>
+            <label><input type="radio" name="now" value="ยังไม่ได้เริ่มวิ่ง" checked><span>ยังไม่ได้เริ่ม</span></label>
+            <label><input type="radio" name="now" value="วิ่งได้ไม่ถึง 5K"><span>ไม่ถึง 5K</span></label>
+            <label><input type="radio" name="now" value="วิ่งได้ 5K ขึ้นไป"><span>5K ขึ้นไป</span></label>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>ซ้อมได้สัปดาห์ละกี่วัน</legend>
+            <label><input type="radio" name="days" value="2 วัน"><span>2 วัน</span></label>
+            <label><input type="radio" name="days" value="3 วัน" checked><span>3 วัน</span></label>
+            <label><input type="radio" name="days" value="4 วัน"><span>4 วัน</span></label>
+            <label><input type="radio" name="days" value="5 วันขึ้นไป"><span>5 วันขึ้นไป</span></label>
+          </fieldset>
+        </div>
+        <div class="message">
+          <label for="message">ข้อความของคุณ แก้ได้</label>
+          <textarea id="message" rows="6"></textarea>
+          <a class="button copy" href="https://line.me/ti/p/~ts.kongza" target="_blank" rel="noopener">คัดลอกแล้วเปิด LINE</a>
+          <p class="small line-id">หรือเพิ่มเพื่อนด้วย LINE ID: <b>ts.kongza</b></p>
+          <a class="button second copy" href="https://facebook.com/kkongpobb/" target="_blank" rel="noopener">คัดลอกแล้วเปิด Facebook</a>
+          <a class="button second copy" href="https://instagram.com/1404_k/" target="_blank" rel="noopener">คัดลอกแล้วเปิด Instagram</a>
+          <a class="button second mail" href="mailto:kongpob.on@gmail.com">ส่งทางอีเมล</a>
+          <p class="copied" role="status"></p>
+        </div>
+      </form>
+      <noscript>
+        <p>ทักได้ทาง <a href="https://line.me/ti/p/~ts.kongza">LINE ts.kongza</a>, <a href="https://facebook.com/kkongpobb/">Facebook</a>, <a href="https://instagram.com/1404_k/">Instagram</a> หรือ <a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a></p>
+      </noscript>
+      <p class="small">ถ้ามีโรคประจำตัวหรือกำลังบาดเจ็บ ควรปรึกษาแพทย์ก่อนเริ่มซ้อม</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p class="small">&copy; 2026 Coach Kong</p>
+  </footer>
+
+  <p class="bar"><a class="button" href="#contact">ทักโค้ช</a></p>
+</body>
+</html>

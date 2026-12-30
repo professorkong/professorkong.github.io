@@ -1,0 +1,181 @@
+/* Coach Kong: a site of its own. Shares nothing with site.css.
+   Yellow and navy come from the race backdrop in the coach's photo. */
+
+:root {
+  --sun: #ffd91f;
+  --sun-soft: #fff2ad;
+  --navy: #16265c;
+  --ink: #171f3a;
+  --muted: #505a78;
+  --line: #d5dae8;
+  --paper: #fff;
+  --head: "Mitr", "IBM Plex Sans Thai Looped", sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "IBM Plex Sans Thai Looped", "Noto Sans Thai", sans-serif;
+  font-size: 1.125rem; line-height: 1.75;
+}
+
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; padding: 0; }
+ol { list-style: none; }
+h1, h2, h3, dt, legend { font-family: var(--head); font-weight: 500; line-height: 1.4; text-wrap: balance; }
+h1 { font-size: clamp(2.125rem, 5.2vw, 3.75rem); font-weight: 600; line-height: 1.3; }
+h2 { font-size: clamp(1.625rem, 3.4vw, 2.25rem); }
+p, dd { text-wrap: pretty; }
+.keep { display: inline-block; } /* Thai has no spaces between words: break between phrases instead */
+
+a { color: var(--navy); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.small { color: var(--muted); font-size: 1rem; }
+
+.skip { position: absolute; left: -999px; top: 0; z-index: 3; padding: .75rem 1rem; background: var(--paper); }
+.skip:focus { left: 0; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: .5rem 1.75rem; border: 2px solid var(--navy); border-radius: 999px;
+  background: var(--navy); color: #fff; font-family: var(--head); font-weight: 500; text-decoration: none; text-align: center;
+}
+.button:hover { background: #0e1a45; }
+.button.second { background: none; color: var(--navy); }
+.button.second:hover { background: var(--sun-soft); }
+
+/* First screen */
+.hero { background: var(--sun); color: var(--navy); }
+main > .hero { margin-top: -1px; } /* no hairline under the header at odd zoom levels */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+.brand { font-family: var(--head); font-size: 1.375rem; font-weight: 600; text-decoration: none; }
+.top nav { display: flex; gap: 1.75rem; }
+.top nav a { padding-block: .4rem; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.opening {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 2rem 4rem;
+  padding-block: 2rem 4rem;
+}
+.lead { max-width: 33rem; margin-top: 1.1rem; font-size: 1.25rem; }
+.from { margin-top: .75rem; font-family: var(--head); font-size: 1.375rem; font-weight: 500; }
+.from strong { font-size: 2rem; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.75rem; }
+.actions a:not(.button) { padding-block: .6rem; }
+
+/* The coach on a race bib, with the four pin holes */
+.bib {
+  justify-self: center; width: min(100%, 18rem); padding: 1.9rem 1.1rem .9rem; border-radius: 14px;
+  background:
+    radial-gradient(circle, var(--sun) 5px, transparent 5.5px) 12px 8px / 16px 16px no-repeat,
+    radial-gradient(circle, var(--sun) 5px, transparent 5.5px) calc(100% - 12px) 8px / 16px 16px no-repeat,
+    radial-gradient(circle, var(--sun) 5px, transparent 5.5px) 12px calc(100% - 8px) / 16px 16px no-repeat,
+    radial-gradient(circle, var(--sun) 5px, transparent 5.5px) calc(100% - 12px) calc(100% - 8px) / 16px 16px no-repeat,
+    var(--paper);
+  transform: rotate(2deg);
+}
+.bib img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.bib figcaption { display: flex; align-items: baseline; justify-content: center; gap: .6rem; font-family: var(--head); font-size: 1.25rem; }
+.bib strong { font-size: 3.25rem; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+
+/* Sections */
+main > section { padding-block: clamp(3rem, 7vw, 5rem); }
+#offer { padding-top: 0; }
+
+/* Big tap targets instead of small round buttons */
+.choices { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.choices[hidden] { display: none; }
+.choices legend { margin-bottom: .6rem; padding: 0; }
+.choices label { position: relative; }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choices span {
+  display: flex; align-items: center; min-height: 3rem; padding: .3rem 1.2rem;
+  border: 2px solid var(--line); border-radius: 999px;
+}
+.choices input:hover + span { border-color: var(--navy); }
+.choices input:checked + span { border-color: var(--navy); background: var(--navy); color: #fff; }
+.choices input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+/* The sample week */
+.plan-choices { margin-top: 1.25rem; }
+.plan { margin-top: 1.5rem; }
+.plan[hidden] { display: none; }
+.plan h3 { margin-bottom: .75rem; }
+.plan-choices:not([hidden]) ~ .plan h3 { display: none; } /* the choice above already says it */
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
+.days li { min-height: 10.5rem; padding: .9rem .8rem; border-radius: 12px; background: #f1f3f9; color: var(--muted); line-height: 1.5; }
+.days b { display: block; margin-bottom: .6rem; font-family: var(--head); font-weight: 500; }
+.days i { display: block; font-style: normal; font-weight: 600; }
+.days .easy { background: var(--sun-soft); color: var(--ink); }
+.days .main { background: var(--sun); color: var(--navy); }
+.plan + .small, .plan ~ .small { margin-top: 1rem; }
+
+/* What you get */
+.offer { margin-top: 1rem; }
+.offer div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: .1rem 2rem; padding-block: 1.25rem; border-top: 2px solid var(--line); }
+.offer dt { font-size: 1.375rem; }
+.price {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding: 1rem 1.5rem; border-radius: 14px;
+  background: var(--sun); color: var(--navy); font-family: var(--head); font-size: 1.375rem; font-weight: 500;
+}
+.price strong { font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 600; line-height: 1.4; }
+
+/* The coach */
+.coach { background: var(--navy); color: #fff; }
+.coach p { max-width: 38rem; margin-top: .75rem; }
+.bests { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.25rem 4rem; margin-top: 2rem; }
+.bests dt { color: #c9d1ec; }
+.bests dd { font-family: var(--head); font-size: clamp(2.25rem, 5.5vw, 3.75rem); font-weight: 600; line-height: 1.25; color: var(--sun); font-variant-numeric: tabular-nums; }
+
+/* Write to the coach */
+.intro { max-width: 38rem; margin-top: .5rem; }
+.ask { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 4rem; margin-top: 2rem; }
+.ask[hidden] { display: none; }
+.ask fieldset + fieldset { margin-top: 1.75rem; }
+.message { display: grid; gap: .75rem; align-content: start; }
+.message label { font-family: var(--head); font-weight: 500; }
+.message textarea {
+  width: 100%; padding: 1rem 1.1rem; border: 2px solid var(--line); border-radius: 14px; resize: vertical;
+  background: #f7f8fc; color: inherit; font: inherit; line-height: 1.7;
+}
+.line-id { text-align: center; }
+.line-id b { color: var(--ink); user-select: all; }
+.copied { min-height: 1.75em; font-weight: 600; }
+#contact > .small { margin-top: 1.5rem; }
+
+footer { padding-block: 1.5rem 2rem; border-top: 2px solid var(--line); }
+.bar { display: none; }
+
+@media (max-width: 60rem) {
+  /* seven narrow columns stop being readable: one row a day */
+  .days { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .days li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: baseline; min-height: 0; padding: .7rem 1rem; }
+  .days b { margin: 0; }
+  .days i { display: inline-block; }
+}
+
+@media (max-width: 48rem) {
+  body:has(.bar:not(.away)) { padding-bottom: 5rem; } /* room for the bar */
+  .top nav { display: none; }
+  .opening { grid-template-columns: minmax(0, 1fr); padding-block: .75rem 3rem; }
+  .bib { width: min(78%, 17rem); }
+  .offer div { grid-template-columns: minmax(0, 1fr); }
+  .bests { grid-template-columns: repeat(2, auto); gap: 1rem 2.5rem; }
+  .ask { grid-template-columns: minmax(0, 1fr); }
+
+  /* Always one tap away from writing to the coach */
+  .bar {
+    display: block; position: fixed; inset: auto 0 0; z-index: 2;
+    padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--line);
+  }
+  .bar .button { width: 100%; }
+  .bar.away { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
