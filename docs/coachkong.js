@@ -1,6 +1,6 @@
 // Coach Kong: draws the sample weeks, opens the award photos, writes the visitor's
-// first message, and copies the account number and the LINE ID.
-// Nothing is stored or sent. Without this script all weeks and plain contact links show.
+// first message, copies the account number and the LINE ID, and sends the sign-up form.
+// Nothing else is stored or sent. Without this script all weeks and plain contact links show.
 (function () {
   // --- Sample week ---
   // The page lists every session of each goal. The visitor's choices decide which ones
@@ -267,6 +267,119 @@
   const find = (selector) => document.querySelector(selector);
   copyButton(find(".copy-account"), find(".number"), find(".account-copied"), "เลขบัญชี");
   copyButton(find(".copy-line"), find(".line-id"), find(".line-copied"), "ไอดีไลน์");
+
+  // --- Popups: sign-up form and terms ---
+  // The form goes to the coach's own Google Sheet (signup-sheet/Code.gs), and nowhere else.
+  const signupBox = document.querySelector(".signup-box");
+  const termsBox = document.querySelector(".terms-box");
+  const entry = signupBox.querySelector("form");
+  const signedUp = signupBox.querySelector(".signed-up");
+  const send = entry.querySelector(".send");
+  const sent = entry.querySelector(".sent");
+  const sendTo = entry.dataset.sendTo;
+  let entryId = "";
+
+  for (const box of [signupBox, termsBox]) {
+    for (const button of box.querySelectorAll(".close")) button.addEventListener("click", () => box.close());
+  }
+  for (const link of document.querySelectorAll('a[href="#terms"]')) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      termsBox.showModal();
+      termsBox.scrollTop = 0;
+    });
+  }
+  if (location.hash === "#terms") termsBox.showModal(); // so the terms can be sent as a link
+
+  // What is wrong with an answer, if anything. The sheet checks the same things again.
+  const field = (name) => entry.elements[name];
+  const phoneFrom = (text) => text.replace(/[\s().-]/g, "");
+  const checks = {
+    first: () => field("first").value.trim() ? "" : "ใส่ชื่อของคุณ",
+    last: () => field("last").value.trim() ? "" : "ใส่นามสกุลของคุณ",
+    phone: () => /^(0\d{8,9}|\+\d{9,14})$/.test(phoneFrom(field("phone").value)) ? "" : "ใส่เบอร์โทร 9 ถึง 10 หลัก ขึ้นต้นด้วย 0",
+    age: () => /^[1-9]\d$/.test(field("age").value.trim()) ? "" : "ใส่อายุ 10 ถึง 99 ปี",
+    healthOk: () => !field("health").value.trim() || field("healthOk").checked ? "" : "ติ๊กยินยอม หรือลบข้อความเรื่องสุขภาพออก",
+    guardianOk: () => !isYoung() || field("guardianOk").checked ? "" : "ต้องให้ผู้ปกครองยินยอมก่อนสมัคร",
+    terms: () => field("terms").checked ? "" : "อ่านและติ๊กยอมรับก่อนส่งใบสมัคร",
+  };
+  function isYoung() {
+    return !checks.age() && Number(field("age").value) < 20;
+  }
+  function showWrong(name) {
+    const input = field(name), problem = checks[name]();
+    const place = input.closest("p");
+    let note = place.querySelector(".wrong");
+    if (problem && !note) {
+      note = document.createElement("span");
+      note.className = "wrong";
+      note.id = `wrong-${name}`;
+      place.append(note);
+      input.setAttribute("aria-describedby", note.id);
+    }
+    if (note) note.textContent = problem;
+    if (problem) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    return problem;
+  }
+  entry.addEventListener("input", function ({ target }) {
+    entry.querySelector('[data-when="health"]').hidden = !field("health").value.trim();
+    entry.querySelector('[data-when="young"]').hidden = !isYoung();
+    if (target.hasAttribute("aria-invalid")) showWrong(target.name); // clears the note once it is right
+  });
+
+  function openSignup() {
+    if (!signedUp.hidden) { // signed up before on this visit: start a clean form
+      signedUp.hidden = true;
+      entry.hidden = false;
+    }
+    if (!entryId) { // a new form starts with what the visitor has already chosen on the page
+      for (const [name, value] of new FormData(form)) if (field(name)) field(name).value = value;
+      entryId = crypto.randomUUID(); // lets the sheet tell a second try from a second person
+    }
+    signupBox.showModal();
+    signupBox.scrollTop = 0;
+  }
+
+  entry.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (send.disabled) return;
+    sent.textContent = "";
+    const wrong = Object.keys(checks).filter(showWrong);
+    if (wrong.length) { field(wrong[0]).focus(); return; }
+
+    const value = (name) => field(name).value.trim();
+    const answers = {
+      id: entryId, first: value("first"), last: value("last"), phone: phoneFrom(value("phone")), age: Number(value("age")),
+      line: value("line"), goal: value("goal"), now: value("now"), days: value("days"),
+      health: value("health"), healthOk: Boolean(value("health")) && field("healthOk").checked,
+      guardianOk: isYoung() && field("guardianOk").checked, terms: termsBox.dataset.version, website: value("website"),
+    };
+    send.disabled = true;
+    send.textContent = "กำลังส่ง";
+    try {
+      // Sent as plain text: Google's script cannot answer the extra question browsers ask before sending JSON
+      const response = await fetch(sendTo, { method: "POST", body: JSON.stringify(answers), signal: AbortSignal.timeout?.(30000) });
+      if (!(await response.json()).ok) throw new Error("not saved");
+      entry.reset();
+      entry.dispatchEvent(new Event("input"));
+      entryId = "";
+      entry.hidden = true;
+      signedUp.hidden = false;
+      signupBox.scrollTop = 0;
+      signedUp.querySelector("h2").focus();
+    } catch {
+      sent.textContent = "ส่งไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ ลองกดส่งอีกครั้ง หรือทักโค้ชทาง LINE ts.kongza";
+    }
+    send.disabled = false;
+    send.textContent = "ส่งใบสมัคร";
+  });
+
+  if (sendTo && signupBox.showModal) {
+    document.documentElement.classList.add("can-sign-up");
+    for (const button of document.querySelectorAll(".signup")) button.addEventListener("click", openSignup);
+    for (const link of document.querySelectorAll(".beside-signup")) link.classList.add("second");
+  }
 
   // --- The button in the header (or the bar on phones) steps aside while another way to ask is on screen ---
   const onScreen = new Set();
