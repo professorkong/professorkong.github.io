@@ -205,6 +205,11 @@ a:hover { text-decoration-thickness: 2px; }
 .results th { width: 5.5rem; }
 .results td:last-child:not(.time) { padding-right: 0; text-align: right; color: var(--muted); }
 
+.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.awards img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: .75rem; }
+.awards p { margin-top: .15rem; }
+.awards .when { color: var(--muted); }
+
 .entries > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .25rem 1.5rem; }
 .entries > li + li { margin-top: 1rem; }
 .entries time { color: var(--muted); }
@@ -250,6 +255,7 @@ a:hover { text-decoration-thickness: 2px; }
   .pairs dd + dt { margin-top: .75rem; }
   .results .time { font-size: 1.6rem; }
   .runner { width: 10px; height: 10px; }
+  .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
   .pace-readout { order: 3; width: 100%; }
 }
 
