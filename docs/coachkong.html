@@ -53,8 +53,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
   <!-- Browsers keep files for 10 minutes: raise v when a file changes -->
-  <link rel="stylesheet" href="coachkong.css?v=13">
-  <script src="coachkong.js?v=9" defer></script>
+  <link rel="stylesheet" href="coachkong.css?v=14">
+  <script src="coachkong.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">ข้ามไปที่เนื้อหา</a>
@@ -688,9 +688,7 @@
         <p class="field whole"><label for="su-health">โรคประจำตัวหรืออาการบาดเจ็บ <span>ไม่ใส่ก็ได้</span></label><textarea id="su-health" name="health" rows="2" maxlength="500"></textarea></p>
         <p class="trap" aria-hidden="true"><label for="su-website">ไม่ต้องกรอกช่องนี้</label><input id="su-website" name="website" tabindex="-1" autocomplete="off"></p>
       </div>
-      <p class="check" data-when="health" hidden><label><input type="checkbox" name="healthOk"> <span>ฉันยินยอมให้โค้ชเก็บและใช้ข้อมูลสุขภาพที่เขียนไว้ เพื่อจัดตารางซ้อมให้ปลอดภัยเท่านั้น</span></label></p>
-      <p class="check" data-when="young" hidden><label><input type="checkbox" name="guardianOk"> <span>ผู้ปกครองรับรู้และยินยอมให้สมัครแล้ว <small>สำหรับคนอายุต่ำกว่า 20 ปี</small></span></label></p>
-      <p class="check"><label><input type="checkbox" name="terms" required> <span>ฉันได้อ่านและยอมรับ <a href="#terms">ข้อกำหนดและเงื่อนไข (Terms &amp; Conditions)</a> และรับทราบการใช้ข้อมูลส่วนตัวแล้ว</span></label></p>
+      <p class="check"><label><input type="checkbox" name="terms" required> <span>ฉันได้อ่านและยอมรับ <a href="#terms">ข้อกำหนดและเงื่อนไข (Terms &amp; Conditions)</a> และยินยอมให้ใช้ข้อมูลส่วนตัวและข้อมูลสุขภาพที่กรอกตามเงื่อนไขนี้ <small>ถ้าอายุต่ำกว่า 20 ปี ผู้ปกครองรับรู้และยินยอมแล้ว</small></span></label></p>
       <button class="button send" type="submit">ส่งใบสมัคร</button>
       <p class="sent" role="status"></p>
     </form>
@@ -720,14 +718,14 @@
       <li><b>ถ้าโค้ชสอนไม่ได้</b> โค้ชจะขยายวันเรียนให้เท่ากับจำนวนวันที่สอนไม่ได้</li>
       <li><b>ถ้าคุณป่วยหรือซ้อมไม่ครบ</b> แจ้งโค้ชในแชต โค้ชจะดูให้เป็นรายกรณี</li>
       <li><b>ความปลอดภัย</b> คำแนะนำของโค้ชใช้แทนคำแนะนำของแพทย์ไม่ได้ ถ้ามีโรคประจำตัวหรือกำลังบาดเจ็บ ควรปรึกษาแพทย์ก่อน และหยุดซ้อมทันทีเมื่อมีอาการผิดปกติ</li>
-      <li><b>ผู้สมัครอายุต่ำกว่า 20 ปี</b> ต้องให้ผู้ปกครองรับรู้และยินยอมก่อนสมัคร</li>
+      <li><b>ผู้สมัครอายุต่ำกว่า 20 ปี</b> ต้องให้ผู้ปกครองรับรู้และยินยอมก่อนสมัคร การติ๊กยอมรับในใบสมัครถือเป็นการยืนยันว่าผู้ปกครองยินยอมแล้ว</li>
     </ol>
     <p>เงื่อนไขนี้ไม่ตัดสิทธิที่คุณมีตามกฎหมายคุ้มครองผู้บริโภค</p>
 
     <h3>ข้อมูลส่วนตัวของคุณ</h3>
     <ol>
       <li><b>ข้อมูลที่เก็บ</b> ชื่อ นามสกุล อายุ เบอร์โทร LINE ID (ถ้าให้ไว้) เป้าหมาย ระดับการวิ่ง จำนวนวันที่ซ้อมได้ วันเวลาที่สมัคร การยอมรับเงื่อนไขนี้ และถ้าเรียนต่อ จะบันทึกวันที่โอน จำนวนเงิน และช่วงวันที่เรียน</li>
-      <li><b>ข้อมูลสุขภาพ</b> เก็บเฉพาะเมื่อคุณเขียนมาและติ๊กยินยอมแยกไว้ ใช้จัดตารางให้ปลอดภัยเท่านั้น ไม่ให้ข้อมูลนี้ก็สมัครได้ และถอนความยินยอมได้ทุกเมื่อ</li>
+      <li><b>ข้อมูลสุขภาพ</b> เก็บเฉพาะเมื่อคุณเขียนมาในใบสมัคร การติ๊กยอมรับถือเป็นการยินยอมให้โค้ชเก็บและใช้ข้อมูลนี้จัดตารางให้ปลอดภัยเท่านั้น เว้นว่างไว้ก็สมัครได้ และถอนความยินยอมได้ทุกเมื่อ</li>
       <li><b>ใช้เพื่ออะไร</b> ติดต่อคุณ จัดตาราง ดูแลการเรียน บันทึกการชำระเงิน และเช็กสิทธิ์ทดลองเรียน ซึ่งจำเป็นต่อการให้บริการที่คุณสมัคร ไม่ขายและไม่นำไปทำโฆษณา</li>
       <li><b>เก็บที่ไหน</b> Google Sheets ในบัญชี Google ของโค้ช มีแค่โค้ชที่เปิดดู Google เป็นผู้ดูแลระบบ และอาจเก็บข้อมูลไว้บนเซิร์ฟเวอร์ในต่างประเทศ</li>
       <li><b>เก็บนานแค่ไหน</b> ตลอดเวลาที่เรียน และอีก 1 ปีหลังเลิกเรียน แล้วจึงลบ ถ้าสมัครแล้วไม่ได้เรียน จะลบเมื่อครบ 1 ปีนับจากวันสมัคร</li>

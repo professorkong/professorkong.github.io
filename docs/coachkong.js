@@ -299,13 +299,8 @@
     last: () => field("last").value.trim() ? "" : "ใส่นามสกุลของคุณ",
     phone: () => /^(0\d{8,9}|\+\d{9,14})$/.test(phoneFrom(field("phone").value)) ? "" : "ใส่เบอร์โทร 9 ถึง 10 หลัก ขึ้นต้นด้วย 0",
     age: () => /^[1-9]\d$/.test(field("age").value.trim()) ? "" : "ใส่อายุ 10 ถึง 99 ปี",
-    healthOk: () => !field("health").value.trim() || field("healthOk").checked ? "" : "ติ๊กยินยอม หรือลบข้อความเรื่องสุขภาพออก",
-    guardianOk: () => !isYoung() || field("guardianOk").checked ? "" : "ต้องให้ผู้ปกครองยินยอมก่อนสมัคร",
     terms: () => field("terms").checked ? "" : "อ่านและติ๊กยอมรับก่อนส่งใบสมัคร",
   };
-  function isYoung() {
-    return !checks.age() && Number(field("age").value) < 20;
-  }
   function showWrong(name) {
     const input = field(name), problem = checks[name]();
     const place = input.closest("p");
@@ -323,8 +318,6 @@
     return problem;
   }
   entry.addEventListener("input", function ({ target }) {
-    entry.querySelector('[data-when="health"]').hidden = !field("health").value.trim();
-    entry.querySelector('[data-when="young"]').hidden = !isYoung();
     if (target.hasAttribute("aria-invalid")) showWrong(target.name); // clears the note once it is right
   });
 
@@ -352,8 +345,8 @@
     const answers = {
       id: entryId, first: value("first"), last: value("last"), phone: phoneFrom(value("phone")), age: Number(value("age")),
       line: value("line"), goal: value("goal"), now: value("now"), days: value("days"),
-      health: value("health"), healthOk: Boolean(value("health")) && field("healthOk").checked,
-      guardianOk: isYoung() && field("guardianOk").checked, terms: termsBox.dataset.version, website: value("website"),
+      // The one tick box also covers the health notes and, under 20, the guardian: its label says so
+      health: value("health"), healthOk: Boolean(value("health")), guardianOk: Number(value("age")) < 20, terms: termsBox.dataset.version, website: value("website"),
     };
     send.disabled = true;
     send.textContent = "กำลังส่ง";
@@ -362,7 +355,6 @@
       const response = await fetch(sendTo, { method: "POST", body: JSON.stringify(answers), signal: AbortSignal.timeout?.(30000) });
       if (!(await response.json()).ok) throw new Error("not saved");
       entry.reset();
-      entry.dispatchEvent(new Event("input"));
       entryId = "";
       entry.hidden = true;
       signedUp.hidden = false;
