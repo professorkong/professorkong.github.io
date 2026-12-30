@@ -1,7 +1,7 @@
 // Awards page: the photos drift to the right in an endless loop, and open larger on click.
 // Without this script the photos are a plain strip that scrolls sideways.
 (function () {
-  const SPEED = 60; // px per second, one whole pixel per frame on a 60 Hz screen
+  const SECONDS_PER_PHOTO = 5;
   const strip = document.querySelector(".strip");
   const list = document.querySelector(".awards");
   const toggle = document.querySelector(".strip-toggle");
@@ -40,11 +40,12 @@
   function frame(now) {
     const passed = Math.min(now - last, 100) / 1000;
     last = now;
+    const speed = setWidth() / cards.length / SECONDS_PER_PHOTO; // px per second
     const focused = strip.querySelector(":focus-visible"); // someone is tabbing through the photos
     if (focused || now < waitUntil) {
       position = strip.scrollLeft;
     } else {
-      const move = running && !viewer.open ? SPEED * passed : 0;
+      const move = running && !viewer.open ? speed * passed : 0;
       const next = wrap((move ? position : strip.scrollLeft) - move);
       if (next !== position) strip.scrollLeft = next;
       position = next;

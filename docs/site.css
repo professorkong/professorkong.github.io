@@ -131,18 +131,20 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .button:hover { text-decoration: underline; }
 
-/* The runner on the inside lane, and the controls for its pace (run.js) */
-.runner {
-  position: absolute; top: 0; left: 0;
+/* The dots on the track, and the controls for their pace (run.js) */
+.runner, .pace-readout::before, .guest-readout::before {
   width: 13px; height: 13px; border-radius: 50%;
   background: #ffd23f; box-shadow: 0 0 0 2px #10255f;
-  pointer-events: none;
 }
+.runner { position: absolute; top: 0; left: 0; pointer-events: none; }
+.runner.you, .guest-readout::before { background: #ff94c2; }
+.pace-readout::before, .guest-readout::before { content: ""; display: inline-block; margin: 0 .6rem 0 2px; vertical-align: -1px; }
+.guest-readout:empty::before, .guest-readout.wrong::before { display: none; }
 .pace { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1rem .25rem; }
 .pace[hidden] { display: none; }
 .pace-choices { display: flex; }
 .pace button {
-  padding: .4rem .8rem; border: 1px solid var(--rule); border-radius: 6px;
+  min-height: 2.5rem; padding: .4rem .8rem; border: 1px solid var(--rule); border-radius: 6px;
   background: none; color: inherit; font: inherit; font-size: .9375rem; cursor: pointer;
 }
 .pace button:hover { border-color: currentColor; }
@@ -153,6 +155,16 @@ a:hover { text-decoration-thickness: 2px; }
 .pace-choices button[aria-pressed="true"] { background: var(--track); border-color: var(--track); color: #fff; font-weight: 650; }
 .pace-readout { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pace-toggle { min-width: 4.5rem; margin-left: auto; }
+.guest { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; width: 100%; }
+.guest label { display: flex; align-items: center; gap: .4rem; }
+.guest input {
+  width: 3.25rem; min-height: 2.5rem; padding: .3rem; border: 1px solid var(--muted); border-radius: 6px;
+  background: none; color: inherit; font: inherit; text-align: center; font-variant-numeric: tabular-nums;
+}
+.guest input[aria-invalid="true"] { outline: 2px solid currentColor; }
+.guest button { background: var(--track); border-color: var(--track); color: #fff; font-weight: 650; }
+.guest-readout { color: var(--muted); font-variant-numeric: tabular-nums; }
+.guest-readout.wrong { color: var(--ink); font-weight: 650; }
 
 /* A straight piece of the same track for the inner pages */
 .straight {
