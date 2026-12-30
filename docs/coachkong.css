@@ -94,7 +94,7 @@ a { color: var(--sky); text-underline-offset: .25em; }
 
 /* Sections */
 main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-#offer, #reviews, #contact { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
+#offer, #coach, #reviews, #contact { background: var(--deep); } /* every other block has its own shade, so it is clear where one ends */
 .intro { max-width: 40rem; margin-top: .5rem; color: var(--muted); }
 
 /* Big tap targets instead of small round buttons */
@@ -166,17 +166,17 @@ main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .steps b { display: block; color: var(--text); font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
 .steps a { display: block; width: fit-content; padding-block: .4rem; }
 
-/* The coach: the one full block of blue */
-.coach { background: #1d4fd7; color: #fff; }
+/* The coach */
 .story, .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .5rem 4rem; }
 .story { margin-top: 1.5rem; }
 .story h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-.story p + p { margin-top: .9rem; }
+.story p { color: #d5def5; line-height: 1.8; } /* a step softer than white, for longer reading */
+.story p + p { margin-top: 1rem; }
 .now { margin-top: 2.75rem; font-size: 1.375rem; }
 .bests { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.25rem 2rem; margin-top: 1rem; }
-.bests dt { color: #dbe6ff; }
-.bests dd { font-family: var(--head); font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.study { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / .35); }
+.bests dt { color: var(--muted); }
+.bests dd { color: var(--sky); font-family: var(--head); font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.study { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--edge); }
 .study h3 { font-size: 1.375rem; }
 .study li + li { margin-top: 1rem; }
 .study b { display: block; font-family: var(--head); font-size: 1.1875rem; font-weight: 600; }
@@ -325,7 +325,7 @@ footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html.settled { scroll-behavior: smooth; }
   .skyline i, .graph i { animation: rise .6s cubic-bezier(.2, .8, .3, 1) backwards; } /* on load, and when a week is shown */
   @keyframes rise { from { transform: scaleY(0); } }
 }

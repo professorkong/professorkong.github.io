@@ -169,4 +169,19 @@
     document.body.classList.toggle("asking", onScreen.size > 0);
   });
   for (const target of document.querySelectorAll(".words .button, .want, #contact")) observer.observe(target);
+
+  // --- Links straight to a section ---
+  // Fonts and the weeks above can still change the height while the page opens, so go to
+  // the section once more when all is in place. Only after that do links glide.
+  let moved = false;
+  for (const kind of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    addEventListener(kind, () => { moved = true; }, { once: true, passive: true });
+  }
+  addEventListener("load", async function () {
+    await document.fonts.ready;
+    const target = document.getElementById(location.hash.slice(1));
+    const opened = performance.getEntriesByType("navigation")[0]?.type === "navigate";
+    if (target && opened && !moved) target.scrollIntoView();
+    document.documentElement.classList.add("settled");
+  });
 })();
