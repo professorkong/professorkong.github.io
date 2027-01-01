@@ -190,8 +190,18 @@ a:hover { text-decoration-thickness: 2px; }
 .jobs .detail { grid-column: 1 / -1; max-width: 42rem; }
 .jobs .detail > * + * { margin-top: .5rem; }
 
-.names { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; }
-.names li { font-size: 1.1875rem; font-stretch: 112%; font-weight: 650; }
+.names { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+.names li { font-weight: 650; }
+.names .logo { height: 2.75rem; margin-bottom: .6rem; }
+
+/* Company logos. AIS and ttb have one version for each theme. */
+.logo { display: flex; align-items: center; }
+.logo img { display: block; max-width: 100%; height: auto; }
+.logo .rounded { border-radius: 6px; }
+:root[data-theme="dark"] .on-light, :root:not([data-theme="dark"]) .on-dark { display: none; }
+.with-logos > li { grid-template-columns: 6.5rem minmax(0, 1fr) auto; column-gap: 2rem; }
+.with-logos .logo { align-self: start; grid-row: 1 / span 2; min-height: 2.5rem; }
+.with-logos .detail { grid-column: 2 / -1; }
 
 .projects { margin-top: .5rem; }
 .projects li { padding-left: 1.1rem; border-left: 3px solid var(--track); }
@@ -280,6 +290,10 @@ a.frame { cursor: zoom-in; }
 .foot a { padding-block: .35rem; }
 .foot img { display: block; }
 
+@media (max-width: 64rem) {
+  .names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 56rem) {
   :root { --photo: 16rem; --bend: 10rem; }
   .track::before { right: 0; border-radius: 0 var(--bend) var(--bend) 0; }
@@ -304,6 +318,9 @@ a.frame { cursor: zoom-in; }
   .top nav { order: 3; width: 100%; gap: clamp(.65rem, 5vw - .35rem, 1.25rem); }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .jobs .when { grid-row: 2; }
+  .with-logos .logo { grid-row: auto; margin-bottom: .5rem; }
+  .with-logos .when { grid-row: 3; }
+  .with-logos .detail { grid-column: 1 / -1; }
   .pairs, .entries > li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .pairs dd + dt { margin-top: .75rem; }
   .results .time { font-size: 1.6rem; }
@@ -322,6 +339,9 @@ a.frame { cursor: zoom-in; }
   .page-title { padding-block: 0 .5rem; }
   .section { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding-block: .9rem; }
   .jobs > li, .section h2 { break-inside: avoid; }
+  /* paper is white, whatever the theme on screen */
+  :root[data-theme] .on-dark { display: none; }
+  :root[data-theme] .on-light { display: block; }
   .jobs > li + li { margin-top: 1rem; }
   h1 { font-size: 22pt; }
   h2 { font-size: 12pt; }
