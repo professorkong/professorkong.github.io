@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,9 +12,10 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
-  <link rel="stylesheet" href="site.css?v=6">
-  <script src="site.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="site.css?v=7">
+  <script src="site.js?v=2"></script>
+  <script src="scroll.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -28,145 +29,154 @@
         <a href="articles.html">Projects</a>
         <a href="award.html">Awards</a>
       </nav>
-      <button class="theme" type="button">Light</button>
+      <button class="theme" type="button">Dark</button>
+      <a class="go" href="mailto:kongpob.on@gmail.com"><span>Email me</span><i aria-hidden="true">&rarr;</i></a>
     </div>
   </header>
 
   <main id="content">
-    <div class="straight"></div>
-    <div class="wrap">
-      <div class="page-title">
-        <h1>Kongpob Ontong</h1>
-        <p>QA Automation Engineer, B.Sc. in Information Technology<br>
-          Nonthaburi, Thailand<br>
-          <a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a></p>
-        <div class="actions no-print">
-          <a class="button" href="Kongpob-Ontong-CV.pdf" download>Download CV (PDF)</a>
-        </div>
-      </div>
+    <div class="wrap page-title">
+      <h1>Kongpob Ontong</h1>
+      <p>QA Automation Engineer, B.Sc. in Information Technology<br>
+        Nonthaburi, Thailand<br>
+        <a href="mailto:kongpob.on@gmail.com">kongpob.on@gmail.com</a></p>
+      <a class="go no-print" href="Kongpob-Ontong-CV.pdf" download><span>Download CV (PDF)</span><i aria-hidden="true">&darr;</i></a>
+    </div>
 
-      <section class="section">
-        <h2>Experience</h2>
-        <ul class="jobs with-logos">
-          <li>
+    <section class="wrap">
+      <div class="head"><h2>Experience</h2></div>
+      <ul class="stack">
+        <li class="card work">
+          <div>
             <span class="logo"><img src="logo-orange-cap.svg" alt="" width="76" height="40"></span>
             <h3>Orange Cap Innovative</h3>
-            <span class="when">Dec 2026 &ndash; Present</span>
-            <div class="detail">
-              <p>QA Automation Engineer</p>
-              <p>Test automation with Playwright, API testing with Bruno, and performance testing with k6. AI helps draft test cases and scripts and summarize results, and every draft is checked before use.</p>
-              <ul class="projects">
-                <li><a href="https://hepplus.com/">HEP+ for Chulalongkorn Hospital</a></li>
-                <li><a href="https://www.tagthai.com/">TAGTHAi</a></li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="logo"><img src="logo-gosoft.png" alt="" width="102" height="20"></span>
+            <p class="role">QA Automation Engineer</p>
+          </div>
+          <div class="more">
+            <span class="pill">Dec 2026 &ndash; Present</span>
+            <p>Test automation with Playwright, API testing with Bruno, and performance testing with k6. AI helps draft test cases and scripts and summarize results, and every draft is checked before use.</p>
+            <ul class="lines">
+              <li><a href="https://hepplus.com/">HEP+ for Chulalongkorn Hospital</a></li>
+              <li><a href="https://www.tagthai.com/">TAGTHAi</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="card work">
+          <div>
+            <span class="logo"><img src="logo-gosoft.png" alt="" width="127" height="25"></span>
             <h3>Gosoft (Thailand)</h3>
-            <span class="when">Nov 2025 &ndash; Nov 2026</span>
-            <div class="detail">
-              <p>QA Automation Engineer</p>
-              <p>Wrote automated tests for 7-Eleven's CRM system with Playwright, Selenium and Postman.</p>
-              <ul class="projects">
-                <li><a href="https://gocrm.nextssolutions.co.th/">SmartCRM for 7-Eleven</a></li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="logo"><img src="logo-ttb.png" alt="" width="80" height="40"></span>
+            <p class="role">QA Automation Engineer</p>
+          </div>
+          <div class="more">
+            <span class="pill">Nov 2025 &ndash; Nov 2026</span>
+            <p>Wrote automated tests for 7-Eleven's CRM system with Playwright, Selenium and Postman.</p>
+            <ul class="lines">
+              <li><a href="https://gocrm.nextssolutions.co.th/">SmartCRM for 7-Eleven</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="card work">
+          <div>
+            <span class="logo"><img src="logo-ttb.png" alt="" width="84" height="42"></span>
             <h3>TMBThanachart Bank (ttb)</h3>
-            <span class="when">From May 2025</span>
-            <div class="detail">
-              <p>Software Test Engineer</p>
-              <p>Tested mission-critical banking systems: test case design, system integration testing (SIT), and software quality work with cross-functional teams.</p>
-              <ul class="projects">
-                <li><a href="https://www.ttbbusinessone.com/auth/login">TTB Business One</a></li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="logo"><img class="rounded" src="logo-g-able.png" alt="" width="40" height="40"></span>
+            <p class="role">Software Test Engineer</p>
+          </div>
+          <div class="more">
+            <span class="pill">From May 2025</span>
+            <p>Tested mission-critical banking systems: test case design, system integration testing (SIT), and software quality work with cross-functional teams.</p>
+            <ul class="lines">
+              <li><a href="https://www.ttbbusinessone.com/auth/login">TTB Business One</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="card work">
+          <div>
+            <span class="logo"><img class="rounded" src="logo-g-able.png" alt="" width="42" height="42"></span>
             <h3>G-Able</h3>
-            <span class="when">Jul 2024 &ndash; Dec 2024</span>
-            <div class="detail">
-              <p>Software Tester, internship</p>
-              <p>Tested enterprise features and system integration for AIS systems.</p>
-              <ul class="projects">
-                <li>TFEM Program for AIS</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </section>
+            <p class="role">Software Tester, internship</p>
+          </div>
+          <div class="more">
+            <span class="pill">Jul 2024 &ndash; Dec 2024</span>
+            <p>Tested enterprise features and system integration for AIS systems.</p>
+            <ul class="lines">
+              <li>TFEM Program for AIS</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-      <section class="section">
-        <h2>Skills</h2>
-        <dl class="pairs">
-          <dt>Test automation</dt><dd>Playwright &middot; Selenium &middot; Robot Framework</dd>
-          <dt>Mobile testing</dt><dd>iOS &middot; Android</dd>
-          <dt>API testing</dt><dd>Postman &middot; Bruno &middot; REST API</dd>
-          <dt>Performance</dt><dd>Apache JMeter &middot; k6</dd>
-          <dt>Programming</dt><dd>TypeScript &middot; JavaScript &middot; Python &middot; SQL</dd>
-          <dt>CI and tools</dt><dd>GitHub Actions &middot; Docker</dd>
-          <dt>Testing</dt><dd>Test case design &middot; Manual testing &middot; System integration testing &middot; User acceptance testing &middot; Regression testing &middot; Usability testing</dd>
-          <dt>Process</dt><dd>Agile &middot; SDLC &middot; Requirements gathering &middot; Stakeholder communication</dd>
-          <dt>AI</dt><dd>LLM evaluation &middot; Prompt engineering &middot; Model validation and evaluation &middot; Image processing &middot; Deep learning</dd>
-        </dl>
-      </section>
+    <section class="wrap block">
+      <div class="head"><h2>Skills</h2></div>
+      <ul class="skills">
+        <li class="card blue"><h3>Test automation</h3><ul class="tags"><li>Playwright</li><li>Selenium</li><li>Robot Framework</li></ul></li>
+        <li class="card"><h3>API testing</h3><ul class="tags"><li>Postman</li><li>Bruno</li><li>REST API</li></ul></li>
+        <li class="card"><h3>Performance</h3><ul class="tags"><li>Apache JMeter</li><li>k6</li></ul></li>
+        <li class="card"><h3>Testing</h3><ul class="tags"><li>Test case design</li><li>Manual testing</li><li>System integration testing</li><li>User acceptance testing</li><li>Regression testing</li><li>Usability testing</li></ul></li>
+        <li class="card blue"><h3>AI</h3><ul class="tags"><li>LLM evaluation</li><li>Prompt engineering</li><li>Model validation and evaluation</li><li>Image processing</li><li>Deep learning</li></ul></li>
+        <li class="card"><h3>Process</h3><ul class="tags"><li>Agile</li><li>SDLC</li><li>Requirements gathering</li><li>Stakeholder communication</li></ul></li>
+        <li class="card"><h3>Programming</h3><ul class="tags"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li></ul></li>
+        <li class="card"><h3>Mobile testing</h3><ul class="tags"><li>iOS</li><li>Android</li></ul></li>
+        <li class="card blue"><h3>CI and tools</h3><ul class="tags"><li>GitHub Actions</li><li>Docker</li></ul></li>
+      </ul>
+    </section>
 
-      <section class="section">
-        <h2>Strengths</h2>
-        <ul class="bullets prose">
-          <li>Service-minded, punctual, detail-oriented, enthusiastic, adaptable, and good at teamwork.</li>
-          <li>Strong communication, analytical, problem-solving, time management, and interpersonal skills.</li>
-          <li>Able to work under pressure and achieve assigned goals with high responsibility.</li>
-        </ul>
-      </section>
-
-      <section class="section">
-        <h2>Education</h2>
-        <div class="prose">
-          <h3>King Mongkut's Institute of Technology Ladkrabang (KMITL)</h3>
-          <p>Bachelor of Science in Information Technology, Class of 19. GPA: 3.xx</p>
+    <div class="wrap block">
+      <div class="duo">
+        <section class="card">
+          <h2>Education</h2>
+          <h3 class="small">King Mongkut's Institute of Technology Ladkrabang (KMITL)</h3>
+          <p>Bachelor of Science in Information Technology, Class of 19. GPA:&nbsp;3.xx</p>
           <p>Member of the KMITL Athletics Sport Club</p>
           <p>Senior project: a website that uses AI to generate 3D models from 2D images, for graphics and modeling. <a href="https://poligon-mkk.vercel.app/">Open the project</a></p>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2>Running bests</h2>
-        <table class="results">
-          <tbody>
-            <tr><th scope="row">5K</th><td class="time">18:57</td></tr>
-            <tr><th scope="row">10K</th><td class="time">38:50</td></tr>
-            <tr><th scope="row">21K</th><td class="time">1:28:54</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="section">
-        <h2>Running awards</h2>
-        <dl class="pairs">
-          <dt>1st overall</dt><dd>SJC Run 3, 10.5 km, January 2026<br>Dan Chang Trail, 10 km, 2026<br>Mater Dei Run, 10 km</dd>
-          <dt>2nd overall</dt><dd>21st CGD Mini Marathon, December 2024<br>Good Guy Run, 5 km, 2024</dd>
-          <dt>2nd in age group</dt><dd>Run for Relife, men 16&ndash;39 (3rd overall), May 2025</dd>
-          <dt>3rd in age group</dt><dd>Yothin Family Run, 10 km, 2025<br>KMUTNB Walk Run, August 2024<br>Chomtrirun, 5 km, 2024</dd>
-          <dt>4th place</dt><dd>10K</dd>
-        </dl>
-      </section>
+        </section>
+        <section class="card">
+          <h2>Strengths</h2>
+          <ul class="dashes">
+            <li>Service-minded, punctual, detail-oriented, enthusiastic, adaptable, and good at teamwork.</li>
+            <li>Strong communication, analytical, problem-solving, time management, and interpersonal skills.</li>
+            <li>Able to work under pressure and achieve assigned goals with high responsibility.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2>Running bests</h2>
+          <table class="results">
+            <tbody>
+              <tr><th scope="row">5K</th><td class="time">18:57</td></tr>
+              <tr><th scope="row">10K</th><td class="time">38:50</td></tr>
+              <tr><th scope="row">21K</th><td class="time">1:28:54</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="card">
+          <h2>Running awards</h2>
+          <dl class="pairs">
+            <dt>1st overall</dt><dd>SJC Run 3, 10.5 km, January 2026<br>Dan Chang Trail, 10 km, 2026<br>Mater Dei Run, 10 km</dd>
+            <dt>2nd overall</dt><dd>21st CGD Mini Marathon, December 2024<br>Good Guy Run, 5 km, 2024</dd>
+            <dt>2nd in age group</dt><dd>Run for Relife, men 16&ndash;39 (3rd overall), May&nbsp;2025</dd>
+            <dt>3rd in age group</dt><dd>Yothin Family Run, 10 km, 2025<br>KMUTNB Walk Run, August 2024<br>Chomtrirun, 5 km, 2024</dd>
+            <dt>4th place</dt><dd>10K</dd>
+          </dl>
+        </section>
+      </div>
     </div>
   </main>
 
-  <footer class="foot">
+  <footer class="end">
     <div class="wrap">
-      <p>&copy; 2025&ndash;2026 Kongpob Ontong</p>
-      <a href="mailto:kongpob.on@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/kongpobbbbbb/">LinkedIn</a>
-      <a href="https://github.com/professorkong">GitHub</a>
-      <a href="https://facebook.com/kkongpobb/">Facebook</a>
-      <a href="https://instagram.com/1404_k/">Instagram</a>
-      <a href="https://webring.wonderful.software/#/.com"><img src="webring.svg" alt="Webring" width="28" height="28"></a>
+      <h2>Have something that needs testing?</h2>
+      <a class="go light" href="mailto:kongpob.on@gmail.com"><span>kongpob.on@gmail.com</span><i aria-hidden="true">&rarr;</i></a>
+      <nav class="tiles" aria-label="Footer">
+        <a href="index.html">Home</a><a href="articles.html">Projects</a><a href="news.html">News</a><a href="award.html">Awards</a>
+      </nav>
+      <div class="base">
+        <p>&copy; 2027 Kongpob Ontong</p>
+        <a href="https://www.linkedin.com/in/kongpobbbbbb/">LinkedIn</a>
+        <a href="https://github.com/professorkong">GitHub</a>
+        <a href="https://facebook.com/kkongpobb/">Facebook</a>
+        <a href="https://instagram.com/1404_k/">Instagram</a>
+        <a href="https://webring.wonderful.software/#/.com"><img src="webring.svg" alt="Webring" width="28" height="28"></a>
+      </div>
     </div>
   </footer>
 </body>

@@ -89,13 +89,19 @@
     choices.append(button);
   }
 
+  let inView = true;
   function setRunning(on) {
     for (const run of [myRun, guestRun]) {
-      if (run && on) run.play();
+      if (run && on && inView) run.play();
       else if (run) run.pause();
     }
     toggle.textContent = on ? "Pause" : "Run";
   }
+  // The dots rest while the track is off screen, so they never slow down scrolling.
+  new IntersectionObserver(function (entries) {
+    inView = entries.at(-1).isIntersecting;
+    setRunning(toggle.textContent === "Pause");
+  }).observe(track);
   toggle.addEventListener("click", () => setRunning(toggle.textContent === "Run"));
 
   // --- The visitor's dot ---

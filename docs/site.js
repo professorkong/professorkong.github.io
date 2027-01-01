@@ -7,8 +7,8 @@
     try { return localStorage.getItem(KEY); } catch { return null; }
   }
 
-  // Dark is the default; a visitor's own choice wins.
-  root.dataset.theme = saved() === "light" ? "light" : "dark";
+  // Light is the default; a visitor's own choice wins.
+  root.dataset.theme = saved() === "dark" ? "dark" : "light";
 
   document.addEventListener("DOMContentLoaded", function () {
     const button = document.querySelector(".theme");

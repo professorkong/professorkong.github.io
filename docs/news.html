@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,9 +12,10 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="site.css?v=7">
+  <script src="site.js?v=2"></script>
+  <script src="scroll.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -28,53 +29,53 @@
         <a href="articles.html">Projects</a>
         <a href="award.html">Awards</a>
       </nav>
-      <button class="theme" type="button">Light</button>
+      <button class="theme" type="button">Dark</button>
+      <a class="go" href="mailto:kongpob.on@gmail.com"><span>Email me</span><i aria-hidden="true">&rarr;</i></a>
     </div>
   </header>
 
   <main id="content">
-    <div class="straight"></div>
-    <div class="wrap">
-      <div class="page-title"><h1>News</h1></div>
+    <div class="wrap page-title"><h1>News</h1></div>
 
-      <section class="section">
+    <div class="wrap">
+      <section class="year">
         <h2>2026</h2>
-        <div>
-          <article class="story">
-            <time datetime="2026-12">December 2026</time>
+        <div class="stack">
+          <article class="card">
+            <time class="pill" datetime="2026-12">December 2026</time>
             <h3>Joined Orange Cap Innovative</h3>
             <p>I started as a QA Automation Engineer at Orange Cap Innovative, working on HEP+ for Chulalongkorn Hospital and on TAGTHAi.</p>
           </article>
         </div>
       </section>
 
-      <section class="section">
+      <section class="year">
         <h2>2025</h2>
-        <div>
-          <article class="story">
-            <time datetime="2025-11">November 2025</time>
+        <div class="stack">
+          <article class="card">
+            <time class="pill" datetime="2025-11">November 2025</time>
             <h3>Joined Gosoft (Thailand)</h3>
             <p>I joined as a QA Automation Engineer and worked on SmartCRM for 7-Eleven until November 2026, writing automated tests with Playwright, Selenium and Postman.</p>
           </article>
-          <article class="story">
-            <time datetime="2025-05-01">May 1, 2025</time>
+          <article class="card">
+            <time class="pill" datetime="2025-05-01">May 1, 2025</time>
             <h3>First day at ttb</h3>
             <p>I started my first full-time job as a Software Test Engineer at TMBThanachart Bank (ttb). The role covered designing and executing test plans, identifying risks early in development, and working with developers and stakeholders on banking systems.</p>
             <p><a href="https://www.youtube.com/watch?v=7VHQ5CllNss">Watch "ttb story" on YouTube</a></p>
           </article>
-          <article class="story">
-            <time datetime="2025-04-10">April 10, 2025</time>
+          <article class="card">
+            <time class="pill" datetime="2025-04-10">April 10, 2025</time>
             <h3>Personal best: 5K in 18:57</h3>
             <p>I set a new personal record over 5 kilometers through consistent training, performance analysis and mental discipline. It reinforced my belief in structured improvement, which I apply equally in software testing and problem-solving.</p>
             <p><a href="https://www.youtube.com/watch?v=59bqvpwB63c">Watch the Good Guy Run 2023 video on YouTube</a></p>
           </article>
-          <article class="story">
-            <time datetime="2025-03-15">March 15, 2025</time>
+          <article class="card">
+            <time class="pill" datetime="2025-03-15">March 15, 2025</time>
             <h3>Speaker at an AI and image processing seminar</h3>
             <p>I spoke at a seminar on AI and image processing in testing.</p>
           </article>
-          <article class="story">
-            <time datetime="2025-02-28">February 28, 2025</time>
+          <article class="card">
+            <time class="pill" datetime="2025-02-28">February 28, 2025</time>
             <h3>3D models from 2D images</h3>
             <p>I developed a website that turns 2D images into 3D models. It uses deep learning, including convolutional neural networks (CNNs), to extract depth and reconstruct 3D geometry, and shows the result in the browser in real time.</p>
             <p><a href="https://poligon-mkk.vercel.app/">Open the project</a></p>
@@ -84,15 +85,21 @@
     </div>
   </main>
 
-  <footer class="foot">
+  <footer class="end">
     <div class="wrap">
-      <p>&copy; 2025&ndash;2026 Kongpob Ontong</p>
-      <a href="mailto:kongpob.on@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/kongpobbbbbb/">LinkedIn</a>
-      <a href="https://github.com/professorkong">GitHub</a>
-      <a href="https://facebook.com/kkongpobb/">Facebook</a>
-      <a href="https://instagram.com/1404_k/">Instagram</a>
-      <a href="https://webring.wonderful.software/#/.com"><img src="webring.svg" alt="Webring" width="28" height="28"></a>
+      <h2>Have something that needs testing?</h2>
+      <a class="go light" href="mailto:kongpob.on@gmail.com"><span>kongpob.on@gmail.com</span><i aria-hidden="true">&rarr;</i></a>
+      <nav class="tiles" aria-label="Footer">
+        <a href="index.html">Home</a><a href="profile.html">CV</a><a href="articles.html">Projects</a><a href="award.html">Awards</a>
+      </nav>
+      <div class="base">
+        <p>&copy; 2027 Kongpob Ontong</p>
+        <a href="https://www.linkedin.com/in/kongpobbbbbb/">LinkedIn</a>
+        <a href="https://github.com/professorkong">GitHub</a>
+        <a href="https://facebook.com/kkongpobb/">Facebook</a>
+        <a href="https://instagram.com/1404_k/">Instagram</a>
+        <a href="https://webring.wonderful.software/#/.com"><img src="webring.svg" alt="Webring" width="28" height="28"></a>
+      </div>
     </div>
   </footer>
 </body>
