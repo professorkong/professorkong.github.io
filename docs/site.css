@@ -266,6 +266,9 @@ a.frame { cursor: zoom-in; }
 .story + .story { margin-top: 2.75rem; }
 .story > * + * { margin-top: .6rem; }
 .story time, .story .meta { display: block; color: var(--muted); }
+.shot { margin: 1rem 0 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+.shot figcaption { margin-top: .4rem; color: var(--muted); font-size: .9375rem; }
 
 /* Footer */
 .foot { margin-top: 2rem; border-top: 1px solid var(--rule); }
