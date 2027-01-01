@@ -194,11 +194,10 @@ a:hover { text-decoration-thickness: 2px; }
 .names li { font-weight: 650; }
 .names .logo { height: 2.75rem; margin-bottom: .6rem; }
 
-/* Company logos. AIS has one version for each theme; the navy in the ttb logo needs a white plate on dark. */
+/* Company logos. AIS has one version for each theme. */
 .logo { display: flex; align-items: center; }
 .logo img { display: block; max-width: 100%; height: auto; }
 .logo .rounded { border-radius: 6px; }
-:root[data-theme="dark"] .plate { padding: .3rem .5rem; border-radius: 6px; background: #fff; }
 :root[data-theme="dark"] .on-light, :root:not([data-theme="dark"]) .on-dark { display: none; }
 .with-logos > li { grid-template-columns: 6.5rem minmax(0, 1fr) auto; column-gap: 2rem; }
 .with-logos .logo { align-self: start; grid-row: 1 / span 2; min-height: 2.5rem; }
